@@ -1,0 +1,78 @@
+ci/base/.variables.yml
+
+# =============================================================================
+# ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ CI/CD
+# =============================================================================
+#
+# ОПИСАНИЕ:
+# Файл содержит глобальные переменные, доступные во всех job'х pipeline.
+# Включает настройки runners, Docker образов, репозиториев и внутренних сервисов.
+#
+# ПРАВИЛА ПРИМЕНЕНИЯ:
+# 1. Все переменные доступны в каждом job без явного указания
+# 2. Используйте $VARIABLE_NAME для ссылки на переменную
+# 3. ${VARIABLE_NAME} — для вставки значения в строки
+# 4. Внутренние сервисы (EVOSCADA_*) — используйте только в authorised проектах
+# 5. REGEX_* — регулярные выражения для валидации тэгов и веток
+# 6. IMAGE переменные — пинные версии образов для воспроизводимости
+# 7. Создавайте новые переменные в CI/CD Variables, а не в коде
+#
+# ПРИМЕРЫ ПРИМЕНЕНИЯ:
+# job:
+#   stage: build
+#   image: ${DOCKER_BUILD_IMAGE}
+#   variables:
+#     DOCKER_REPOSITORY: "${EVOSCADA_DOCKER_REPOSITORY}"
+#     GITLAB_URL: "${GITLAB_SERVER_URL}"
+#
+# script:
+#   - echo "Building with ${DOCKER_BUILD_IMAGE}"
+#   - docker build -t "${EVOSCADA_DOCKER_REPOSITORY}/app:${CI_COMMIT_TAG}" .
+# rules:
+#   - reference [.rules, release-tag]
+# =============================================================================
+
+variables:
+
+  SCADA_GITLAB_RUNNER: "scada-main-runner"
+  REGEX_RELEASE_VERSION: '/^v\d+\.\d+\.\d+$/'
+  REGEX_RELEASE_BRANCH: '/^release\/.+$/'
+
+  CI_TEMPLATES_PROJECT_ID: 1361
+  CI_TEMPLATES_PROJECT_PATH: "evoscada/templates/ci.git"
+
+  # --- внутрение сервисы ---
+  EVOSCADA_DOCKER_REPOSITORY: "evoscada-docker.artifacts...ru"
+  BASE_DOCKER_REPOSITORY: "base-docker.artifacts...ru"
+  GITLAB_SERVER_URL: "gitlab...ru"
+  GITLAB_SERVER_SCHEME: "https"
+  GITLAB_API_V4_URL: ${GITLAB_SERVER_SCHEME}://${GITLAB_SERVER_URL}/api/v4
+  SECURITY_CHECK_URL_PIPELINE: "${GITLAB_API_V4_URL}/projects/882/trigger/pipeline"
+  SECURITY_CHECK_BRANCH: "master"
+
+  # --- Образы сборки ---
+  NGINX_BASE_IMAGE: "evoscada-docker.artifacts...ru/redos7c/nginx:7.3-251117"
+  NODE_NPM_BASE_IMAGE: "evoscada-docker.artifacts...ru/redos7c/node-npm:7.3-251117"
+  DOCKER_BUILD_IMAGE: "evoscada-docker.artifacts...ru/docker:20.10.17-evoscada"
+  DEFAULT_DOCKER_IMAGE: ${DOCKER_BUILD_IMAGE}
+  LINT_IMAGE: "evoscada-docker.artifacts...ru/redos7c/node-npm:7.3-251117"
+  TEST_IMAGE: "evoscada-docker.artifacts...ru/redos7c/node-npm:7.3-251117"
+
+  DEFAULT_FORMAT_DOCKER_NAME: ${DOCKER_REPOSITORY}/${ARTIFACT_NAME}:${VERSION}-${OS}-${CI_COMMIT_SHORT_SHA}
+
+  # Generate SBOM
+  CDXGEN_IMAGE: "base-docker.artifacts...ru/ghcr.io/cdxgen/cdxgen:13.2.0"
+
+  # --- Maven setting ---
+  MAVEN_REPO_LOCAL: "CI_PROJECT_DIR/.m2/repository"
+
+  DOCKER_LABELS:
+    value: '--label "org.opencontainers.image.vendor=Transneft"
+            --label "org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" 
+            --label "org.opencontainers.image.version=${VERSION}" 
+            --label "org.opencontainers.image.revision=${CI_COMMIT_SHA}" 
+            --label "org.opencontainers.image.title=${CI_PROJECT_NAME}" 
+            --label "com.company.git.branch=${CI_COMMIT_REF_NAME}" 
+            --label "com.company.ci.pipeline-id=${CI_PIPELINE_ID}"
+            --label "com.company.ci.job-id=${CI_JOB_ID}"'
+    expand: false

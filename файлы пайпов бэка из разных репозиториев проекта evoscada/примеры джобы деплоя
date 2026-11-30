@@ -1,0 +1,197 @@
+Running with gitlab-runner 16.4.0 (6e766faf)
+  on sdku-tnsv-runner Ie64Xgewp, system ID: ...
+Preparing the "docker" executor
+00:02
+Using Docker executor with image evoscada-docker...ru/alpine:3.16.2-mgmt-evoscada ...
+Authenticating with credentials from $DOCKER_AUTH_CONFIG
+Pulling docker image evoscada-docker...ru/alpine:3.16.2-mgmt-evoscada ...
+Using docker image sha256:cf07b07fe77dbc446f43bd3e6a6459ebb8ac4cd5d2bfac2be374cfa00691d465 for evoscada-docker...ru/alpine:3.16.2-mgmt-evoscada with digest evoscada-docker...ru/alpine@sha256:13e5e75155fcba70ffc7340077de6fbc80cc60fa167d9932e283708f9a0e40ef ...
+Preparing environment
+00:01
+Running on runner-ie64xgewp-project-1362-concurrent-0 via gitlab-runner...
+Getting source from Git repository
+00:01
+Fetching changes with git depth set to 20...
+Reinitialized existing Git repository in /builds/evoscada/deploy/sdku-tnsv-hydro/.git/
+Checking out 4be46085 as detached HEAD (ref is master)...
+Removing .env_1
+Removing .env_2
+Skipping Git submodules setup
+Executing "step_script" stage of the job script
+00:37
+Using docker image sha256:cf07b07fe77dbc446f43bd3e6a6459ebb8ac4cd5d2bfac2be374cfa00691d465 for evoscada-docker...ru/alpine:3.16.2-mgmt-evoscada with digest evoscada-docker...ru/alpine@sha256:13e5e75155fcba70ffc7340077de6fbc80cc60fa167d9932e283708f9a0e40ef ...
+$ echo "1" # collapsed multi-line command
+1
+2
+3
+4
+5
+6
+7
+https://vault.tnsv...ru/v1/auth/approle/role/hmi-backend/role-id
+[MASKED]
+8
+9, VDC01-DISRVCS01...ru
+Server:		10.0.3.1
+Address:	10.0.3.1:53
+Name:	VDC01-DISRVCS01...ru
+Address: 10.7.209.54
+Non-authoritative answer:
+10, SERVERIP
+11, SERVERIP
+12
+8
+9, VDC01-DISRVCS02...ru
+Server:		10.0.3.1
+Address:	10.0.3.1:53
+Non-authoritative answer:
+Name:	VDC01-DISRVCS02...ru
+Address: 10.7.209.55
+Non-authoritative answer:
+10, SERVERIP
+11, SERVERIP
+12
+13
+$ echo "14" # collapsed multi-line command
+14
+Warning: Permanently added 'vdc01-disrvcs01...ru' (ED25519) to the list of known hosts.
+WARNING! Your password will be stored unencrypted in /home/scada-docker/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+Login Succeeded
+time="2026-11-18T01:59:51+03:00" level=warning msg="The \"ALARM_TOPIC_CAMPACT\" variable is not set. Defaulting to a blank string."
+time="2026-11-18T01:59:51+03:00" level=warning msg="/home/scada-docker/manifests/hmi-backend-hydro.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ hmi-backend-hydro-multi Pulling
+ ebfb08f318b5 Already exists
+ bcf472f00277 Already exists
+ ae4d87c82c5f Already exists
+ 6587fa81fd4c Already exists
+ 647894e353ac Already exists
+ d02b8aebfa6d Already exists
+ 3076bc00858d Pulling fs layer
+ e064b5f1bc25 Pulling fs layer
+ 4f4fb700ef54 Pulling fs layer
+ 4f4fb700ef54 Downloading [==================================================>]      32B/32B
+ 4f4fb700ef54 Download complete
+ e064b5f1bc25 Downloading [>                                                  ]  196.6kB/19.37MB
+ 3076bc00858d Downloading [>                                                  ]  528.4kB/157MB
+ e064b5f1bc25 Downloading [=========>                                         ]  3.736MB/19.37MB
+ 3076bc00858d Downloading [==>                                                ]  6.341MB/157MB
+ e064b5f1bc25 Downloading [===============================>                   ]  12.39MB/19.37MB
+ 3076bc00858d Downloading [=====>                                             ]  18.49MB/157MB
+ e064b5f1bc25 Verifying Checksum
+ e064b5f1bc25 Download complete
+ 3076bc00858d Downloading [===========>                                       ]  35.93MB/157MB
+ 3076bc00858d Downloading [=================>                                 ]  54.43MB/157MB
+ 3076bc00858d Downloading [======================>                            ]  71.34MB/157MB
+ 3076bc00858d Downloading [========================
+3076bc00858d Downloading [============================>                      ]  88.24MB/157MB
+ 3076bc00858d Downloading [=================================>                 ]  106.7MB/157MB
+ 3076bc00858d Downloading [=======================================>           ]  123.6MB/157MB
+ 3076bc00858d Downloading [=============================================>     ]  142.1MB/157MB
+ 3076bc00858d Verifying Checksum
+ 3076bc00858d Download complete
+ 3076bc00858d Extracting [>                                                  ]  557.1kB/157MB
+ 3076bc00858d Extracting [===>                                               ]   11.7MB/157MB
+ 3076bc00858d Extracting [======>                                            ]  21.17MB/157MB
+ 3076bc00858d Extracting [==========>                                        ]  32.31MB/157MB
+ 3076bc00858d Extracting [=============>                                     ]  42.34MB/157MB
+ 3076bc00858d Extracting [================>                                  ]  51.25MB/157MB
+ 3076bc00858d Extracting [====================>                              ]   63.5MB/157MB
+ 3076bc00858d Extracting [========================>                          ]  76.32MB/157MB
+ 3076bc00858d Extracting [============================>                      ]  90.24MB/157MB
+ 3076bc00858d Extracting [=================================>                 ]  105.3MB/157MB
+ 3076bc00858d Extracting [=====================================>             ]  119.2MB/157MB
+ 3076bc00858d Extracting [==========================================>        ]  132.6MB/157MB
+ 3076bc00858d Extracting [=============================================>     ]  142.6MB/157MB
+ 3076bc00858d Extracting [================================================>  ]  152.1MB/157MB
+ 3076bc00858d Extracting [==================================================>]    157MB/157MB
+ 3076bc00858d Pull complete
+ e064b5f1bc25 Extracting [>                                                  ]  196.6kB/19.37MB
+e064b5f1bc25 Extracting [================================>                  ]  12.78MB/19.37MB
+ e064b5f1bc25 Extracting [==================================================>]  19.37MB/19.37MB
+ e064b5f1bc25 Pull complete
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Pull complete
+ hmi-backend-hydro-multi Pulled
+time="2026-11-18T01:59:54+03:00" level=warning msg="Found orphan containers ([hmi-frontend-hydrocyclone-01 hmi-frontend-para-multi-01 hmi-frontend-alarms-multi-01 hmi-frontend-svg-editor-multi-01 hydro-history-and-model-01 hydro-calculation-01 cspa-sdku-01 user-preferences-multi-01 alarm-view-service-multi-01 data-manager-multi-01 iec-multi-1-01 iec-multi-2-01 opc-ua-client-imit-01 sdku-vtor-ui-01 hmi-frontend-trends-multi-01 kafka-history-writer-multi-01 ef-backend-multi-01 hmi-frontend-viewer-multi-01 alarm-service-multi-01 hmi-backend-multi-01 hydro-alarm-service-multi-01 sdku-graph-calc-01 opcua-server-01 sdku-tank-farm-01 sdku-status-calculation-01 evo-scheduler-multi-01 sdku-web-report-01 sdku-vtor-01 evo-manager-GU sdku-knp-ui-01 sdku-knp-01 sdku-reports-01 kafka-ch-replicator-multi-01 pgadmin-01 redu-server-01 sdku-telemechanics-01 cspa-impexp-multi-01 evo-manager-EVOSCADA-20160 iperf-server-01 hmi-frontend-viewer-noszi-01 evo-manager-01 opc-ua-client-imit-tnsv2-01 opc-ua-client-imit-tnsv1-01 hmi-frontend-svg-editor-no-szi-01 gitlab-runner cadvisor-01 portainer-01]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container hmi-backend-hydro-multi-01  Recreate
+ Container hmi-backend-hydro-multi-01  Recreated
+ Container hmi-backend-hydro-multi-01  Starting
+ Container hmi-backend-hydro-multi-01  Started
+c8e0e2fcd590   evoscada-docker...ru/hmi-backend:1.3.3-3-SNAPSHOT-20261118-0648-e3bf33be-redos
+6239e6a55178   evoscada-docker...ru/hmi-backend:1.3.3-20261020-1629-c2d47942-redos                       "/usr/bin/vault agen…"   12 days ago      Up 34 hours (healthy)             0.0.0.0:10101->10101/tcp, :::10101->10101/tcp                                                                                                                         hmi-backend-multi-01
+Warning: Permanently added 'vdc01-disrvcs02...ru' (ED25519) to the list of known hosts.
+WARNING! Using --password via the CLI is insecure. Use --password-stdin.
+WARNING! Your password will be stored unencrypted in /home/scada-docker/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+Login Succeeded
+time="2026-11-18T02:00:09+03:00" level=warning msg="The \"ALARM_TOPIC_CAMPACT\" variable is not set. Defaulting to a blank string."
+time="2026-11-18T02:00:09+03:00" level=warning msg="/home/scada-docker/manifests/hmi-backend-hydro.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ hmi-backend-hydro-multi Pulling
+ ebfb08f318b5 Already exists
+ bcf472f00277 Already exists
+ ae4d87c82c5f Already exists
+ 6587fa81fd4c Already exists
+ 647894e353ac Already exists
+ d02b8aebfa6d Already exists
+ 3076bc00858d Pulling fs layer
+ e064b5f1bc25 Pulling fs layer
+ 4f4fb700ef54 Pulling fs layer
+ 4f4fb700ef54 Download complete \
+e064b5f1bc25 Downloading [>                                                  ]  196.6kB/19.37MB
+ 3076bc00858d Downloading [>                                                  ]  528.4kB/157MB
+ e064b5f1bc25 Downloading [=====================>                             ]  8.454MB/19.37MB
+ 3076bc00858d Downloading [======>                                            ]  20.61MB/157MB
+ e064b5f1bc25 Verifying Checksum
+ e064b5f1bc25 Download complete
+ 3076bc00858d Downloading [=========>                                         ]  28.53MB/157MB
+ 3076bc00858d Downloading [=============>                                     ]   42.8MB/157MB
+ 3076bc00858d Downloading [==================>                                ]  58.12MB/157MB
+ 3076bc00858d Downloading [=======================>                           ]  73.45MB/157MB
+ 3076bc00858d Downloading [============================>                      ]  88.77MB/157MB
+ 3076bc00858d Downloading [=================================>                 ]  104.1MB/157MB
+ 3076bc00858d Downloading [=====================================>             ]  118.4MB/157MB
+ 3076bc00858d Downloading [==========================================>        ]  133.2MB/157MB
+ 3076bc00858d Downloading [===============================================>   ]    149MB/157MB
+ 3076bc00858d Verifying Checksum
+ 3076bc00858d Download complete
+ 3076bc00858d Extracting [>                                                  ]  557.1kB/157MB
+ 3076bc00858d Extracting [=====>                                             ]  16.15MB/157MB
+ 3076bc00858d Extracting [==========>                                        ]  32.31MB/157MB
+ 3076bc00858d Extracting [===============>                                   ]  50.14MB/157MB
+ 3076bc00858d Extracting [====================>                              ]  65.18MB/157MB
+ 3076bc00858d Extracting [==========================>                        ]     83MB/157MB
+ 3076bc00858d Extracting [=================================>
+3076bc00858d Extracting [=================================>                 ]  104.7MB/157MB
+ 3076bc00858d Extracting [======================================>            ]  120.9MB/157MB
+ 3076bc00858d Extracting [==========================================>        ]  134.8MB/157MB
+ 3076bc00858d Extracting [===============================================>   ]  148.7MB/157MB
+ 3076bc00858d Extracting [==================================================>]    157MB/157MB
+ 3076bc00858d Pull complete
+ e064b5f1bc25 Extracting [>                                                  ]  196.6kB/19.37MB
+ e064b5f1bc25 Extracting [===============================>                   ]  12.39MB/19.37MB
+ e064b5f1bc25 Extracting [==================================================>]  19.37MB/19.37MB
+ e064b5f1bc25 Pull complete
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Pull complete
+ hmi-backend-hydro-multi Pulled
+time="2026-11-18T02:00:11+03:00" level=warning msg="Found orphan containers ([hmi-frontend-hydrocyclone-02 hmi-frontend-para-multi-02 hmi-frontend-alarms-multi-02 hmi-frontend-svg-editor-multi-02 hydro-calculation-02 cspa-sdku-02 user-preferences-multi-02 alarm-view-service-multi-02 data-manager-multi-02 iec-multi-1-02 iec-multi-2-02 sdku-vtor-ui-02 hmi-frontend-trends-multi-02 hydro-history-and-model-02 kafka-history-writer-multi-02 ef-backend-multi-02 hmi-frontend-viewer-multi-02 opcua-server-auth-02 hydro-alarm-service-multi-02 alarm-service-multi-02 sdku-graph-calc-02 opcua-server-02 sdku-tank-farm-02 evo-scheduler-multi-02 sdku-status-calculation-02 hmi-backend-multi-02 sdku-web-report-02 sdku-vtor-02 sdku-knp-ui-02 sdku-knp-02 sdku-reports-02 ef-replicator-02 kafka-ch-replicator-multi-02 redu-server-02 sdku-telemechanics-02 cspa-impexp-multi-02 opc-ua-client-imit-tnsv2-02 opc-ua-client-imit-tnsv1-02 cadvisor-02 sdku-mkr02 evo-manager-02 sdku-mkr-view-service02 evo-manager-gu-02 sdku-mkr-ui-02 portainer-02]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container hmi-backend-hydro-multi-02  Recreate
+ Container hmi-backend-hydro-multi-02  Recreated
+ Container hmi-backend-hydro-multi-02  Starting
+ Container hmi-backend-hydro-multi-02  Started
+36182443043c   evoscada-docker...ru/hmi-backend:1.3.3-3-SNAPSHOT-20261118-0648-e3bf33be-redos            "/usr/bin/vault agen…"   11 seconds ago   Up 5 seconds (health: starting)   0.0.0.0:11101->10101/tcp, :::11101->10101/tcp                                                                                                                         hmi-backend-hydro-multi-02
+fa6ded709bf4   evoscada-docker...ru/hmi-backend:1.3.3-20261020-1629-c2d47942-redos                       "/usr/bin/vault agen…"   3 weeks ago      Up 34 hours (healthy)             0.0.0.0:10101->10101/tcp, :::10101->10101/tcp
+Container hmi-backend-hydro-multi-02  Recreate
+ Container hmi-backend-hydro-multi-02  Recreated
+ Container hmi-backend-hydro-multi-02  Starting
+ Container hmi-backend-hydro-multi-02  Started
+36182443043c   evoscada-docker...ru/hmi-backend:1.3.3-3-SNAPSHOT-20261118-0648-e3bf33be-redos            "/usr/bin/vault agen…"   11 seconds ago   Up 5 seconds (health: starting)   0.0.0.0:11101->10101/tcp, :::11101->10101/tcp                                                                                                                         hmi-backend-hydro-multi-02
+fa6ded709bf4   evoscada-docker...ru/hmi-backend:1.3.3-20261020-1629-c2d47942-redos                       "/usr/bin/vault agen…"   3 weeks ago      Up 34 hours (healthy)             0.0.0.0:10101->10101/tcp, :::10101->10101/tcp                                                                                                                         hmi-backend-multi-02
+Cleaning up project directory and file based variables
+00:00
+Job succeeded

@@ -101,6 +101,24 @@ L7120-L7125) и действуют как умолчания для команд
 
 **Служебные:** `PING` `{"id":"ping-001"}` → `PONG` с тем же `id`.
 
+### Факты трафика подписок (2026-11-26, source: `real_api_coop/hotlink-subscribe.md`)
+
+- **Имена тегов в ответах** — `"<имя>:<атрибут>"`, обычно `:Value`
+  (`normalized.getKey() + ":" + normalized.getValue()`, L7719). Клиенты
+  сравнивают имена подписки, срезая завершающий `:Value`.
+- **SUB_ANSWER** — снимок последних значений по подпискам сессии одним кадром
+  (агрегация `sample-time`); дубликаты записей возможны. Запись ошибки по тегу:
+  `{"tag": ..., "data": null, "error": "..."}`. Таксономия ошибок:
+  `Tag not found for <cmd>`, `Tag access is forbidden for <cmd>`,
+  `Tag has non-variable type for <cmd>` (L7694-L7707), `TagNotAvailable` —
+  тег деактивирован (L7743).
+- **Контракт HTTP-заголовков рукопожатия**: паттерны `X-USER-*-PATTERNS` —
+  **сырой JSON-массив** (строгий парсер `getNullableStringsSet`, L1608-L1623,
+  без URL-декодирования); `URLDecoder.decode` применяется только к
+  `X-USER-FULLNAME`/`X-USER-IP` (`parseHandshakeSingleHeader`, L7106-L7115).
+  Query-параметры `X-USER-*` — фолбэк при отсутствии заголовков
+  (`parseHandshakeTagAccessHeader`, L7096-L7141): заголовки приоритетнее.
+
 ### Архитектура V2
 
 ```

@@ -1,0 +1,92 @@
+# sdku-tnsv/hydro-calculation/hydro-calculation.yml
+
+
+version: "3.9"
+
+networks:
+  scada_app_network:
+    driver: bridge
+
+services:
+  hydro-calculation:
+    extends:
+      file: .base_compose_test.yml
+      service: base-docker-test
+    image: evoscada-docker.artifacts...ru/hydro-calculation:VERSION-SHORT_COMMIT_SHA-redos
+    hostname: hydro-calculation-${SERVER_ID}
+    container_name: hydro-calculation-${SERVER_ID}
+    user: "1000:1000"
+    restart: always
+    entrypoint: ["java", "-jar", "hydro-calculation.jar"]
+    environment:
+      logging.level.io.confluent.kafka.schemaregistry.client: DEBUG
+      server_port: 10421
+      EVO_MANAGER_APP_ID: hdr-clc-${SERVER_ID}
+      management_endpoint_health_show-details: always
+      KAFKA_ENABLE_SSL: true
+      REDIS_ENABLE_SSL: true
+      spring_kafka_application-id: hydro-calculation-${SERVER_ID}
+      spring_kafka_listener_group-id: hydro-calculation-${SERVER_ID}
+      SERVER_ALLOWED_ORIGINS: "*"
+      JAVA_OPTS: "-Xmx2048m"
+      CSPA_TOPICS: ${HYDRO_TOPIC}
+      TAG_METADATA_TOPIC: ${REDIS_METADATA_TOPIC}
+      TN_SCADA_REDIS_ACL_SENTINEL_USERNAME: admin_user
+      TN_SCADA_REDIS_ACL_SENTINEL_PASSWORD: ...
+      TN_SCADA_REDIS_ACL_USERNAME: admin_user
+      TN_SCADA_REDIS_ACL_PASSWORD: ...
+      TN_SCADA_REDIS_SSL_PROPERTIES_KEY_STORE_PASSWORD: ${REDIS_KEYSTORE_PASSWORD}
+      TN_SCADA_REDIS_SSL_PROPERTIES_TRUST_STORE_PASSWORD: ${REDIS_TRUSTSTORE_PASSWORD}
+      SPRING_KAFKA_SSL_KEY_STORE_PASSWORD: ${KAFKA_KEYSTORE_PASSWORD}
+      SPRING_KAFKA_SSL_TRUST_STORE_PASSWORD: ${KAFKA_TRUSTSTORE_PASSWORD}
+      ALARM_SERVICE_URL: ${ALARM_SERVICE_HYDRO_URL}
+      ALARM_TOPIC: ${ALARM_TOPIC}
+      logging_charset_console: UTF-8
+      server_max-http-request-header-size: 1MB
+      EVO_MANAGER_HOT_TOPICS: ${HYDRO_TOPIC}
+      logging_level_io_confluent_kafka_schemaregistry_client: DEBUG
+      logging_level_tnt_evo_services: INFO
+      logging_level_org_apache_kafka_clients_producer_internals_Sender: TRACE
+      logging.level.tnt.evo.hydro.calculation.alg.BaseAlgorithm: DEBUG
+      logging.level.tnt.evo.hydro.calculation.modelling.ModelAlarmService: DEBUG
+      LOGGER_ROOT_LEVEL: INFO
+      TN_SCADA_METADATA_LOAD_PROJECTS: TNSVHYDRO
+      TN_SCADA_METADATA_TARGET_PROJECT: TNSVHYDRO
+
+      EVO_SERVICES_CONSENSUS_SERVICE_HEALTH_CHECK_INTERVAL: 1000
+      EVO_SERVICES_CONSENSUS_SERVICE_HEALTH_CHECK_TIMEOUT: 999
+      EVO_SERVICES_CONSENSUS_SERVICE_WORKLOAD: LOW
+      EVO_SERVICES_CONSENSUS_SERVICE_HEARTBEAT_INTERVAL: 500
+      EVO_SERVICES_CONSENSUS_SERVICE_TIMER_INTERVAL: 500
+      EVO_SERVICES_CONSENSUS_SERVICE_TERM_LIFESPAN: 2000
+      EVO_SERVICES_CONSENSUS_SERVICE_INSTANCE_NAME: hydro-calculation-${SERVER_ID}
+      EVO_SERVICES_CONSENSUS_SERVICE_LISTEN_PORT: 10422
+      EVO_SERVICES_CONSENSUS_SERVICE_OTHER_INSTANCES: hydro-calculation-0${OTHER_SERVER_ID_1}=${SERVER_REPLICAS_1}:10422
+      EVO_SERVICES_CONSENSUS_SERVICE_MOCK: false
+
+      DB_CONNECTION_STRING: "jdbc:clickhouse://${SERVER_HOSTNAME}:20443?ssl=true"
+      DB_PASSWORD: ""
+      DB_USERNAME: default
+
+      tn-scada.hydro.plan-scanner.rootFolder: /usr/var/hydrocalcPlans
+
+    volumes:
+      - ${CERT_PATH}/cacerts:/usr/local/app/cacerts
+      - ${CERT_PATH}/ca.pem:/usr/local/app/ca.pem
+      - ${CERT_PATH}/keystore.jks:/usr/local/app/keystore.jks
+      - ${CERT_PATH}/cacerts:/etc/pki/ca-trust/extracted/java/cacerts
+      - ${DOCKER_PATH}/hydro-calculation/plans:/usr/var/hydrocalcPlans
+    networks:
+      - scada_app_network
+    ports:
+      - 10421:10421
+      - 10422:10422
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:10421/actuator/health | grep UP"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: "8G"
