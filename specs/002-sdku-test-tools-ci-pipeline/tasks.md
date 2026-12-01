@@ -35,3 +35,16 @@
 - [x] T012 [P] Обновить `sdku-test-tools/README.md`: инструкция релиза (поднять `version` в `pyproject.toml` → MR → тег `X.Y.Z` в Bitbucket; неизменяемость тегов) и чек-лист обязательных CI-переменных по C3 (без значений секретов)
 - [x] T013 Сверить итоговое состояние с контрактом C1–C4 в `docs/specs/002-sdku-test-tools-ci-pipeline/contracts/image-delivery-contract.md`: формат тега, гарантии G1–G4, отсутствие секретов в слоях, матрица триггеров
 - [ ] T014 Внести результаты валидации (S1–S5, статусы сценариев, замечания по dind/зеркалированию тегов) в `docs/specs/002-sdku-test-tools-ci-pipeline/quickstart.md`; при отклонении дефолтов R4 — пересобрать фиксации в `research.md`
+
+## Phase 7: Доработка по эталону python-qa (R11, 2026-11-30)
+
+Основание: анализ `docs/пример реализации других тестов в пайпах/` (python-qa, `elmt/ci`) — гибридные креды, base64, URL-кодирование, ssh/tzdata в образ, переиспользуемые шаблоны.
+
+- [x] T015 [P] Создать `sdku-test-tools/ci-templates/.create-pipconf.yml`: авторизация pip в прокси (base64-decode пароля, URL-кодирование кредов, `PIP_INDEX_URL`, `PIP_ROOT_USER_ACTION=ignore`; БЕЗ сертификатной обвязки)
+- [x] T016 [P] Создать `sdku-test-tools/ci-templates/.poetry-config.yml`: `poetry config -- http-basic.nexus` + `poetry source add --priority=default nexus` (установка — только через source; `repositories.*` — лишь publish)
+- [x] T017 [P] Создать `sdku-test-tools/ci-templates/.set-timezone-msk.yml`, `.add-ssh-key.yml`, `.add-known-hosts.yml` (вместо констант `SERVER_IP_*` — `KNOWN_HOSTS_SERVERS`)
+- [x] T018 Переписать `sdku-test-tools/.gitlab-ci.yml`: `include` шаблонов, `!reference` в `.poetry-env`, гибридные креды (C3), `GIT_STRATEGY: fetch`
+- [x] T019 Переписать `sdku-test-tools/scripts/build_and_push.sh`: POSIX sh (нет bash в docker-CLI образе), секреты `nexus_user`/`nexus_password` (raw, пароль decode из base64), два `--secret` в docker build
+- [x] T020 Переписать `sdku-test-tools/Dockerfile`: два `--mount=type=secret` (паттерн их dockerfile), URL-кодирование кредов в URL индекса, `openssh-client`+`tzdata`+`TZ=Europe/Moscow`, smoke `ssh -V`
+- [x] T021 Обновить `sdku-test-tools/README.md` (CI-шаблоны, гибридные переменные, base64) и `docs/.../contracts/image-delivery-contract.md` C2/C3 + `research.md` R11
+- [ ] T022 [US2] Валидация: первый прогон пайплайна (S1/S2) с новой схемой кредов; сверить имена `NEXUS_*` с заведёнными CI variables; при TLS-ошибке прокси вернуть `--trusted-host` (отмечено в `.create-pipconf.yml`)

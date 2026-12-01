@@ -1,0 +1,16 @@
+python-qa/.add-known-hosts.yml
+---
+.add-known-hosts:
+  before_script:
+    - |
+      ssh-keyscan -H \
+        ${SERVER_IP_DEV1:+$SERVER_IP_DEV1} \
+        ${SERVER_IP_DEV2:+$SERVER_IP_DEV2} \
+        ${SERVER_IP_DEV3:+$SERVER_IP_DEV3} \
+        ${SERVER_IP_TEST1:+$SERVER_IP_TEST1} \
+        ${SERVER_IP_TEST2:+$SERVER_IP_TEST2} \
+        ${SERVER_IP_TEST3:+$SERVER_IP_TEST3} \
+        ${SERVER_IP_TEST4:+$SERVER_IP_TEST4} \
+        ${SERVER_IP_REDIS:+$SERVER_IP_REDIS} \
+        >> ~/.ssh/known_hosts
+      chmod 644 ~/.ssh/known_hosts

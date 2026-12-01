@@ -63,3 +63,25 @@
 - **Decision**: порядок слоёв по readme бэка (ARG → FROM → ENV → WORKDIR → COPY → CMD), параметризация `BASE_IMAGE`; smoke-проверка `import sdku_test_tools` + `pytest --version` на сборке.
 - **Rationale**: единый стиль docker-файлов evoscada, упрощение ревью бэкендерами.
 - **Alternatives considered**: оставить текущий стиль Dockerfile (работает, но расходится с конвенцией).
+
+## R11. Взаимодействие с Nexus по эталону python-qa (доработка 2026-11-30)
+
+Источник: `docs/пример реализации других тестов в пайпах/` (python-qa из `elmt/ci` — рабочий паттерн тестовиков в той же системе).
+
+- **Decision (креды)**: гибрид — pip/poetry ходят в прокси с `NEXUS_USER`/`NEXUS_PASSWORD` (**пароль в base64**, корпоративное соглашение python-qa: base64-строка маскируется в GitLab без проблем; decode — `base64 -d`), docker login/push — с `EVOSCADA_DOCKER_LOGIN_RW/PASSWORD_RW` (бэкенд-деплой). Пароль перед сборкой раскодируется и кладётся в секрет `nexus_password` (raw), логин — в `nexus_user`; внутрь сборки — только `--mount=type=secret`.
+- **Rationale**: имена `NEXUS_*` взяты из рабочего паттерна python-qa (могут отсутствовать в evoscada CI — сверить/создать); RW-креды бэка нужны именно для записи в реестр. URL-кодирование кредов при подстановке в URL индекса (урок их `.create-pipconf.yml`: `urllib.parse.quote` — спецсимволы пароля не ломают URL).
+- **Alternatives considered**: единые креды на всё (утратили бы base64-соглашение и смешали права чтения/записи); оставить `NEXUS_PYPI_USERNAME/PASSWORD` build-arg'ами (утечка в слои — исключено).
+
+- **Decision (шаблоны)**: каталог `ci-templates/` с блоками `!reference` — `.create-pipconf.yml`, `.poetry-config.yml`, `.set-timezone-msk.yml`, `.add-ssh-key.yml`, `.add-known-hosts.yml` (по образцу python-qa, **без сертификатной обвязки** — `trusted-host`/`certificates.nexus.cert`/`update-ca-certificates` не актуальны). Вместо констант `SERVER_IP_*` — переменная `KNOWN_HOSTS_SERVERS`.
+- **Rationale**: переиспользование проверенной логики; «море полезных настроек» для автотестов (ssh, MSK-таймзона) уже готово к include.
+- **Alternatives considered**: инлайн-скрипты в каждом job (дублирование); полный include `elmt/ci` (там чужие PROJECT_TYPE/секреты).
+
+- **Decision (poetry)**: источник для установки — `poetry source add --priority=default nexus` (пишет `[[tool.poetry.source]]` в рабочий pyproject job'а); авторизация — `poetry config -- http-basic.nexus` (в job'е) / `POETRY_HTTP_BASIC_NEXUS_*` env на время RUN (в Dockerfile). `poetry config repositories.nexus` — НЕ используется для установки: по документации Poetry `repositories.*` влияет только на publish.
+- **Rationale**: их `.poetry-config.yml` использует `repositories.nexus` + `http-basic.nexus`; для установки всё равно нужен источник — `poetry source add` добавляет его явно (закрытый контур, fallback на pypi.org отключён `priority=default`).
+- **Alternatives considered**: их вариант без `source add` (не работает для install); `poetry config http-basic` в Dockerfile (записал бы пароль в файл внутри слоя образа — утечка).
+
+- **Decision (образ)**: в `sdku-test-tools` образ добавлены `openssh-client` + `tzdata` (TZ=Europe/Moscow), smoke-проверка `ssh -V`; vault-бинарник — позже (отдельная задача).
+- **Rationale**: их runner-образ `pytest-runner:...-poetry-ssh-...` — тот же профиль: автотестам нужны ssh (очистка/остановка МС на стенде) и MSK-время.
+- **Alternatives considered**: нести ssh в job'ах автотестов (дублирование); vault сейчас (неизвестен источник бинарника в нашем контуре).
+
+- **Decision (не взято)**: `secret detection`/`dependency scanning` (встроенные шаблоны GitLab) — НЕ включаем (доступность в инстансе evoscada не подтверждена); стадия `scan` остаётся зарезервированной. `GIT_STRATEGY: fetch` взят.

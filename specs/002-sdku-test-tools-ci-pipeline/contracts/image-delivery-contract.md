@@ -44,9 +44,11 @@ autotests:
 | Переменная | Назначение | Обязательна |
 |---|---|---|
 | `EVOSCADA_DOCKER_REPOSITORY` | хост Docker Registry Nexus | да |
-| `EVOSCADA_DOCKER_LOGIN_RW` | логин (docker login + pip/poetry auth) | да |
-| `EVOSCADA_DOCKER_PASSWORD_RW` | пароль | да |
-| `NEXUS_PYPI_URL` | URL pip/poetry-прокси Nexus | да |
+| `EVOSCADA_DOCKER_LOGIN_RW` | логин Docker Registry (docker login/push) | да |
+| `EVOSCADA_DOCKER_PASSWORD_RW` | пароль Docker Registry | да |
+| `NEXUS_PYPI_URL` | URL pip/poetry-прокси Nexus (без кредов в URL) | да |
+| `NEXUS_USER` | логин pip/poetry-прокси | да |
+| `NEXUS_PASSWORD` | пароль прокси **в base64** (раскодируется в скрипте) | да |
 | `DOCKER_BUILDKIT` | `1` (секреты сборки) | да (устанавливается job'ом) |
 
 **Выход**: `0` и строка `==> готово: <полная ссылка образа>` в stdout; ненулевой код при ошибке входа/сборки/публикации (частичный результат не публикуется).
@@ -59,12 +61,17 @@ autotests:
 |---|---|---|---|
 | `EVOSCADA_DOCKER_REPOSITORY` | config | `evoscada-docker.artifacts...ru` | реестр публикации |
 | `DOCKER_BUILD_IMAGE` | config | `evoscada-docker.artifacts...ru/docker:20.10.17-evoscada` | образ job'а сборки |
+| `DOCKER_DIND_IMAGE` | config | `evoscada-docker.artifacts...ru/docker:20.10.17-dind-evoscada` | dind-сервис (имя уточнить) |
 | `PYTHON_IMAGE` | config | `base-docker.artifacts...ru/python:3.12-alpine3.23-checked` | образ lint/test; `BASE_IMAGE` Dockerfile |
-| `EVOSCADA_DOCKER_LOGIN_RW` | secret (masked) | — | авторизация Nexus |
-| `EVOSCADA_DOCKER_PASSWORD_RW` | secret (masked) | — | авторизация Nexus |
-| `NEXUS_PYPI_URL` | config | — | pip/poetry-прокси |
+| `EVOSCADA_DOCKER_LOGIN_RW` | secret (masked) | — | docker login/push |
+| `EVOSCADA_DOCKER_PASSWORD_RW` | secret (masked) | — | docker login/push |
+| `NEXUS_PYPI_URL` | config | — | URL pip/poetry-прокси |
+| `NEXUS_USER` | secret (masked) | — | логин pip/poetry-прокси |
+| `NEXUS_PASSWORD` | secret (masked) | — | пароль прокси в base64 |
 
-Секреты существуют только как masked CI variables уровня группы/проекта; в файлах репозитория и слоях образа отсутствуют (FR-006).
+Креды гибридные (решение 2026-11-30 по эталону python-qa): pip/poetry — `NEXUS_*`,
+docker push — `EVOSCADA_DOCKER_*_RW`. Секреты существуют только как masked CI
+variables уровня группы/проекта; в файлах репозитория и слоях образа отсутствуют (FR-006).
 
 ## C4. Контракт триггеров пайплайна (поведение)
 

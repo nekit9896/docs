@@ -1,0 +1,9 @@
+python-qa/.update-stg-cert.yml
+
+---
+.update-stg-cert:
+  before_script:
+    - |
+      (cat $(python -m certifi); echo "${STG_CERT}") > /etc/ssl/certs/stg.pem
+      export REQUESTS_CA_BUNDLE=/etc/ssl/certs/stg.pem
+      export SSL_CERT_FILE=/etc/ssl/certs/stg.pem

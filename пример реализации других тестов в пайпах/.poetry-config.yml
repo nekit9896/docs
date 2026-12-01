@@ -1,0 +1,11 @@
+python-qa/.poetry-config.yml
+
+---
+.poetry-config:
+  before_script:
+    - |
+      poetry config --unset pypi-token.pypi
+      poetry cache clear --all pypi
+      poetry config repositories.nexus https://${NEXUS_HOST}/repository/base-pypi/simple
+      poetry config certificates.nexus.cert /etc/ssl/certs/ca-certificates.crt
+      poetry config http-basic.nexus ${NEXUS_USER} $(echo ${NEXUS_PASSWORD} | base64 --decode)

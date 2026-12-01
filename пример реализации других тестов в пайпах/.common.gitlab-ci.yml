@@ -1,0 +1,28 @@
+python-qa/.common.gitlab-ci.yml
+---
+variables:
+  DEFAULT_PYTHON_LINTERS: "black==24.2.0 isort==5.13.2 flake8==6.0.0"
+  DOCKER_IMAGE: ${NEXUS_REGISTRY}/docker:26.1.4-cli
+  EXECUTABLE_SCRIPT: "main.py"
+  POETRY_VIRTUALENVS_IN_PROJECT: "true"
+  PYTHON_AUTOTEST_IMAGE: ${NEXUS_REGISTRY_LDS}/lds-autotests/pytest-runner:${PYTHON_AUTOTEST_VERSION}
+  PYTHON_AUTOTEST_VERSION: 3.10.18-slim-poetry-ssh-v1.0.1
+  PYTHON_DEFAULT_IMAGE: ${NEXUS_REGISTRY}/python:3.10.13-slim
+  CI_DEBUG_TRACE:
+    value: ''
+    description: "Verbose output of all of GitLab's output, including git cloning information."
+  CI_SCRIPT_TRACE:
+    value: 'false'
+    description: "Verbose output of CI script."
+  CI_GITVERSION_TRACE:
+    value: 'true'
+    description: "Gitversion config emited and verbosity set. Default to true in the Guided Exploration for learning purposes."
+  GIT_TRACE_PERFORMANCE:
+    value: ''
+    description: 'Enables tracing of performance data, showing how long each particular git invocation takes.'
+  GIT_TRACE_SETUP:
+    value: ''
+    description: 'Enables tracing of what git is discovering about the repository and environment it’s interacting with.'
+  VAULT_ADDR: ${VAULT_ADDR}
+  LDS_AUTO_VAULT_ROLE: ${LDS_AUTO_VAULT_ROLE}
+  LDS_AUTO_VAULT_SECRET: ${LDS_AUTO_VAULT_SECRET}
