@@ -1,0 +1,8 @@
+.gitlab-ci.yml
+
+include:
+  - project: "elmt/ci"
+    ref: "python-qa-2.6.6"
+    file: "python-qa/.gitlab-ci.yml"
+variables:
+  PROJECT_TYPE: "tests-poetry"

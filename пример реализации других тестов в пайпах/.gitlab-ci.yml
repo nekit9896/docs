@@ -1,0 +1,263 @@
+python-qa/.gitlab-ci.yml
+---
+include:
+  - '.debug.yml'
+  - '/python-qa/.add-known-hosts.yml'
+  - '/python-qa/.add-ssh-key.yml'
+  - '/python-qa/.common.gitlab-ci.yml'
+  - '/python-qa/.set-timezone-msk.yml'
+  - '/python-qa/.update-nexus-cert.yml'
+  - '/python-qa/.update-stg-cert.yml'
+  - '/python-qa/.poetry-config.yml'
+  - '/python-qa/.create-pipconf.yml'
+  - '.secret_detection.yml'
+  - '.dependency_scanning.yml'
+
+stages:
+  - static-analysis
+  - install
+  - execute
+
+### stage: static-analysis ###
+
+python lint:
+  stage: static-analysis
+  image:
+    name: ${PYTHON_DEFAULT_IMAGE}
+  tags:
+    - main-runner-01
+  variables:
+    GIT_STRATEGY: fetch
+  before_script:
+    - !reference [.debug, before_script]
+    - !reference [.update-nexus-cert, before_script]
+    - !reference [.create-pipconf, before_script]
+    - export PIP_ROOT_USER_ACTION=ignore
+    - pip install --trusted-host ${NEXUS_HOST} --upgrade pip
+    - |
+      if [ -f "pyproject.toml" ]; then
+        echo "Found pyproject.toml, installing linter versions from it"
+        # Получает версии пакетов из pyproject.toml
+        black_version=$(grep 'black = ' pyproject.toml | cut -d '"' -f 2)
+        isort_version=$(grep 'isort = ' pyproject.toml | cut -d '"' -f 2)
+        flake8_version=$(grep 'flake8 = ' pyproject.toml | cut -d '"' -f 2)
+        LINTERS="black==$black_version isort==$isort_version flake8==$flake8_version"
+      else
+        echo "No pyproject.toml, installing default linter versions"
+        LINTERS="$DEFAULT_PYTHON_LINTERS"
+      fi
+    - pip install --trusted-host ${NEXUS_HOST} $LINTERS
+  script:
+    - black . --check --diff --verbose --exclude ".venv|__pycache__|.git|migrations"
+    - isort . --check-only --diff --verbose --profile black
+    - flake8 . --count --show-source --statistics --max-line-length=120 --exclude=.venv,__pycache__,.git,*/migrations/*
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - when: always
+
+secret detection:
+  extends: .secret_detection
+  stage: static-analysis
+  tags:
+    - main-runner-01
+  timeout: 5m
+  retry: 2
+  needs:
+    - python lint
+  cache: []
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - when: on_success
+
+dependency scanning:
+  extends: .dependency_scanning
+  stage: static-analysis
+  tags:
+    - main-runner-01
+  timeout: 5m
+  retry: 2
+  needs:
+    - python lint
+    - secret detection
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - when: on_success
+
+### stage: install ###
+
+install with pip:
+  stage: install
+  image:
+    name: ${PYTHON_DEFAULT_IMAGE}
+  tags:
+    - main-runner-01
+  extends:
+    - .debug
+    - .create-pipconf
+    - .update-nexus-cert
+  before_script:
+    - !reference [.debug, before_script]
+    - !reference [.update-nexus-cert, before_script]
+    - !reference [.create-pipconf, before_script]
+    - export PIP_ROOT_USER_ACTION=ignore
+  script:
+    # - pip install virtualenv==20.23.0
+    # - python -m venv .venv
+    - pip install --trusted-host ${NEXUS_HOST} -r requirements.txt
+  timeout: 5m
+  retry: 2
+  needs:
+    - python lint
+    - secret detection
+    - dependency scanning
+  rules:
+    - if: '$PROJECT_TYPE == "lib-pip"'
+      when: on_success
+    - when: never
+
+install with poetry:
+  stage: install
+  image:
+    name: ${PYTHON_AUTOTEST_IMAGE}
+  tags:
+    - main-runner-01
+  extends:
+    - .debug
+    - .create-pipconf
+    - .update-nexus-cert
+    - .poetry-config
+  before_script:
+    - !reference [.debug, before_script]
+    - !reference [.update-nexus-cert, before_script]
+    - !reference [.create-pipconf, before_script]
+    - !reference [.poetry-config, before_script]
+    - export PIP_ROOT_USER_ACTION=ignore
+    - pip install --upgrade pip --trusted-host ${NEXUS_HOST}
+  script:
+    - poetry install --no-interaction --no-root
+  timeout: 5m
+  retry: 2
+  rules:
+    - if: '$PROJECT_TYPE =~ /flask-poetry|tests-poetry/'
+      when: on_success
+    - when: never
+  artifacts:
+    paths:
+      - .venv/
+    expire_in: 7 days
+### stage: execute ###
+
+check is library:
+  stage: execute
+  image:
+    name: ${PYTHON_DEFAULT_IMAGE}
+  tags:
+    - main-runner-01
+  needs:
+    - secret detection
+    - dependency scanning
+    - install with pip
+  variables:
+    GIT_STRATEGY: fetch
+  extends:
+    - .debug
+    - .create-pipconf
+    - .update-nexus-cert
+  before_script:
+    - !reference [.debug, before_script]
+    - !reference [.update-nexus-cert, before_script]
+    - !reference [.create-pipconf, before_script]
+    - export PIP_ROOT_USER_ACTION=ignore
+  script:
+    - pip install --trusted-host ${NEXUS_HOST} -r requirements.txt && python ${EXECUTABLE_SCRIPT} install
+  timeout: 5m
+  retry: 2
+  rules:
+    - if: '$PROJECT_TYPE == "lib-pip"'
+      when: on_success
+    - when: never
+
+run e2e tests:
+  stage: execute
+  image:
+    name: ${PYTHON_AUTOTEST_IMAGE}
+  tags:
+    - main-runner-01
+  extends:
+    - .debug
+    - .add-ssh-key
+    - .update-stg-cert
+  dependencies:
+    - install with poetry
+  needs:
+    - install with poetry
+  variables:
+    SMOKE_PATH: ""
+    STAND_NAME: ""
+    TEST_PATH: ""
+    DESCRIPTION: ""
+
+  before_script:
+    - !reference [.debug, before_script]
+    - !reference [.update-stg-cert, before_script]
+    - !reference [.add-ssh-key, before_script]
+    - !reference [.add-known-hosts, before_script]
+    - !reference [.set-timezone-msk, before_script]
+  script:
+    - if [ -z "$STAND_NAME" ]; then echo "ERROR STAND_NAME не задан"; exit 1; fi
+    - |
+      if [ -n "$SMOKE_PATH" ]; then
+        poetry run pytest tests/test_smoke.py --suites=$SMOKE_PATH
+      elif [ -n "$TEST_PATH" ]; then
+        poetry run pytest $TEST_PATH
+      else
+        echo "ERROR ни TEST_PATH ни SMOKE_PATH не заданы"
+        exit 1
+      fi
+  timeout: 12h
+  rules:
+    - if: '$PROJECT_TYPE == "tests-poetry" && $CI_PIPELINE_SOURCE == "schedule"'
+      when: on_success
+    - if: '$PROJECT_TYPE == "tests-poetry"'
+      when: manual
+    - when: never
+  artifacts:
+    paths:
+      - imitator.log
+    expire_in: 30 days
+
+click redis cleanup and stop ms:
+  stage: execute
+  image:
+    name: ${PYTHON_AUTOTEST_IMAGE}
+  tags:
+    - main-runner-01
+  extends:
+    - .debug
+    - .add-ssh-key
+    - .update-stg-cert
+  dependencies:
+    - install with poetry
+  needs:
+    - install with poetry
+  variables:
+    STAND_SETUP: "true"
+    RUN_WITHOUT_TESTOPS: "true"
+    STAND_NAME: ""
+    TU_ID: ""
+  before_script:
+    - !reference [.debug, before_script]
+    - !reference [.add-ssh-key, before_script]
+    - !reference [.add-known-hosts, before_script]
+  script:
+    - if [ -z "$TU_ID" ]; then echo "ERROR TU_ID не задан"; exit 1; fi
+    - if [ -z "$STAND_NAME" ]; then echo "ERROR STAND_NAME не задан"; exit 1; fi
+    - poetry run python -m utils.ci.click_redis_cleanup_and_stop_ms
+  timeout: 10m
+  rules:
+    - if: '$PROJECT_TYPE == "tests-poetry" && $STAND_SETUP == "true" && $CI_PIPELINE_SOURCE != "schedule"'
+      when: manual
+    - when: never

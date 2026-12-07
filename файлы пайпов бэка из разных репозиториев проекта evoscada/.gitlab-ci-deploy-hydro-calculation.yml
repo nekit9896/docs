@@ -1,0 +1,7 @@
+#sdku-tnsv/hydro-calculation/.gitlab-ci-deploy-hydro-calculation.yml
+
+deploy-hydro-calculation->SDKU-TNSV:
+    extends: .base_deploy
+    variables:
+        APPLICATION: hydro-calculation
+        SERVERS: $SERVER_4 $SERVER_5

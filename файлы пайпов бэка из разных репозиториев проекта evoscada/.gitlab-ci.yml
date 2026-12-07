@@ -1,0 +1,100 @@
+# sdku-tnsv/.gitlab-ci.yml
+
+stages:
+    - deploy
+    - send-info-to_Jira
+
+include:
+  - "**/.gitlab-ci-deploy*.yml"
+  - .project_config.yml
+
+.base_deploy:
+    image: evoscada-docker.artifacts...ru/alpine:3.16.2-mgmt-evoscada
+    stage: deploy
+    tags:
+      - $RUNNER
+    rules:
+        - if: $CI_PIPELINE_SOURCE=="pipeline" && $DEPLOY_APP==$APPLICATION
+          when: always
+    before_script:
+      - |       
+         echo "1"
+         eval KEY=\$$SSHKEY
+         mkdir -p /root/.ssh/
+         echo "2"
+         cp $KEY /root/.ssh/ssh.key && chmod 600 /root/.ssh/ssh.key
+         echo "3"
+         sed --in-place "s/VERSION-SHORT_COMMIT_SHA/$VERSION_SHORT_COMMIT_SHA/" ./$APPLICATION/$APPLICATION.yml
+         sed --in-place "s/<APPLICATION>/$APPLICATION/" ./$APPLICATION/$APPLICATION.yml
+         echo "4"
+         sed --in-place "s/<CLUSTER_IP>/$CLUSTER_IP/" ./.env
+         echo "5"
+         sed --in-place "s/<URL_ROOT>/$URL_ROOT/" ./.env
+         echo "6"
+         SERVERID=1
+         echo "7"
+         if [ $VAULT -eq 1 ]; then
+            echo "https://vault.$URL_ROOT/v1/auth/approle/role/$APPLICATION/role-id"
+            echo $VAULT_ROOT_TOKEN
+            curl -s -k -H "X-Vault-Token: $VAULT_ROOT_TOKEN" -X GET https://vault.$URL_ROOT/v1/auth/approle/role/$APPLICATION/role-id |sed -E 's/.*"role_id":\s*"([^"]*).*/\1/' > ./$APPLICATION/role_id
+            sed --in-place "s/<URL_ROOT>/$URL_ROOT/" ./$APPLICATION/agent.hcl
+            sed --in-place "s/<APPLICATION>/$APPLICATION/" ./$APPLICATION/agent.hcl 
+         fi
+         for SERVER in $SERVERS
+           do
+             echo "8"
+             echo "9", $SERVER
+             echo |nslookup $SERVER
+             SERVERIP=$(nslookup $SERVER |  awk '/^Address: / { print $2 }')
+             echo "10", SERVERIP
+             sed --in-place "s/<SERVER_$SERVERID>/$SERVER/" ./.env
+             echo "11", SERVERIP
+             sed --in-place "s/<IP_$SERVERID>/$SERVERIP/" ./.env
+             SERVERID=$(expr $SERVERID + 1)
+             echo "12"
+           done
+         echo "13"
+    script:
+      - |
+        echo "14"
+        SERVERID=1
+        for SERVER in $SERVERS
+          do
+            cp ./.env ./.env_$SERVERID
+            SERVERIP=$(nslookup $SERVER |  awk '/^Address: / { print $2 }')
+            sed --in-place "s/<SERVER_HOSTNAME>/$SERVER/" ./.env_$SERVERID
+            sed --in-place "s/<SERVER_ID>/$SERVERID/" ./.env_$SERVERID
+            sed --in-place "s/<SERVER_IP>/$SERVERIP/" ./.env_$SERVERID
+            OTHERID=1
+            i=1
+            for OTHER in $SERVERS
+              do
+                if [ $SERVERID -ne $OTHERID ]; then
+                  sed --in-place "s/<SERVER_REPLICAS_$i>/$OTHER/" ./.env_$SERVERID
+                  sed --in-place "s/<OTHER_SERVER_ID_$i>/$OTHERID/" ./.env_$SERVERID
+                  i=$(expr $i + 1)
+                fi
+                OTHERID=$(expr $OTHERID + 1)
+              done
+            if [ $VAULT -eq 1 ]; then
+              ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "mkdir -p $DOCKER_USER_PATH/manifests/vault/$APPLICATION/"
+              scp -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key ./$APPLICATION/role_id ./$APPLICATION/agent.hcl $DOCKER_USER@${SERVER}:$DOCKER_USER_PATH/manifests/vault/$APPLICATION/
+              ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "chmod 755 $DOCKER_USER_PATH/manifests/vault/$APPLICATION/ && chmod 644 $DOCKER_USER_PATH/manifests/vault/$APPLICATION/* "
+            fi
+            if [ "$CONF_FILE" != "" ]; then
+              for CONF in $CONF_FILE
+                do
+                  echo $APPLICATION
+                  echo $CONF
+                  ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "mkdir -p $DOCKER_PATH/$APPLICATION/"
+                  scp -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key ./$APPLICATION/$CONF $DOCKER_USER@${SERVER}:$DOCKER_PATH/$APPLICATION/$CONF
+                  ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "chmod 755 $DOCKER_PATH/$APPLICATION && chmod 644 $DOCKER_PATH/$APPLICATION/*"
+                done
+            fi      
+            scp -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key ./$APPLICATION/$APPLICATION.yml .env_$SERVERID .base-compose.yml .base_compose_test.yml $DOCKER_USER@${SERVER}:$DOCKER_USER_PATH/manifests/
+            ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "docker login --username $EVOSCADA_DOCKER_LOGIN_RW --password $EVOSCADA_DOCKER_PASSWORD_RW evoscada-docker.artifacts...ru"
+            ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "docker compose --file=$DOCKER_USER_PATH/manifests/$APPLICATION.yml --env-file=$DOCKER_USER_PATH/manifests/.env_$SERVERID up --detach --force-recreate"
+            sleep 5
+            ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "docker ps | grep $APPLICATION"
+            SERVERID=$(expr $SERVERID + 1)
+          done

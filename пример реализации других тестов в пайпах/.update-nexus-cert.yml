@@ -1,0 +1,8 @@
+python-qa/.update-nexus-cert.yml
+
+---
+.update-nexus-cert:
+  before_script:
+    - |
+      awk 'BEGIN{c=0} /-----BEGIN CERTIFICATE-----/{c++; fname=sprintf("/usr/local/share/ca-certificates/nexus%d.crt", c)} {print > fname}' <<< "${NEXUS_CERTIFICATE}"
+      update-ca-certificates

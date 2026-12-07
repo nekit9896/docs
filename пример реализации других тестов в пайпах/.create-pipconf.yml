@@ -1,0 +1,15 @@
+python-qa/.create-pipconf.yml
+---
+.create-pipconf:
+  before_script:
+    - |
+      export DECODED_PASSWORD="$(echo "${NEXUS_PASSWORD}" | base64 --decode)"
+      export ENCODED_USER="$(python3 -c 'import urllib.parse, os; print(urllib.parse.quote(os.environ["NEXUS_USER"], safe=""))')"
+      export ENCODED_PASSWORD="$(python3 -c 'import urllib.parse, os; print(urllib.parse.quote(os.environ["DECODED_PASSWORD"], safe=""))')"
+      export PIP_INDEX_URL="https://${ENCODED_USER}:${ENCODED_PASSWORD}@${NEXUS_HOST}/repository/base-pypi/simple"
+      mkdir -p ~/.pip
+      cat <<EOF > ~/.pip/pip.conf
+      [global]
+      trusted-host = ${NEXUS_HOST}
+      EOF
+      export PIP_CONFIG_FILE=~/.pip/pip.conf

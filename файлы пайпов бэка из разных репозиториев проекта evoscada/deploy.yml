@@ -1,0 +1,230 @@
+#sdku-tnsv/deploy.yml
+version: "3.9"
+
+networks:
+  szi_network:
+    driver: bridge
+  scada_app_network:
+    driver: bridge
+
+
+services:
+  keycloak:
+    extends:
+      file: /home/scada-docker/manifests/keycloak.yml
+      service: keycloak
+    healthcheck:
+      test: ["CMD-SHELL", "curl --insecure https://localhost:9443/health/ready | grep UP"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  grant-access:
+    extends:
+      file: /home/scada-docker/manifests/grant-access.yml
+      service: grant-access
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:8011"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  grant-access-front:
+    extends:
+      file: /home/scada-docker/manifests/grant-access-front.yml
+      service: grant-access-front
+    depends_on:
+      grant-access:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --insecure https://localhost:8021"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  grant-access-audit:
+    extends:
+      file: /home/scada-docker/manifests/grant-access-audit.yml
+      service: grant-access-audit
+    depends_on:
+      grant-access-front:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:10110"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+#  grant-access-integrity:
+#    extends:
+#      file: /home/scada-docker/manifests/grant-access-integrity.yml
+#      service: grant-access-integrity
+#    depends_on:
+#      - redis-1
+#      - redis-2
+#      - keycloak
+#      - grant-access
+#    healthcheck:
+#      test: ["CMD-SHELL", "curl http://localhost:10145"]
+#      interval: 30s
+#      timeout: 15s
+#      retries: 10
+
+  nginx:
+    extends:
+      file: /home/scada-docker/manifests/nginx-docker-szi-lawellet.yml
+      service: nginx
+    depends_on:
+      grant-access-audit:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --insecure https://localhost:18443"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  data-manager:
+    extends:
+      file: /home/scada-docker/manifests/data-manager.yml
+      service: data-manager
+    depends_on:
+      nginx:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:10010/actuator/health | grep UP"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  cspa-hmi-backend:
+    extends:
+      file: /home/scada-docker/manifests/cspa-hmi-backend.yml
+      service: cspa-hmi-backend
+    depends_on:
+      data-manager:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:10060/actuator/health | grep UP"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  kafka-ch-replicator:
+    extends:
+      file: /home/scada-docker/manifests/kafka-ch-replicatior.yml
+      service: kafka-ch-replicator
+    depends_on:
+      cspa-hmi-backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "sleep 5"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  kafka-history-writer:
+    extends:
+      file: /home/scada-docker/manifests/kafka-history-writer.yml
+      service: kafka-history-writer
+    depends_on:
+      kafka-ch-replicator:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "sleep 5"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  alarm-service:
+    extends:
+      file: /home/scada-docker/manifests/alarm-service.yml
+      service: alarm-service
+    depends_on:
+      kafka-history-writer:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:10090/actuator/health"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  alarm-view-service:
+    extends:
+      file: /home/scada-docker/manifests/alarm-view-service.yml
+      service: alarm-view-service
+    depends_on:
+      alarm-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:10100/actuator/health | grep UP"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  hmi-frontend-cspa:
+    extends:
+      file: /home/scada-docker/manifests/hmi-frontend-cspa.yml
+      service: hmi-frontend-cspa
+    depends_on:
+      alarm-view-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:10051"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  hmi-frontend-alarms:
+    extends:
+      file: /home/scada-docker/manifests/hmi-frontend-alarms.yml
+      service: hmi-frontend-alarms
+    depends_on:
+      hmi-frontend-cspa:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --insecure http://localhost:10061"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  hmi-frontend-trends:
+    extends:
+      file: /home/scada-docker/manifests/hmi-frontend-trends.yml
+      service: hmi-frontend-trends
+    depends_on:
+      hmi-frontend-alarms:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://hmi-frontend-trends:10181/"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  hmi-frontend-para:
+    extends:
+      file: /home/scada-docker/manifests/hmi-frontend-para.yml
+      service: hmi-frontend-para
+    depends_on:
+      hmi-frontend-trends:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL","curl --insecure https://localhost:10171"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  evo-manager:
+    extends:
+      file: /home/scada-docker/manifests/evo-manager.yml
+      service: evo-manager
+    depends_on:
+      evo-manager:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "sleep 5"]
+      interval: 30s
+      timeout: 15s
+      retries: 10

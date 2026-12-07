@@ -425,7 +425,7 @@ USER root
 
 ADD ./target/ARTIFACT_NAME.ARTIFACT_TYPE /usr/local/app/ARTIFACT_NAME.ARTIFACT_TYPE
 
-RUN curl https://$EVOSCADA_NEXUS_RAW_LOGIN_RO:$EVOSCADA_NEXUS_RAW_PASSWORD_RO@artifacts.tn.tngrp.ru/repository/evoscada-devops-raw/opentelemetry/opentelemetry-javaagent-$OTEL_VERSION.jar --output /usr/local/app/opentelemetry-javaagent.jar
+RUN curl https://$EVOSCADA_NEXUS_RAW_LOGIN_RO:$EVOSCADA_NEXUS_RAW_PASSWORD_RO@artifacts...ru/repository/evoscada-devops-raw/opentelemetry/opentelemetry-javaagent-$OTEL_VERSION.jar --output /usr/local/app/opentelemetry-javaagent.jar
 
 WORKDIR "/usr/local/app/"
 
@@ -19347,7 +19347,7 @@ evo-manager:
     "cspa-hmi-backend-url": "http://127.0.0.1:13060"
   },
   "cspa-dev": {
-    "cspa-hmi-backend-url": "https://cspa-hmi-backend.cspa-dev-01.tn.tngrp.ru"
+    "cspa-hmi-backend-url": "https://cspa-hmi-backend.cspa-dev-01...ru"
   },
   "st-ural": {
     "cspa-hmi-backend-url": "https://cspa-hmi-backend.chern-kalt.scada.local"

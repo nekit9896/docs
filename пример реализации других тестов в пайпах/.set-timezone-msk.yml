@@ -1,0 +1,8 @@
+python-qa/.set-timezone-msk.yml
+
+---
+.set-timezone-msk:
+  before_script:
+    - |
+      ln -sf /usr/share/zoneinfo/Europe/Moscow /etc/localtime
+      echo "Europe/Moscow" > /etc/timezone
