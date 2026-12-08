@@ -3,7 +3,7 @@ id: KB-CALC-MODEL-001
 title: Типы объектов и иерархия (hydro-calculation)
 service: hydro-calculation
 group: domain
-source: confluence/repo_description_hydro-calculation#«Важные константы», #10.BaseAlgorithm, «Точки интеграции»
+source: confluence/repo_description_hydro-calculation#«Важные константы», #10.BaseAlgorithm, «Точки интеграции»; код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/structure/ (Mt/Lu/Kip/Ur/Sglu/PltmParameters.java)
 requires: []
 related: [KB-CALC-TAGS-LU-001, KB-CALC-TAGS-KIP-001, KB-CALC-TAGS-UR-001, KB-CALC-API-001]
 status: verified

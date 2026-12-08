@@ -3,7 +3,7 @@ id: KB-CALC-FORMULA-001
 title: Формулы, единицы измерения, форматтеры (hydro-calculation)
 service: hydro-calculation
 group: formulas
-source: confluence/repo_description_hydro-calculation#«Бизнес-логика», #2.Configuration Layer, #12.Utils
+source: confluence/repo_description_hydro-calculation#«Бизнес-логика», #2.Configuration Layer, #12.Utils; код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/utils/ (UnitConversion.java, PressureFormatter.java), real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/prop/PressureUnits.java
 requires: []
 related: [KB-CALC-ALGO-001, KB-CALC-MODEL-001]
 status: verified

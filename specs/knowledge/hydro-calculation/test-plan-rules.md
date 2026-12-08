@@ -3,7 +3,7 @@ id: KB-CALC-TESTPLAN-001
 title: Тест-план HY-CALC: обозначения сценариев, правила исполнения, чек-лист стенда, допущения, покрытие
 service: hydro-calculation
 group: test-plan
-source: confluence/test-plan-hydro-calculation.md#1.8,#4,#5,#6,#7
+source: confluence/test-plan-hydro-calculation.md#1.8,#4,#5,#6,#7; код — имена из hmi-backend: real_repo_dump/hmi-backend (proto/ProtoValidator.java, service/TagInfoService.java)
 requires: [KB-CALC-TESTSTAND-001]
 related: [KB-HMI-REST-VAL-001, KB-HMI-WS-001, KB-HMI-ERR-001]
 status: verified

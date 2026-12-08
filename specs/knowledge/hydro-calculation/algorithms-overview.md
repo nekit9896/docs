@@ -3,7 +3,7 @@ id: KB-CALC-ALGO-001
 title: AlgoManager, BaseAlgorithm, реестр алгоритмов
 service: hydro-calculation
 group: algorithms
-source: confluence/repo_description_hydro-calculation#4.Algorithm Manager, #10.BaseAlgorithm, #5.Algorithm Status
+source: confluence/repo_description_hydro-calculation#4.Algorithm Manager, #10.BaseAlgorithm, #5.Algorithm Status; код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/alg/BaseAlgorithm.java, real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/AlgoManager.java
 requires: [KB-CALC-OVERVIEW-001]
 related: [KB-CALC-FORMULA-001, KB-CALC-API-001, KB-CALC-STATE-001]
 status: verified

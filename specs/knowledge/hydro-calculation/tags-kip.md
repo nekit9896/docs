@@ -3,7 +3,7 @@ id: KB-CALC-TAGS-KIP-001
 title: Теги датчика давления (KIP_*)
 service: hydro-calculation
 group: tags
-source: confluence/repo_description_hydro-calculation#11.Structure Layer (KipParameters)
+source: confluence/repo_description_hydro-calculation#11.Structure Layer (KipParameters); код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/structure/KipParameters.java
 requires: [KB-CALC-MODEL-001]
 related: [KB-CALC-ALGO-KIP-001, KB-CALC-TAGS-LU-001, KB-CALC-STATE-001]
 status: verified

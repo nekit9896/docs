@@ -3,7 +3,7 @@ id: KB-CALC-TAGS-UR-001
 title: Теги UR / SGLU / GRZDV / ZDV / PLTM
 service: hydro-calculation
 group: tags
-source: confluence/repo_description_hydro-calculation#11.Structure Layer (UrParameters, SgluParameters, GrzdvParameters, ZdvParameters, PltmParameters)
+source: confluence/repo_description_hydro-calculation#11.Structure Layer (UrParameters, SgluParameters, GrzdvParameters, ZdvParameters, PltmParameters); код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/structure/ (UrParameters.java, SgluParameters.java, PltmParameters.java, MtParameters.java)
 requires: [KB-CALC-MODEL-001]
 related: [KB-CALC-ALGO-SGLU-UR-001, KB-CALC-TAGS-LU-001]
 status: verified

@@ -3,7 +3,7 @@ id: KB-CALC-ALGO-LU-GRAV-001
 title: LuGravitySegsAlg — самотёчные участки (HYDRO-173)
 service: hydro-calculation
 group: algorithms
-source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (LuGravitySegsAlg)
+source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (LuGravitySegsAlg); код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/alg/LuGravitySegsAlg.java
 requires: [KB-CALC-ALGO-001, KB-CALC-TAGS-LU-001]
 related: [KB-CALC-FORMULA-001, KB-CALC-SIDEFX-001]
 status: verified

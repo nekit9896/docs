@@ -1,0 +1,65 @@
+{
+  "Regimes" : [ {
+    "Regim" : {
+      "Id" : "1336211",
+      "Name" : "УЯ(ПЯ)18(1/1-0-0-0{7})",
+      "ConfigurationId" : "3511",
+      "Density" : 879.5913696289062,
+      "Viscosity" : 6.063595581054687E-5,
+      "PumpStations" : [ {
+        "Id" : "1911",
+        "Name" : "ПНС ТП Приводино",
+        "InPressure" : 0.8575903260226406,
+        "OutPressure" : 9.707542654336056,
+        "CollectorPressure" : 9.707542654336056
+      }, {
+        "Id" : "2011",
+        "Name" : "МНС ТП Приводино",
+        "InPressure" : 9.707542654336056,
+        "OutPressure" : 35.04867498575788,
+        "CollectorPressure" : 35.10026116947702,
+        "InSetting" : 3.900000000000274,
+        "OutSetting" : 60.00000000000422
+      } ],
+      "PressureSensors" : [ {
+        "Id" : "31711",
+        "Pressure" : 27.507,
+        "Distance" : 539.12
+      }, {
+        "Id" : "40811",
+        "Distance" : 0.0
+      } ]
+    }
+  }, {
+    "Regim" : {
+      "Id" : "1343411",
+      "Name" : "УЯ(ПЯ)21,3(1/1-1-0-0{7})",
+      "ConfigurationId" : "3511",
+      "Density" : 882.4,
+      "Viscosity" : 6.890000000000001E-5,
+      "PumpStations" : [ {
+        "Id" : "1911",
+        "Name" : "ПНС ТП Приводино",
+        "InPressure" : 0.8568980127029507,
+        "OutPressure" : 9.80619941714615,
+        "CollectorPressure" : 9.80619941714615
+      }, {
+        "Id" : "2011",
+        "Name" : "МНС ТП Приводино",
+        "InPressure" : 9.80619941714615,
+        "OutPressure" : 33.79233799633122,
+        "CollectorPressure" : 33.86148077967079,
+        "InSetting" : 3.900000000000274,
+        "OutSetting" : 60.00000000000422
+      } ],
+      "PressureSensors" : [ {
+        "Id" : "31711",
+        "Pressure" : 25.7988,
+        "Distance" : 539.12
+      }, {
+        "Id" : "41911",
+        "Distance" : 0.0
+      } ]
+    }
+  } ]
+}

@@ -1,0 +1,7 @@
+variables:
+  ARTIFACT_TYPE: jar
+
+include:
+  - project: 'evoscada/templates/java-17-docker'
+    ref: master
+    file: 'java-17-docker.yml'

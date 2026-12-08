@@ -3,7 +3,7 @@ id: KB-CALC-ALGO-KIP-001
 title: Алгоритмы Kip* (датчики давления)
 service: hydro-calculation
 group: algorithms
-source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (Kip*)
+source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (Kip*); код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/alg/ (Kip*.java)
 requires: [KB-CALC-ALGO-001, KB-CALC-TAGS-KIP-001]
 related: [KB-CALC-STATE-001, KB-CALC-SIDEFX-001]
 status: verified

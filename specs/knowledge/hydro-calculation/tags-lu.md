@@ -3,7 +3,7 @@ id: KB-CALC-TAGS-LU-001
 title: Теги линейного участка (LU_*)
 service: hydro-calculation
 group: tags
-source: confluence/repo_description_hydro-calculation#11.Structure Layer (LuParameters), #10 (LuDiffQAlg, LuTracingAlg, LuUnifiedAlg)
+source: confluence/repo_description_hydro-calculation#11.Structure Layer (LuParameters), #10 (LuDiffQAlg, LuTracingAlg, LuUnifiedAlg); код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/structure/LuParameters.java
 requires: [KB-CALC-MODEL-001]
 related: [KB-CALC-STATE-001, KB-CALC-ALGO-LU-CTRL-001, KB-CALC-ALGO-LU-DATA-001]
 status: verified

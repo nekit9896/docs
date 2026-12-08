@@ -3,7 +3,7 @@ id: KB-CALC-ALGO-LU-IND-001
 title: Индикаторы контроля и связи (LuIndicatorControlAlg, LuIndicatorLinkAlg)
 service: hydro-calculation
 group: algorithms
-source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (LuIndicatorControlAlg HYDRO-91, LuIndicatorLinkAlg HYDRO-92)
+source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (LuIndicatorControlAlg HYDRO-91, LuIndicatorLinkAlg HYDRO-92); код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/alg/ (LuIndicatorControlAlg.java, LuIndicatorLinkAlg.java)
 requires: [KB-CALC-ALGO-001, KB-CALC-STATE-001]
 related: [KB-CALC-TAGS-LU-001, KB-CALC-ALGO-LU-CTRL-001]
 status: verified

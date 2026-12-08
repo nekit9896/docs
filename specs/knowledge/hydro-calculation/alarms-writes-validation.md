@@ -3,7 +3,7 @@ id: KB-CALC-SIDEFX-001
 title: Алармы, записи тегов, ошибки (side effects)
 service: hydro-calculation
 group: side-effects
-source: confluence/repo_description_hydro-calculation#«Side Effects», #«Обработка ошибок», #7.Error Handling, #10.BaseAlgorithm
+source: confluence/repo_description_hydro-calculation#«Side Effects», #«Обработка ошибок», #7.Error Handling, #10.BaseAlgorithm; код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/errors/ApplicationLogicException.java, real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/utils/JsonValidator.java
 requires: [KB-CALC-ALGO-001, KB-CALC-API-001]
 related: [KB-CALC-MODELLING-001]
 status: verified
