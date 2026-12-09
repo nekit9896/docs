@@ -37,6 +37,8 @@ status: verified
 | `LU1_ALMDEVQAVGSTATION` | Стационарный средний |
 | `LU1_ALMDEVQAVGSTATION2` | Стационарный мгновенный |
 
+> ⚠️ (ревью G55): в коде `LuDiffQAlg` определены **три** аларма дебаланса: `.Alm.AlmDevQmom`, `.Alm.AlmDevQavg`, `.Alm.AlmDevQavgStation` (LuDiffQAlg:35-37). Четвёртый (`AlmDevQavgStation2`) в коде не найден — уточнить у разработки.
+
 **Предусловие:**
 
 - `LU1_CONTROL = 1`

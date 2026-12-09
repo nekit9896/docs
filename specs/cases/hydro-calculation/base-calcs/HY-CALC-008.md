@@ -49,10 +49,10 @@ status: needs-review
 1. `hmi.set("MT1.LU1.TU.TransitionControlOn", true)`
 2. `WAIT(event)`
 3. Проверить `LU1_CONTROL`, `LU1_INDICATORCONTROL`
-4. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 7.0)` — повысить давление (но ниже несущей)
+4. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 7.0)` — повысить давление (⚠️ по формуле это **выше** несущей: Head = 903.3 м > 793.6 м)
 5. `WAIT(event)`
 6. Проверить: `KIP1_ALMDEVMAXRANGE` — должен быть false (подавлен)
-7. Проверить: `LU1_ALMDEVHEADCARRIER` — должен быть false (Head < несущей)
+7. Проверить: `LU1_ALMDEVHEADCARRIER` — должен быть **true** (Head = 903.3 м > несущей 793.6 м; аларм не подавляется)
 
 **Ожидаемый результат:**
 
@@ -60,7 +60,8 @@ status: needs-review
 2. `LU1_INDICATORCONTROL = 5`
 3. `KIP1_PRESSSTATION`, `UR1_QVMOMSTATION` зафиксированы
 4. При Press = 7.0 (выше базового, вне диапазона): `KIP1_ALMDEVMAXRANGE = false` (подавлен)
-5. `LU1_ALMDEVHEADCARRIER = false` (напор 739.3 м < несущей 793.6 м)
+5. `LU1_ALMDEVHEADCARRIER = true` (напор = (7.0/850)×101970 + 63.5 = **903.3 м** > несущей 793.6 м) — аларм несущей **генерируется** даже при Control=2 (ключевая проверка сценария)
+   > ⚠️ (ревью G50): в тест-плане числится «напор 739.3 м < несущей → false» — арифметическая ошибка источника (по формуле KB-CALC-FORMULA-001 при P=7.0 напор 903.3 м). Ожидание исправлено по формуле; если владелец хотел напор ниже несущей — заменить P=7.0 на P=5.5 (Head = 723.3 м < 793.6 м), тогда шаг 7 даёт false.
 6. Алармы дебаланса, скорости — не генерируются
 
 **Дополнительные проверки (переходы из Control=2):**

@@ -9,8 +9,8 @@
 | [HY-CALC-015](HY-CALC-015.md) | Аларм выхода давления за нижнюю границу | R-HYDR-028 | verified |
 | [HY-CALC-016](HY-CALC-016.md) | Давление ровно на границе диапазона: аларм не генерируется | R-HYDR-028 | verified |
 | [HY-CALC-017](HY-CALC-017.md) | Аларм давления не генерируется без контроля (Control = 0) | R-HYDR-028 | verified |
-| [HY-CALC-018](HY-CALC-018.md) | Аларм давления не генерируется при отключённом датчике | R-HYDR-028, R-HYDR-043 | verified |
-| [HY-CALC-073](HY-CALC-073.md) | Комбинированный аларм диапазона (KipPressRangeAlg) | R-HYDR-028 | verified |
+| [HY-CALC-018](HY-CALC-018.md) | Аларм давления не генерируется при отключённом датчике | R-HYDR-028, R-HYDR-043 | needs-review |
+| [HY-CALC-073](HY-CALC-073.md) | Комбинированный аларм диапазона (KipPressRangeAlg) | R-HYDR-028 | needs-review |
 | [HY-CALC-074](HY-CALC-074.md) | Отклонение расхода (UrQVmomDeltaAlg) | R-HYDR-029 | verified |
 | [HY-CALC-075](HY-CALC-075.md) | Дебаланс: реакция на 2-секундном цикле | R-HYDR-033 | verified |
 | [HY-CALC-076](HY-CALC-076.md) | KIP_HEADSTATION: фиксация базового напора | R-HYDR-022 | verified |

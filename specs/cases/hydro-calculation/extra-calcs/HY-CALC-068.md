@@ -35,8 +35,8 @@ status: verified
 
 1. Загрузить конфигурацию в data-manager
 2. `WAIT(60c)` — LuDataThinningAlg
-3. `hmi.get("MT1.LU1.TI.KM")`
-4. `hmi.get("MT1.LU1.TI.Height")`
+3. `hmi.get("MT1.LU1.Km")` *(путь по коду `LuParameters.LU_KM = ".Km"`; G51)*
+4. `hmi.get("MT1.LU1.Height")` *(по коду `LU_HEIGHT = ".Height"`; G51)*
 5. Проверить: длина массивов = 5, краевые точки (0, 60) и (25, 68) на месте
 
 **Ожидаемый результат:**

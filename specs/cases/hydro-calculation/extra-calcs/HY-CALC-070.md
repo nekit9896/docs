@@ -46,6 +46,7 @@ DiffQavgStation = DiffQavg при Station = true (зафиксированное
 
 1. `hmi.set("MT1.LU1.SGLU2.UR2.TI.QVmom", 130.0)` — резкий рост (DiffQmom = 10)
 2. `WAIT(60c)` — DiffQmom = 10, но DiffQavg ещё ~0.5 (только 1 мин из 60)
+   > ⚠️ (ревью G55): по коду `LuDiffQAlg` мгновенный `DiffQmom` пересчитывается **по подписке** на теги краевых расходомеров (дебаунс 1000 мс), а не «на 2-секундном цикле»; цикл 2 с (`calcAvg`) считает `DiffQavg`/`DiffQavgStation`. Лимиты для `AlmDevQavg`/`AlmDevQavgStation` — отдельные теги `DiffQavgLimit*`/`DiffQavgLimitStation*` (не `DiffQmomLimitMax`).
 3. `hmi.get("MT1.LU1.TI.DiffQmom")` → 10.0
 4. `hmi.get("MT1.LU1.TI.DiffQavg")` → ~0.65 (немного выросло)
 5. `hmi.get("MT1.LU1.Alm.AlmDevQmom")` → true (мгновенный аларм)

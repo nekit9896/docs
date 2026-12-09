@@ -27,16 +27,18 @@ status: verified
 
 1. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.0, invalid=true)` — пропал сигнал
 2. `WAIT(event)` — KipAlarmsAlg
-3. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOn")`
+3. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOff")`
 4. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Head")` — проверить invalid
 5. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.0, invalid=false)` — восстановить
 6. `WAIT(event)`
-7. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOn")`
+7. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOff")`
 
 **Ожидаемый результат:**
 
 - Шаг 3: `KIP1_ALMFAILON = true` (Disable=false, invalid=true → сигнал пропал)
 - Шаг 4: `KIP1_HEAD.invalid = true` (напор не рассчитывается по невалидным данным)
 - Шаг 7: `KIP1_ALMFAILON = false` (сброшен при восстановлении)
+
+> ⚠️ (ревью G53, G51): фактический тег аларма в коде — `.Alm.AlmFailOff` (`KipParameters.KipStructure.KIP_ALMFAILOFF`; `KipAlarmsAlg`, HYDRO-368): `AlmFailOff = true` при невалидном `KIP_PRESS`, `false` при валидном. Логика шагов кейса коду соответствует, но имя тега в тест-плане (`AlmFailOn`) отличается — пути в кейсе приведены по коду.
 
 **Teardown:** `RESET()`

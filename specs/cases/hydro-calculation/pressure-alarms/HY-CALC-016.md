@@ -25,10 +25,10 @@ status: verified
 
 1. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.2)` — ровно верхняя
 2. `WAIT(event)`
-3. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevMaxRange")`
+3. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevRangeMax")`
 4. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 4.9)` — ровно нижняя
 5. `WAIT(event)`
-6. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevMinRange")`
+6. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevRangeMin")`
 
 **Ожидаемый результат:**
 

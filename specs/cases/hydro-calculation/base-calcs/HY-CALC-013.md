@@ -54,8 +54,8 @@ status: verified
 
 - Шаг 3: `KIP1_HEAD = (6.5/850)×101970 + 63.5 = 843.0 м`
 - Шаг 4: `LU1_ALMDEVHEADCARRIER = true` (843.0 > 801.3)
-- Шаг 5: `hmi.history` возвращает запись: value=true, text содержит «напор превышает несущую»
-- Шаг 8: `LU1_ALMDEVHEADCARRIER = false` (663.2 < 801.3, сброшен)
+- Шаг 6: `hmi.history` возвращает запись: value=true, text содержит «напор превышает несущую»
+- Шаг 9: `LU1_ALMDEVHEADCARRIER = false` (663.2 < 801.3, сброшен)
 
 **Примечание:** Аларм НЕ подавляется при Control=2. Для проверки — см. HY-CALC-008.
 

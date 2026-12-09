@@ -46,7 +46,7 @@ QVmom_расчёт = QVmom (если Manual = false)
 
 **Ожидаемый результат:**
 
-- Шаг 4: `LU1_DIFFQMOM = 122.0 − 122.5 = −0.5` м³/ч (использован QVmomManual)
-- Шаг 7: `LU1_DIFFQMOM = 122.0 − 120.0 = 2.0` м³/ч (использован QVmom, Manual=false)
+- Шаг 4: `LU1_DIFFQMOM = |122.0 − 122.5| = 0.5` м³/ч (использован QVmomManual) — ⚠️ (G55) в тест-плане: `−0.5`; по коду `LuDiffQAlg` берётся модуль разности (`Math.abs`), знак не сохраняется
+- Шаг 7: `LU1_DIFFQMOM = |122.0 − 120.0| = 2.0` м³/ч (использован QVmom, Manual=false)
 
 **Teardown:** `RESET()`

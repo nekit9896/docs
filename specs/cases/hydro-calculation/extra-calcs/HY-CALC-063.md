@@ -68,14 +68,14 @@ status: needs-review
 **Действия:**
 
 1. `WAIT(60c)` — первый скан планнера (план загружен, определяет режим)
-2. `hmi.get("MT1.LU1.TI.SchedulerRegimName")`
+2. `hmi.get("MT1.LU1.State.ScheduleRegimName")` *(путь по коду `LuParameters.LU_SCHEDULEREGIMNAME = ".State.ScheduleRegimName"`; в тест-плане шага — `TI.SchedulerRegimName`, G51)*
 3. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.PressSchedule")`
 4. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.HeadSchedule")`
 5. `WAIT(60min)` — переход к 07:00 (или сменить время в стенде)
 6. Проверить: режим не изменился (всё ещё «Нормальный», до 22:00)
 7. Сменить время на 22:00 (через системное время стенда или эмуляцию)
 8. `WAIT(60c)` — следующий скан
-9. `hmi.get("MT1.LU1.TI.SchedulerRegimName")`
+9. `hmi.get("MT1.LU1.State.ScheduleRegimName")`
 10. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.PressSchedule")`
 
 **Ожидаемый результат:**

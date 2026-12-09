@@ -49,14 +49,14 @@ volatile-подсказка. Скелет таблицы генерируетс�
 |---|---|---|
 | `.gitignore` | target .idea | — |
 | `.gitlab-ci.yml` | variables: | — |
-| `dd.md` | Погрешность ±30%: 818–1518 ч ≈ 20–38 недель (4.7–8.8 мес). После ревизии ставок (цель ±15%): 993–1343 ч ≈ 25–3 | Оценка трудозатрат разработки сервиса (не про автотесты) |
+| `dd.md` | Погрешность ±30%: 818–1518 ч ≈ 20–38 недель (4.7–8.8 мес). После ревизии ставок (цель ±15%): 993–1343 ч ≈ 25–3 | Личный документ владельца (случайно в дампе) — оценка трудозатрат, не источник фактов |
 | `docs/10_overview/algo.md` | Алгоритмы Гидроуклона | — |
 | `docs/10_overview/overview.md` | Назначение | — |
 | `docs/20_environment/environment.md` | Для работы сервиса нужна настройка окружения, как для типичного приложения [на основе evo-manager](docgen:evo- | — |
 | `docs/60_public-api/planscanner.md` | Импорт плановых значений из АМР Технолог Подготовка файлов для импорта | — |
 | `docs/70_internals/internals.md` | Логическая структура | — |
 | `docs/Contents.md` | - [Описание](10_overview/overview.md) | — |
-| `FUNCTIONALITY.md` | FUNCTIONALITY.md - Документация микросервиса hydro-calculation | — |
+| `FUNCTIONALITY.md` | FUNCTIONALITY.md - Документация микросервиса hydro-calculation | Личный документ владельца (случайно в дампе) — не источник фактов |
 | `pom.xml` | <?xml version="1.0" encoding="UTF-8"?> | Maven-сборка: зависимости, Spring Boot |
 | `readme.md` | Гидроуклон | — |
 | `src/main/java/tnt/evo/hydro/calculation/alg/BaseAlgorithm.java` | public abstract class BaseAlgorithm { | — |

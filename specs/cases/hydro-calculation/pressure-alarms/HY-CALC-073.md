@@ -6,7 +6,7 @@ group: pressure-alarms
 source: confluence/test-plan-hydro-calculation.md#HY-CALC-073
 requires: [KB-CALC-ALGO-KIP-001, KB-CALC-TESTSTAND-001]
 related: [HY-CALC-014, HY-CALC-015, HY-CALC-085]
-status: verified
+status: needs-review
 ---
 
 # HY-CALC-073 — Комбинированный аларм диапазона (KipPressRangeAlg)
@@ -16,6 +16,8 @@ status: verified
 `KIP_PRESSRANGEALARM` — `true` если давление вне диапазона (с любой стороны).
 В отличие от `KipAlmDevRangeMaxMinAlg` (#5), требует дополнительно
 `SGLU_CONTROLON = true`.
+
+> ⚠️ (ревью G52, G54): по коду hydro-calculation тег `KIP_PRESSRANGEALARM` (`.Alm.PressRangeAlarm`) **не имеет писателя** — алгоритм `KipPressRangeAlg` (HYDRO-147) рассчитывает границы `.TI.PressRangeMax/Min`, а не аларм (см. `KipPressRangeAlg.java`). Кроме того, `KipAlmDevRangeMaxMinAlg` (#5) **тоже** требует `SGLU_CONTROLON ≠ 0` (`KipAlmDevRangeMaxMinAlg.java`:107) — утверждение «в отличие от #5» неверно. Кейс требует решения владельца (см. отчёт ревью).
 
 **Формула:**
 
@@ -59,6 +61,6 @@ AND (Press > PressRangeMax OR Press < PressRangeMin)
 - Шаг 3: `KIP1_PRESSRANGEALARM = true` (5.3 > 5.2)
 - Шаг 6: `KIP1_PRESSRANGEALARM = true` (4.8 < 4.9)
 - Шаг 9: `KIP1_PRESSRANGEALARM = false` (5.0 в диапазоне)
-- Шаг 14: `KIP1_PRESSRANGEALARM = false` (SGLU_CONTROLON=false, хотя Press вне диапазона)
+- Шаг 14: `KIP1_PRESSRANGEALARM = false` (SGLU_CONTROLON=false, хотя Press вне диапазона) *(Шаг 14 = часть 2, шаг 5 при сквозной нумерации; шаги 3/6/9 — часть 1)*
 
 **Teardown:** `RESET()`

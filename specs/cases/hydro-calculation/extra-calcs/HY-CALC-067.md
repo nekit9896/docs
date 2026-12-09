@@ -54,7 +54,7 @@ status: verified
 
 1. `hmi.set("MT1.LU1.SGLU1.PLT1.TI.Ro", 850)`
 2. `hmi.set("MT1.LU1.SGLU2.PLT2.TI.Ro", 856)`
-3. `WAIT(1c)` — LuRoDistribAlg (каждую секунду)
+3. `WAIT(1c)` — LuRoDistribAlg (каждую секунду) ⚠️ при `DensTime = 3600 с` пересчёт ограничен интервалом DensTime (G56) — задать `DensTime = 10 с` либо увеличить ожидание
 4. `hmi.get("MT1.LU1.TI.RoDistrib")`
 5. `hmi.set("MT1.LU1.SGLU2.PLT2.TI.Ro", 852)` — разница 2 < 5
 6. `WAIT(1c)`

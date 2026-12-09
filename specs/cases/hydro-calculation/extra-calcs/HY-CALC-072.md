@@ -34,18 +34,18 @@ status: verified
 **Действия:**
 
 1. `WAIT(60c)` — цикл 1
-2. `hmi.get("MT1.LU1.State.ControlAutoTimeLeft")` → 180
+2. `hmi.get("MT1.LU1.Timer.ControlAutoTimeLeft")` → 180
 3. `WAIT(60c)` — цикл 2
-4. `hmi.get("MT1.LU1.State.ControlAutoTimeLeft")` → 120
+4. `hmi.get("MT1.LU1.Timer.ControlAutoTimeLeft")` → 120
 5. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.7)` — скачок (Station → false)
 6. `WAIT(event)`
 7. `hmi.get("MT1.LU1.State.Station")`
-8. `hmi.get("MT1.LU1.State.ControlAutoTimeLeft")`
+8. `hmi.get("MT1.LU1.Timer.ControlAutoTimeLeft")`
 9. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.0)` — стабилизация
 10. `WAIT(130c)` — 120 с стабильности + 10 с margin
 11. `hmi.get("MT1.LU1.State.Station")`
 12. `WAIT(60c)` — следующий цикл
-13. `hmi.get("MT1.LU1.State.ControlAutoTimeLeft")`
+13. `hmi.get("MT1.LU1.Timer.ControlAutoTimeLeft")` *(путь по коду `LuParameters`: `.Timer.ControlAutoTimeLeft`, G51)*
 
 **Ожидаемый результат:**
 

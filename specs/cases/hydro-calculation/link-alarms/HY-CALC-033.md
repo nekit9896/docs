@@ -57,7 +57,7 @@ V = (P_кон − P_нач) / T
 - Шаг 4: `KIP1_PRESSRATE ≈ 0.8` МПа/мин (> 0.05)
 - Шаг 5: `KIP2_PRESSRATE ≈ 0.8` МПа/мин
 - Шаг 6: `LU1_ALMPRESSRATELIMIT = true` (2 ≥ 1)
-- Шаг 7: `hmi.history` возвращает запись: value=true, text содержит «скорость нарастания давления превышает допустимую (0.05 МПа/мин) на 2 датчиках»
-- Шаг 11: `LU1_ALMPRESSRATELIMIT = false` (сброшен)
+- Шаг 8: `hmi.history` возвращает запись: value=true, text содержит «скорость нарастания давления превышает допустимую (0.05 МПа/мин) на 2 датчиках»
+- Шаг 12: `LU1_ALMPRESSRATELIMIT = false` (сброшен)
 
 **Teardown:** `RESET()`

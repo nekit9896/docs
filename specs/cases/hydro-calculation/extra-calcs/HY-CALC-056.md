@@ -32,7 +32,7 @@ HeadRangeMin = (PressRangeMin / ρ) × 101970 + H
 
 **Два контрольных срабатывания:**
 
-1. `HeadRangeMin < H_конфигурации` → аларм (нижняя граница ниже конфигурации)
+1. `HeadRangeMin < H_конфигурации` → аларм (нижняя граница ниже конфигурации) — тег `MT1.LU1.Alm.AlmDevRangeHeadElevation` (`LU_ALMDEVRANGEHEADELEVATION`, код `LuParameters`:57; дополнил ревью)
 2. `HeadRangeMax > CarrierHeadDef` → предупреждающий аларм (верхняя граница выше несущей)
 
 **Предусловие:**

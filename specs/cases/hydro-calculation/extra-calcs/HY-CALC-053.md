@@ -50,4 +50,11 @@ KIP/UR получают его мгновенно. 6 пар унификации
 - Все KIP получили `PressDeltaRangeMin = −0.15`
 - Все UR получили `QVmomDeltaRangeMax = 6.0`
 
+> ⚠️ (ревью, пробел «б»/«г»): описание источника заявляет **6 пар** унификации,
+> действия проверяют 3. Не отработаны пары `UnifiedQVmomDeltaRangeMin →
+> UR_QVMOMDELTARANGEMIN` и `UnifiedPressDeltaScheduleRangeMax/Min →
+> KIP_PRESSDELTASCHEDULERANGEMAX/MIN` (код: `LuUnifiedAlg` + `LuParameters`:68-73).
+> Шаги не добавлял — в источнике не заданы проверяемые значения (не изобретать).
+> См. отчёт ревью, раздел «Полнота покрытия».
+
 **Teardown:** `RESET()`

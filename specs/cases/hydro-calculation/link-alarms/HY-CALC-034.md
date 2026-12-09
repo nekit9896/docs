@@ -55,7 +55,7 @@ status: verified
 **Ожидаемый результат:**
 
 - Шаг 3: `UR1_ALMQVMOMRANGEMAX = true` (127 > 125)
-- Шаг 4: `hmi.history` возвращает запись: value=true, text содержит «расход превышает верхнюю границу 125.0 м³/ч, текущий 127.0 м³/ч»
-- Шаг 7: `UR1_ALMQVMOMRANGEMAX = false` (сброшен)
+- Шаг 5: `hmi.history` возвращает запись: value=true, text содержит «расход превышает верхнюю границу 125.0 м³/ч, текущий 127.0 м³/ч»
+- Шаг 8: `UR1_ALMQVMOMRANGEMAX = false` (сброшен)
 
 **Teardown:** `RESET()`

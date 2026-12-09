@@ -11,13 +11,15 @@
 | [base-calcs](base-calcs/index.md) | §3.1 Базовые расчёты: напор, несущая, контроль | 001–013, 081–082 | 15 | 2 needs-review (008, 081) |
 | [imbalance](imbalance/index.md) | §3.2 Дебаланс расходов | 019–022 | 4 | verified |
 | [stationarity](stationarity/index.md) | §3.3 Стационарность и автопостановка | 023–031 | 9 | verified |
-| [pressure-alarms](pressure-alarms/index.md) | §3.4 Алармы давления | 014–018, 073–080 | 13 | verified |
+| [pressure-alarms](pressure-alarms/index.md) | §3.4 Алармы давления | 014–018, 073–080 | 13 | 2 needs-review (018, 073) |
 | [link-alarms](link-alarms/index.md) | §3.5 Алармы расхода, связи и индикаторы | 032–037 | 6 | verified |
-| [gravity-reliability](gravity-reliability/index.md) | §3.6 Самотёки и достоверность | 038–041 | 4 | verified |
+| [gravity-reliability](gravity-reliability/index.md) | §3.6 Самотёки и достоверность | 038–041 | 4 | 1 needs-review (041) |
 | [extra-calcs](extra-calcs/index.md) | §3.7 Дополнительные расчёты | 042–072 | 31 | 2 needs-review (063, 064) |
-| [cascade](cascade/index.md) | §3.8 Каскадные эффекты | 083–085 | 3 | 1 needs-review (083) |
+| [cascade](cascade/index.md) | §3.8 Каскадные эффекты | 083–085 | 3 | 3 needs-review (083–085) |
 
-**Итого:** 85 кейсов (001–085, без пропусков); verified — 80, needs-review — 5.
+**Итого:** 85 кейсов (001–085, без пропусков); verified — 75, needs-review — 10
+(после ревью тест-плана 2026-12-08: в needs-review переведены 018, 041, 073, 084, 085 —
+расхождения с кодом, см. `meta/discrepancies-2026-12-08.md` G50–G58).
 
 ## Примечания
 

@@ -39,13 +39,13 @@ H_на_km = H_ниже + (H_выше − H_ниже) × (km − km_ниже) / (
 **Действия:**
 
 1. `WAIT(60c)` — KipHeightAlg по циклу
-2. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Height")`
-3. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Km", 50)` — ровно на точке
+2. `hmi.get("MT1.LU1.SGLU1.KIP1.Height")` *(путь по коду `KipParameters.KIP_HEIGHT = ".Height"` — корневой тег датчика, не `.TI.Height`; G51)*
+3. `hmi.set("MT1.LU1.SGLU1.KIP1.Km", 50)` — ровно на точке *(по коду `KIP_KM = ".Km"`)*
 4. `WAIT(60c)`
-5. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Height")`
-6. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Km", 225)` — вне диапазона
+5. `hmi.get("MT1.LU1.SGLU1.KIP1.Height")`
+6. `hmi.set("MT1.LU1.SGLU1.KIP1.Km", 225)` — вне диапазона
 7. `WAIT(60c)`
-8. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Height")`
+8. `hmi.get("MT1.LU1.SGLU1.KIP1.Height")`
 
 **Ожидаемый результат:**
 

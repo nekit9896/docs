@@ -40,17 +40,19 @@ status: verified
 
 1. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 4.8)` — ниже границы
 2. `WAIT(event)`
-3. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevMinRange")`
-4. `hmi.wait_alarm("MT1.LU1.SGLU1.KIP1.Alm.AlmDevMinRange")` — подтвердить доставку
-5. `hmi.history("MT1.LU1.SGLU1.KIP1.Alm.AlmDevMinRange", from=ts_start, to=ts_now)` — проверить текст
+3. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevRangeMin")`
+4. `hmi.wait_alarm("MT1.LU1.SGLU1.KIP1.Alm.AlmDevRangeMin")` — подтвердить доставку
+5. `hmi.history("MT1.LU1.SGLU1.KIP1.Alm.AlmDevRangeMin", from=ts_start, to=ts_now)` — проверить текст
 6. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 4.92)` — вернуть
 7. `WAIT(event)`
-8. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevMinRange")`
+8. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevRangeMin")`
 
 **Ожидаемый результат:**
 
 - Шаг 3: `KIP1_ALMDEVMINRANGE = true` (4.8 < 4.9)
-- Шаг 4: `hmi.history` возвращает запись: value=true, text содержит «ниже минимальной границы диапазона 4.9 МПа, текущее 4.8 МПа»
-- Шаг 7: `KIP1_ALMDEVMINRANGE = false` (сброшен)
+- Шаг 5: `hmi.history` возвращает запись: value=true, text содержит «ниже минимальной границы диапазона 4.9 МПа, текущее 4.8 МПа»
+- Шаг 8: `KIP1_ALMDEVMINRANGE = false` (сброшен)
+
+> ⚠️ (ревью G51): путь аларма — по коду `KipParameters.KipStructure.KIP_ALMDEVRANGEMIN = ".Alm.AlmDevRangeMin"`; в тест-плане — `{KIP}.Alm.AlmDevMinRange` (расхождение «источник ↔ код», подтвердить по метаданным стенда). Нумерация «Шаг 5/Шаг 8» исправлена (в тест-плане смещена на 1).
 
 **Teardown:** `RESET()`

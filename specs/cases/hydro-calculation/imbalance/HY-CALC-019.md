@@ -19,7 +19,7 @@ status: verified
 **Формула:**
 
 ```
-DiffQmom = QVmom_входной − QVmom_выходной
+DiffQmom = |QVmom_входной − QVmom_выходной|   (в коде LuDiffQAlg.calcQVmom: Math.abs(qvFirst − qvLast) — модуль, см. G55)
 ```
 
 **Обоснование:**
