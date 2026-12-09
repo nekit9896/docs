@@ -18,7 +18,7 @@
 | [HY-CALC-011](HY-CALC-011.md) | Несущая давления: пользователь занижает ограничение | R-HYDR-004, R-HYDR-037 | verified |
 | [HY-CALC-012](HY-CALC-012.md) | Несущая давления: пользователь снимает ограничение | R-HYDR-004, R-HYDR-037 | verified |
 | [HY-CALC-013](HY-CALC-013.md) | Напор выше несущей: критический аларм AlmDevHeadCarrier | R-HYDR-031, R-HYDR-003 | verified |
-| [HY-CALC-081](HY-CALC-081.md) | PressManualLimit: невалидные форматы [НИЗКИЙ ПРИОРИТЕТ] | R-HYDR-004 | needs-review |
+| [HY-CALC-081](HY-CALC-081.md) | PressManualLimit: невалидные форматы [ОТМЕНЁН] | R-HYDR-004 | cancelled |
 | [HY-CALC-082](HY-CALC-082.md) | Фильтрация конфигурации: некорректные массивы | R-HYDR-014 | verified |
 
 Кейсы 081–082 размещены в источнике внутри §3.1 (возле несущей/конфигурации),

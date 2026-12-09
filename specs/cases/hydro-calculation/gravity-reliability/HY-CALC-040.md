@@ -13,14 +13,16 @@ status: verified
 
 **Требование:** R-HYDR-043
 **Описание:** Датчик выдаёт невалидные данные (`invalid = true`) при
-`Disable = false` — сигнал пропал. `KipAlarmsAlg` генерирует `AlmFailOn`.
-Невалидные данные не используются для расчёта напора и алармов давления.
+`Disable = false` — сигнал пропал. `KipAlarmsAlg` генерирует `AlmFailOff`
+(«выключение датчика по достоверности значения давления»): `true` при
+невалидном `KIP_PRESS`, `false` при валидном. Невалидные данные не
+используются для расчёта напора и алармов давления.
 
 **Предусловие:**
 
 - `KIP1_DISABLE = false`
 - `KIP1_PRESS = 5.0` (валидный)
-- `KIP1_ALMFAILON = false`
+- `KIP1_ALMFAILOFF = false`
 - `KIP1_HEAD = 663.2` (рассчитан)
 
 **Действия:**
@@ -35,10 +37,10 @@ status: verified
 
 **Ожидаемый результат:**
 
-- Шаг 3: `KIP1_ALMFAILON = true` (Disable=false, invalid=true → сигнал пропал)
+- Шаг 3: `KIP1_ALMFAILOFF = true` (Disable=false, invalid=true → сигнал пропал)
 - Шаг 4: `KIP1_HEAD.invalid = true` (напор не рассчитывается по невалидным данным)
-- Шаг 7: `KIP1_ALMFAILON = false` (сброшен при восстановлении)
+- Шаг 7: `KIP1_ALMFAILOFF = false` (сброшен при восстановлении)
 
-> ⚠️ (ревью G53, G51): фактический тег аларма в коде — `.Alm.AlmFailOff` (`KipParameters.KipStructure.KIP_ALMFAILOFF`; `KipAlarmsAlg`, HYDRO-368): `AlmFailOff = true` при невалидном `KIP_PRESS`, `false` при валидном. Логика шагов кейса коду соответствует, но имя тега в тест-плане (`AlmFailOn`) отличается — пути в кейсе приведены по коду.
+> `verified` (2026-12-08): имя тега в тест-плане (`AlmFailOn`) заменено на фактическое `AlmFailOff` (по коду, G51/G53).
 
 **Teardown:** `RESET()`

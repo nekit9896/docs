@@ -30,7 +30,7 @@ status: verified
 
 | Значение | State | Описание |
 |---|---|---|
-| 0 | ControlOn | Контроль включён |
+| 0 | ControlOn | Контроль не ведётся (Control=0) |
 | 1 | Norm | Нормальный режим |
 | 2 | LonesomeKipAlarmed | Аларм на одиночном датчике |
 | 3 | RangedKipAlarmed | Аларм на датчике с диапазоном |

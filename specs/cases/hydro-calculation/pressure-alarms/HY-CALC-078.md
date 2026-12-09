@@ -13,7 +13,7 @@ status: verified
 
 **Требование:** R-HYDR-043
 **Описание:** Если `PLTM_RO.invalid = true` при `PLTM_DISABLE = false` → аларм
-достоверности `AlmRoInvalid`. Аналог `KIP_ALMFAILON` для плотномера.
+достоверности `AlmRoInvalid`. Аналог `KIP_ALMFAILOFF` для плотномера.
 
 **Предусловие:**
 
