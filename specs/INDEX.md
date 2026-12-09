@@ -43,6 +43,7 @@
 | `knowledge/hydro-calculation/alarms-writes-validation.md` | Алармы, записи тегов, ошибки | KB-CALC-SIDEFX-001 |
 | `knowledge/hydro-calculation/test-stand.md` | Тестовый стенд HY-CALC: компоненты, I/O-механизмы, топики, начальное состояние, cleanup | KB-CALC-TESTSTAND-001 |
 | `knowledge/hydro-calculation/test-plan-rules.md` | Тест-план HY-CALC: обозначения сценариев, правила исполнения, чек-лист, допущения, покрытие | KB-CALC-TESTPLAN-001 |
+| `knowledge/hydro-calculation/tags-configuration.md` | Конфигурация тегов data-manager (tags_configuration): модель данных, где искать теги и описания (verified; открыт вопрос «тест-имена ↔ реальные теги») | KB-CALC-TAGSCFG-001 |
 | `knowledge/hydro-history-and-model/overview.md` | Сервис истории/моделирования: типы сессий, структура | KB-HM-OVERVIEW-001 |
 | `knowledge/hydro-history-and-model/sessions-lifecycle.md` | Сессии: создание, статусы, прикладные сессии, тег-время | KB-HM-SESSIONS-001 |
 | `knowledge/hydro-history-and-model/player-timeline.md` | Плеер: Timeline, tick, предподгрузка | KB-HM-PLAYER-001 |
