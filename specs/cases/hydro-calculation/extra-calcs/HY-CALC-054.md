@@ -59,4 +59,25 @@ HeadLimitMaxCSPA = (LimitMaxPressCSPA / ρ) × 101970 + H (для визуали
 
 > ⚠️ (ревью G51, G53): пути в кейсе приведены по коду — аларм `.Alm.AlmLimitHiCSPA` (`KipParameters.KIP_ALMLIMITHICSPA`; в тест-плане — `Alm.AlmLimitCSPA`), уставка `.TI.PressLimitMaxCSPA` (`KIP_PRESSLIMITMAXCSPA`; в плане — `TI.LimitMaxPressCSPA`). По коду `KipAlarmsAlg` (HYDRO-349): условие `pressure >= threshold` (строгое `>` в тест-плане — расхождение, на значениях кейса не проявляется); аларм считается только при `Disable=false`. Нумерация «Шаг 6/Шаг 9» исправлена (в тест-плане смещена на 1).
 
+**Действия (нет данных → аларм false; граница >=):**
+
+10. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 6.5, invalid=true)` — нет данных
+11. `WAIT(event)`
+12. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmLimitHiCSPA")`
+13. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 6.0, invalid=false)` — ровно на уставке
+14. `WAIT(event)`
+15. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmLimitHiCSPA")`
+
+**Ожидаемый результат (дополнение):**
+
+- Шаг 12: `KIP1_ALMLIMITHICSPA = false` — при невалидных данных аларм не
+  считается и ставится false (код `KipAlarmsAlg`: «считаем только если все
+  данные валидны и датчик активен. Иначе ставим false»)
+- Шаг 15: `KIP1_ALMLIMITHICSPA = true` — давление **ровно равно уставке**;
+  по коду условие `>=` (HYDRO-349), тест-план говорит строго `>` — граничный
+  тест это проявляет (расхождение G53 фиксируется фактическим поведением)
+
+> Расширение 2026-12-08 (покрытие): ветка «нет данных → false» и граница
+> «ровно = уставке ЦСПА» (§4.4) не проверялись.
+
 **Teardown:** `RESET()`

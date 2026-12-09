@@ -59,4 +59,18 @@ status: verified
 
 **Примечание:** Аларм НЕ подавляется при Control=2. Для проверки — см. HY-CALC-008.
 
+**Действия (граница: HeadRangeMax ровно = CarrierHeadDef):**
+
+10. Подобрать давление такое, что `KIP1_HEADRANGEMAX = LU1_CARRIERHEADDEF` (ровно)
+11. `WAIT(event)`
+12. `hmi.get("MT1.LU1.Alm.AlmDevRangeHeadCarrier")`
+
+**Ожидаемый результат (граница):**
+
+- Шаг 12: граничное значение `HeadRangeMax == CarrierHeadDef` — фиксируется
+  фактическое поведение (строгое `>` или `>=` — прогоном; аларм
+  `AlmDevRangeHeadCarrier`, код `LuControlSetAlg.calcAlmDevRangeHeadCarrier`)
+
+> Расширение 2026-12-08 (граница §4.4): граница аларма несущей не проверялась.
+
 **Teardown:** `RESET()`

@@ -50,11 +50,27 @@ KIP/UR получают его мгновенно. 6 пар унификации
 - Все KIP получили `PressDeltaRangeMin = −0.15`
 - Все UR получили `QVmomDeltaRangeMax = 6.0`
 
-> ⚠️ (ревью, пробел «б»/«г»): описание источника заявляет **6 пар** унификации,
-> действия проверяют 3. Не отработаны пары `UnifiedQVmomDeltaRangeMin →
-> UR_QVMOMDELTARANGEMIN` и `UnifiedPressDeltaScheduleRangeMax/Min →
-> KIP_PRESSDELTASCHEDULERANGEMAX/MIN` (код: `LuUnifiedAlg` + `LuParameters`:68-73).
-> Шаги не добавлял — в источнике не заданы проверяемые значения (не изобретать).
-> См. отчёт ревью, раздел «Полнота покрытия».
+**Действия (оставшиеся 3 пары унификации):**
+
+6. `hmi.set("MT1.LU1.TI.UnifiedQVmomDeltaRangeMin", -4.0)`
+7. `hmi.set("MT1.LU1.TI.UnifiedPressDeltaScheduleRangeMax", 0.3)`
+8. `hmi.set("MT1.LU1.TI.UnifiedPressDeltaScheduleRangeMin", -0.3)`
+9. `WAIT(event)` — LuUnifiedAlg
+10. Проверить раскатку:
+   - `hmi.get("UR1.TI.QVmomDeltaRangeMin")` → −4.0
+   - `hmi.get("UR2.TI.QVmomDeltaRangeMin")` → −4.0
+   - `hmi.get("KIP1.TI.PressDeltaScheduleRangeMax")` → 0.3
+   - `hmi.get("KIP1.TI.PressDeltaScheduleRangeMin")` → −0.3
+
+**Ожидаемый результат (оставшиеся пары):**
+
+- Все UR получили `QVmomDeltaRangeMin = −4.0` (`LU_UNIFIED_QVMOMDELTARANGEMIN`,
+  код `LuUnifiedAlg`:49)
+- Все KIP получили `PressDeltaScheduleRangeMax/Min = ±0.3`
+  (`LU_UNIFIED_PRESSDELTASCHEDULERANGEMAX/MIN`, код:58, 67)
+
+> Расширение 2026-12-08 (покрытие): 3 пары из 6 не проверялись. Значения
+> установок — тестовые (в источнике не заданы; по решению владельца — не
+> изобретать факты, а покрыть механизм; значения помечены как тестовые).
 
 **Teardown:** `RESET()`

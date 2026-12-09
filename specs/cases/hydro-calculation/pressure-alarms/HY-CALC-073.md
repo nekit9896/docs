@@ -48,12 +48,18 @@ PressRangeMin = PressStation + PressDeltaRangeMin
 5. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.0, invalid=true)` — невалидность данных
 6. `WAIT(event)`
 7. Проверить `KIP1_PRESSRANGEMAX` — invalid
+8. При невалидной границе: `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 6.0)` — выше любой границы
+9. `WAIT(event)`
+10. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevRangeMax")`
 
 **Ожидаемый результат:**
 
 - Шаг 1: `KIP1_PRESSRANGEMAX = 5.2` (5.0 + 0.2), `KIP1_PRESSRANGEMIN = 4.9` (5.0 − 0.1)
 - Шаг 4: `KIP1_PRESSRANGEMAX = 5.7` (5.5 + 0.2), `KIP1_PRESSRANGEMIN = 5.4` (5.5 − 0.1)
 - Шаг 7: `KIP1_PRESSRANGEMAX.invalid = true` (базовое давление невалидно → NaN)
+- Шаг 10: `KIP1_ALMDEVRANGEMAX = false` — при невалидной границе аларм
+  диапазона не генерируется (код `KipAlmDevRangeMaxMinAlg`:126-127, 141-142:
+  «PressRangeMax/Min невалидны → аларм false»), даже при высоком давлении
 
 **Неопределённое поведение (помечено, не проверяется):**
 

@@ -58,4 +58,21 @@ status: verified
 - Шаг 5: `hmi.history` возвращает запись: value=true, text содержит «расход превышает верхнюю границу 125.0 м³/ч, текущий 127.0 м³/ч»
 - Шаг 8: `UR1_ALMQVMOMRANGEMAX = false` (сброшен)
 
+**Действия (Min-ветка, зеркально):**
+
+9. `hmi.set("MT1.LU1.SGLU1.UR1.TI.QVmom", 113.0)` — ниже нижней границы (115.0)
+10. `WAIT(event)`
+11. `hmi.get("MT1.LU1.SGLU1.UR1.Alm.AlmQVmomRangeMin")`
+12. `hmi.set("MT1.LU1.SGLU1.UR1.TI.QVmom", 116.0)` — вернуть в коридор
+13. `WAIT(event)`
+14. `hmi.get("MT1.LU1.SGLU1.UR1.Alm.AlmQVmomRangeMin")`
+
+**Ожидаемый результат (Min-ветка):**
+
+- Шаг 11: `UR1_ALMQVMOMRANGEMIN = true` (113 < 115)
+- Шаг 14: `UR1_ALMQVMOMRANGEMIN = false` (сброшен)
+
+> Расширение 2026-12-08 (покрытие): Min-ветка `UrAlmDevRangeMaxMinAlg`
+> (оба тега пишутся парой, код:78-80) не проверялась исходным сценарием.
+
 **Teardown:** `RESET()`

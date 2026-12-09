@@ -67,4 +67,20 @@ RemontStatus = 0 AND Disable = true → Disable = false (включаем)
 - Шаг 12: `Disable = true` (команда SetOff)
 - Шаг 15: `Disable = false` (команда SetOn, ремонт не активен)
 
+**Действия (UR/PLTM — те же обработчики):**
+
+16. Повторить шаги 1-15 для `UR1` и `PLTM1` (последовательность сокращённая):
+    - `UR1.State.RemontStatus = 1` → `UR1.State.Disable = true`
+    - `UR1.TU.SetOn` в ремонте → игнорируется
+    - `UR1.State.RemontStatus = 0` → `UR1.State.Disable = false`
+    - то же для `PLTM1`
+
+**Ожидаемый результат (UR/PLTM):**
+
+- Обработчики `SetOn`/`SetOff`/`RemontStatus` у UR и PLTM ведут себя
+  идентично KIP (в коде — общие обработчики `DisableAndRemontStatusAlg`)
+
+> Расширение 2026-12-08 (покрытие): исходный сценарий проверял только KIP;
+> UR/PLTM используют те же обработчики, но не проверялись.
+
 **Teardown:** `RESET()`

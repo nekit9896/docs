@@ -56,3 +56,7 @@ status: verified
 | LuGravitySegsAlg | KB-CALC-ALGO-LU-GRAV-001 |
 | LuIndicatorControlAlg, LuIndicatorLinkAlg | KB-CALC-ALGO-LU-IND-001 |
 | SgluPartGrzdvActivityAlg, SgluVisibleAlg, UrAlmDevRangeMaxMinAlg, UrQVmomDeltaAlg | KB-CALC-ALGO-SGLU-UR-001 |
+
+## Метрика алгоритмов (2026-12-08, по коду)
+
+В alg/ — 42 класса: BaseAlgorithm (каркас, не алгоритм) + 41 алгоритм, зарегистрированный в AlgoManager (§7.1 тест-плана «43» и диаграмма «57» — неверны). Вспомогательные (не бизнес-сценарии, решение владельца 2026-12-08): ChecklistAlg. Бизнесовых алгоритмов — 40, все покрыты сценариями (100%); полнота по тегам/веткам/границам дописана 2026-12-08 (см. кейсы HY-CALC).

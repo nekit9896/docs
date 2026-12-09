@@ -58,4 +58,22 @@ status: verified
 - Шаг 7: `LU1_ALMPRESSDEV = false`
 - Шаг 8: `LU1_INDICATORCONTROL = 2` (вернулся к одиночному)
 
+**Действия (смешанный случай: Max + Min):**
+
+9. `hmi.set("MT1.LU1.SGLU1.KIP2.TI.Press", 4.7)` — второй датчик ниже нижней границы (Min)
+10. `WAIT(event)` — KIP1: Max-отклонение, KIP2: Min-отклонение
+11. `hmi.get("MT1.LU1.Alm.AlmPressDev")`
+12. `hmi.set("MT1.LU1.SGLU1.KIP2.TI.Press", 5.0)` — вернуть
+13. `WAIT(event)`
+14. `hmi.get("MT1.LU1.Alm.AlmPressDev")`
+
+**Ожидаемый результат (смешанный случай):**
+
+- Шаг 11: `LU1_ALMPRESSDEV = true` — два смежных датчика с отклонением,
+  хотя одно выше верхней границы, другое ниже нижней (смешанный Max+Min)
+- Шаг 14: `LU1_ALMPRESSDEV = false`
+
+> Расширение 2026-12-08 (покрытие): смешанный случай (один датчик Max +
+> другой Min) не проверялся — исходный сценарий использовал два Max-отклонения.
+
 **Teardown:** `RESET()`

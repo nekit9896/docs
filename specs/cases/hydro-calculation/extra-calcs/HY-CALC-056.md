@@ -58,4 +58,22 @@ HeadRangeMin = (PressRangeMin / ρ) × 101970 + H
 - `KIP1_HEADDELTARANGEMIN = (0.1 / 850) × 101970 = 12.0 м`
 - Штатно: ни одна граница не нарушает несущую/конфигурацию
 
+**Действия (срабатывание AlmDevRangeHeadElevation):**
+
+5. `hmi.set("MT1.LU1.TI.Height[km_75]", 700.0)` — высота конфигурации выше нижней границы (651.4)
+6. `WAIT(event)`
+7. `hmi.get("MT1.LU1.Alm.AlmDevRangeHeadElevation")`
+8. `hmi.set("MT1.LU1.TI.Height[km_75]", 63.5)` — вернуть
+9. `WAIT(event)`
+10. `hmi.get("MT1.LU1.Alm.AlmDevRangeHeadElevation")`
+
+**Ожидаемый результат (срабатывание):**
+
+- Шаг 7: `LU1_ALMDEVRANGEHEADELEVATION = true` (HeadRangeMin = 651.4 < H = 700 — нижняя граница коридора ниже профиля)
+- Шаг 10: `LU1_ALMDEVRANGEHEADELEVATION = false` (651.4 > 63.5 — штатно)
+
+> Расширение 2026-12-08 (покрытие): срабатывание `AlmDevRangeHeadElevation`
+> (`LU_ALMDEVRANGEHEADELEVATION`, код `LuParameters`:57) не проверялось —
+> исходный сценарий проверял только «штатно».
+
 **Teardown:** `RESET()`

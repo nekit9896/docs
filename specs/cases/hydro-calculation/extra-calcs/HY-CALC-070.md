@@ -65,4 +65,23 @@ DiffQavgStation = DiffQavg при Station = true (зафиксированное
 уменьшить окно усреднения в ИМ (если возможно) или проверять только логику через
 Redis (записать DiffQavg напрямую и проверить аларм).
 
+**Действия (часть 2: DiffQavgStation и AlmDevQavgStation):**
+
+10. Убедиться `LU1_STATION = true`; проверить `LU1_DIFFQAVGSTATION` — зафиксирован
+11. Установить лимиты: `LU1_DIFFQAVGLIMITSTATIONMAX = 1.5`, `LU1_DIFFQAVGLIMITSTATIONMIN = -1.5`
+12. `hmi.set("MT1.LU1.SGLU2.UR2.TI.QVmom", 130.0)` — DiffQavgStation растёт
+13. `WAIT(event)` (цикл `calcAvg`, 2 с)
+14. `hmi.get("MT1.LU1.TI.DiffQavgStation")`
+15. `hmi.get("MT1.LU1.Alm.AlmDevQavgStation")`
+
+**Ожидаемый результат (часть 2):**
+
+- Шаг 10: `LU1_DIFFQAVGSTATION` зафиксирован (значение DiffQavg на момент выхода на стационарность)
+- Шаг 14: `LU1_DIFFQAVGSTATION` обновляется от `DiffQavg` при Station=true
+- Шаг 15: `LU1_ALMDEVQAVGSTATION = true`, когда `|DiffQavgStation| > DiffQavgLimitStationMax`
+  (лимиты — отдельные теги `DiffQavgLimitStationMin/Max`, код `LuDiffQAlg`:123-124)
+
+> Расширение 2026-12-08 (покрытие): `DiffQavgStation`/`AlmDevQavgStation` с
+> лимитами `DiffQavgLimitStation*` не проверялись исходным сценарием.
+
 **Teardown:** `RESET()`
