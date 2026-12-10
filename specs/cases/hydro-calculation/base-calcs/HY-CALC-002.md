@@ -10,6 +10,12 @@ status: verified
 ---
 
 # HY-CALC-002 — Расчётный напор: ручная корректировка высоты
+> **Пилот реальных тегов** (2026-12-08): роли тест-плана → реальные объекты
+> tags_configuration: KIP1 = `UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin` («517,265 км; на выходе НПС Приводино»),
+> LU1 = `UY_MN__LU_PY` (ТУ Приводино-Ярославль). В реальной конфигурации KIP —
+> прямой ребёнок LU (без SGLU в пути тега). Словарь обозначений —
+> docs/tags_configuration/GLOSSARY.md.
+
 
 **Требование:** R-HYDR-001
 **Описание:** Оператор вручную задаёт поправку к высоте (`HeightCorrection`) —
@@ -33,24 +39,24 @@ status: verified
 
 **Предусловие:**
 
-- `KIP1_HEIGHT = 63.5 м` (из конфигурации ТУ)
-- `KIP1_HEIGHTCORRECTION = 70.0 м` (уже задано оператором ранее)
-- `KIP1_MANUAL = false`
-- `KIP1_RO = 850`
-- `KIP1_PRESS = 5.0` МПа (стабильно)
+- `ZDV74_PIN_HEIGHT = 63.5 м` (из конфигурации ТУ)
+- `ZDV74_PIN_HEIGHTCORRECTION = 70.0 м` (уже задано оператором ранее)
+- `ZDV74_PIN_MANUAL = false`
+- `ZDV74_PIN_RO = 850`
+- `ZDV74_PIN_PRESS = 5.0` МПа (стабильно)
 
 **Действия:**
 
-1. `hmi.set("MT1.LU1.SGLU1.KIP1.State.Manual", true)` — включить ручной режим
+1. `hmi.set("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.State.Manual", true)` — включить ручной режим
 2. `WAIT(event)`
-3. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Head")` — проверить при Manual=1
-4. `hmi.set("MT1.LU1.SGLU1.KIP1.State.Manual", false)` — выключить ручной режим
+3. `hmi.get("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.TI.Head")` — проверить при Manual=1
+4. `hmi.set("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.State.Manual", false)` — выключить ручной режим
 5. `WAIT(event)`
-6. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Head")` — проверить при Manual=0
+6. `hmi.get("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.TI.Head")` — проверить при Manual=0
 
 **Ожидаемый результат:**
 
-- При Manual=1: `KIP1_HEAD = 669.7 м` (используется HeightCorrection = 70.0)
-- При Manual=0: `KIP1_HEAD = 663.2 м` (используется Height = 63.5 из конфигурации ТУ)
+- При Manual=1: `ZDV74_PIN_HEAD = 669.7 м` (используется HeightCorrection = 70.0)
+- При Manual=0: `ZDV74_PIN_HEAD = 663.2 м` (используется Height = 63.5 из конфигурации ТУ)
 
 **Teardown:** `RESET()`

@@ -10,6 +10,12 @@ status: verified
 ---
 
 # HY-CALC-003 — Расчётный напор: аномальная плотность
+> **Пилот реальных тегов** (2026-12-08): роли тест-плана → реальные объекты
+> tags_configuration: KIP1 = `UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin` («517,265 км; на выходе НПС Приводино»),
+> LU1 = `UY_MN__LU_PY` (ТУ Приводино-Ярославль). В реальной конфигурации KIP —
+> прямой ребёнок LU (без SGLU в пути тега). Словарь обозначений —
+> docs/tags_configuration/GLOSSARY.md.
+
 
 **Требование:** R-HYDR-001
 **Описание:** Плотность может опуститься ниже 500 кг/м³. Если не заменить на 500 —
@@ -34,32 +40,32 @@ Head = (P / ρ_расчёт) × 101970 + H
 
 **Предусловие:**
 
-- `KIP1_HEIGHT = 63.5 м`
-- `KIP1_RO = 499` кг/м³ (ниже порога 500)
-- `KIP1_MANUAL = false`
-- `KIP1_DISABLE = false`
+- `ZDV74_PIN_HEIGHT = 63.5 м`
+- `ZDV74_PIN_RO = 499` кг/м³ (ниже порога 500)
+- `ZDV74_PIN_MANUAL = false`
+- `ZDV74_PIN_DISABLE = false`
 
 **Действия:**
 
-1. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.0)`
+1. `hmi.set("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.TI.Press", 5.0)`
 2. `WAIT(event)`
-3. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Head")`
+3. `hmi.get("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.TI.Head")`
 
 **Ожидаемый результат:**
 
-- `KIP1_HEAD = (5.0 / 500) × 101970 + 63.5 = 1083.2 м`
+- `ZDV74_PIN_HEAD = (5.0 / 500) × 101970 + 63.5 = 1083.2 м`
 - Плотность заменена на 500 (фактически 499)
 
 **Действия (Ro отсутствует → MIN_DENSITY):**
 
-4. Убрать плотность: `KIP1_RO` невалиден (или удалить `KIP1_ROSCHEDULE`)
-5. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.0)`
+4. Убрать плотность: `ZDV74_PIN_RO` невалиден (или удалить `ZDV74_PIN_ROSCHEDULE`)
+5. `hmi.set("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.TI.Press", 5.0)`
 6. `WAIT(event)`
-7. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Head")`
+7. `hmi.get("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.TI.Head")`
 
 **Ожидаемый результат (Ro отсутствует):**
 
-- Шаг 7: `KIP1_HEAD = (5.0 / 500) × 101970 + 63.5 = 1083.2 м` — при
+- Шаг 7: `ZDV74_PIN_HEAD = (5.0 / 500) × 101970 + 63.5 = 1083.2 м` — при
   отсутствующей плотности берётся `MIN_DENSITY = 500`
   (код `BaseAlgorithm`:39, 144: `density == null → MIN_DENSITY`)
 
