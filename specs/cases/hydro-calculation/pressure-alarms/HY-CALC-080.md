@@ -57,4 +57,22 @@ status: verified
 > Расширение 2026-12-08 (покрытие): `PressScheduleDelta`/`HeadScheduleDelta`
 > (пишет `KipHeadDeltaPressAlg`) не проверялись исходным сценарием.
 
+**Действия (обработчик 7 KipHeadAlg: HeadDeltaSchedule*):**
+
+14. Задать плановые дельты: `KIP1_PRESSDELTASCHEDULEMAX = 0.2`,
+    `KIP1_PRESSDELTASCHEDULEMIN = -0.1`, `KIP1_PRESSDELTASCHEDULERANGEMAX = 0.3`,
+    `KIP1_PRESSDELTASCHEDULERANGEMIN = -0.2`
+15. `WAIT(event)` — KipHeadAlg (обработчик 7)
+16. Проверить `KIP1_HEADDELTASCHEDULEMAX/MIN`, `KIP1_HEADDELTASCHEDULERANGEMAX/MIN`
+
+**Ожидаемый результат (обработчик 7):**
+
+- `KIP1_HEADDELTASCHEDULE* = (dP / Ro) × 101970` при `height = 0`
+  (код `KipHeadAlg.calcHeadDeltaRangeSchedule`); плотность — с fallback
+  `RoSchedule → Ro → MIN_DENSITY=500` (код `getKipScheduleDensityWithFallback`)
+
+> Расширение 2026-12-08 (покрытие): обработчик 7 (`HeadDeltaSchedule*`) —
+> единственный из 7 обработчиков `KipHeadAlg`, не покрытый ни одним кейсом;
+> найден при разборе алгоритма целиком.
+
 **Teardown:** `RESET()`
