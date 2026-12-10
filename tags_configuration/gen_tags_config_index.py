@@ -94,7 +94,8 @@ def main() -> int:
     objects = parse_objects(read_csv("objects.csv"))
     types = parse_types(read_csv("objectTypes.csv"))
     attrs = {name: parse_attrs(f"{name}.csv") for name in
-             ("addressAttrs", "alarmHdlAttrs", "routeAttrs", "smoothAttrs")}
+             ("addressAttrs", "alarmHdlAttrs", "routeAttrs", "smoothAttrs",
+              "generalAttrs", "responsibilityAreaAttrs")}
 
     print("# tags_configuration — карта конфигурации тегов (data-manager)")
     print()
@@ -151,6 +152,8 @@ def main() -> int:
         "alarmHdlAttrs": "обработка алармов: пороги, тексты (`text`/`wentText`), классы, важность",
         "routeAttrs": "маршрутизация в Kafka (`topic`, `descentRule`) — куда публикуется тег",
         "smoothAttrs": "сглаживание значений (`smoothType`, `valueDiff`, `timeDiff`)",
+        "generalAttrs": "свойства тегов: единицы измерения (`Unit`), `order` сортировки",
+        "responsibilityAreaAttrs": "зоны ответственности объектов (ТУ: `HYDRO`/`HYDRO:edit`, МН: `ALL`)",
     }
     for name, pairs in attrs.items():
         print(f"| `{name}.csv` | {meanings[name]} | {len(pairs)} |")

@@ -10,11 +10,7 @@ status: verified
 ---
 
 # HY-CALC-001 — Расчётный напор: номинальный режим
-> **Пилот реальных тегов** (2026-12-08): роли тест-плана → реальные объекты
-> tags_configuration: KIP1 = `UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin` («517,265 км; на выходе НПС Приводино»),
-> LU1 = `UY_MN__LU_PY` (ТУ Приводино-Ярославль). В реальной конфигурации KIP —
-> прямой ребёнок LU (без SGLU в пути тега). Словарь обозначений —
-> docs/tags_configuration/GLOSSARY.md.
+> **Пилот реальных тегов** (2026-12-08, обновлён): роли тест-плана → реальные объекты tags_configuration. Формат тега = <проект>:<объект>.<атрибут>: проект TNSVHYDRO (из projects.csv), KIP1 = PRNK_LU_555_ZDV_75-Pin («557,31 км; до задвижки №75», тип KIP по objects.csv), LU1 = UY_MN__LU_PY (ТУ Приводино-Ярославль). KIP — прямой ребёнок LU (без SGLU в пути). ⚠️ Предыдущий кандидат PRNK_LU_537_ZDV_74-Pin в ручных тестах невалиден — в конфигурации различий с 555 нет (оба active + OPC-UA): валидность живёт в данных, не в конфигурации. Словарь — docs/tags_configuration/GLOSSARY.md.
 
 
 **Требование:** R-HYDR-001
@@ -40,22 +36,22 @@ Head = (P / ρ) × 101970 + H
 **Предусловие:**
 
 - Конфигурация ТУ1 загружена: `LU_KM = [0, 50, 100, 150, 200]`, `LU_HEIGHT = [60, 62, 65, 68, 70]`
-- `ZDV74_PIN_KM = 75` → `ZDV74_PIN_HEIGHT = 63.5 м` (интерполяция между км 50 и 100)
-- `ZDV74_PIN_MANUAL = false`
-- `ZDV74_PIN_RO = 850` кг/м³
-- `ZDV74_PIN_DISABLE = false`
+- `ZDV75_PIN_KM = 75` → `ZDV75_PIN_HEIGHT = 63.5 м` (интерполяция между км 50 и 100)
+- `ZDV75_PIN_MANUAL = false`
+- `ZDV75_PIN_RO = 850` кг/м³
+- `ZDV75_PIN_DISABLE = false`
 - `UY_PY_CONTROL = 0`
 
 **Действия:**
 
-1. `hmi.set("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.TI.Press", 5.0)` — записать давление
+1. `hmi.set("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Press", 5.0)` — записать давление
 2. `WAIT(event)` — KipHeadAlg срабатывает по событию на KIP_PRESS
-3. `hmi.get("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.TI.Head")` — прочитать напор
+3. `hmi.get("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Head")` — прочитать напор
 
 **Ожидаемый результат:**
 
-- `ZDV74_PIN_HEAD = (5.0 / 850) × 101970 + 63.5 = 599.7 + 63.5 = 663.2 м`
-- `ZDV74_PIN_HEAD.invalid = false`
+- `ZDV75_PIN_HEAD = (5.0 / 850) × 101970 + 63.5 = 599.7 + 63.5 = 663.2 м`
+- `ZDV75_PIN_HEAD.invalid = false`
 - Тег присутствует в ответе `hmi.get`
 
 **Teardown:** `RESET()`

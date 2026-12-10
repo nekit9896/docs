@@ -10,27 +10,32 @@
 
 ## Модель данных
 
-Выгрузка из data-manager (конфигурация ЕВО/ИМ) — 6 CSV с разделителем `;`:
+Выгрузка из data-manager (конфигурация ЕВО/ИМ) — 9 CSV с разделителем `;`:
 
 | Файл | Что описывает | Ключ |
 |---|---|---|
 | `objects.csv` | объекты стенда и их иерархия | `parent;name;label;type` — дерево parent→name; `type` — тип из objectTypes |
-| `objectTypes.csv` | типы объектов и их теги-атрибуты | атрибуты вложены папками `State`/`Alm`/`TI`/`TU`; у каждого — label (описание) и valueAttrType (BOOL/INT/FLOAT/STRING/DYN_*) |
-| `addressAttrs.csv` | привязка тега к OPC-UA | `object;parameter` + `reference` (`ns=2;s=...`), `driver`, `direction` |
-| `alarmHdlAttrs.csv` | обработка алармов | `object;parameter` + entries: пороги `lLimit/uLimit`, тексты `text/wentText`, `alertClass`, `importance`; тексты алармов — здесь |
+| `objectTypes.csv` | типы объектов и их теги-атрибуты | атрибуты вложены папками `State`/`Alm`/`TI`/`TU`; у каждого — label (описание) и valueAttrType |
+| `addressAttrs.csv` | привязка к OPC-UA | `object;parameter` + `reference` (`ns=2;s=...`), `driver`, `direction` |
+| `alarmHdlAttrs.csv` | обработка алармов | пороги `lLimit/uLimit`, тексты `text`/`wentText`, `alertClass`, `importance` |
 | `routeAttrs.csv` | маршрутизация в Kafka | `object;parameter;descentRule;topic` (топик `tnsv-hydro-main`) |
 | `smoothAttrs.csv` | сглаживание значений | `object;parameter;smoothType;valueDiff;timeDiff` |
+| `projects.csv` | проекты стенда | `id;name;label` — `TNSV`, `TNSVHYDRO` (наш), `TNSVSMT`; имя проекта — префикс тега |
+| `generalAttrs.csv` | свойства тегов | единицы измерения (`Unit`), `order` |
+| `responsibilityAreaAttrs.csv` | зоны ответственности | ТУ: `["HYDRO","HYDRO:edit"]`, МН: `["ALL"]` |
 
-**Тег = `<name объекта>` + `<путь атрибута>`**: объект из `objects.csv`,
-путь — из его типа в `objectTypes.csv` (напр. `UU_MN__LU_UU` + `.State.Control`).
-В attrs-файлах пара `object;parameter` — это тот же тег.
+**Тег = `<проект>:<name объекта>` + `<путь атрибута>`** (проект — `name` из
+`projects.csv`, на стенде `TNSVHYDRO`; всегда с префиксом, как в реальных
+WS-запросах). В attrs-файлах пара `object;parameter` — тот же тег без
+префикса проекта. `OPERATION` (все `UPSERT`) — операция импорта.
 
-`OPERATION` (все строки `UPSERT`) — тип операции импорта конфигурации.
+⚠️ **Валидность живёт в данных, не в конфигурации** (537 и 555 KIP идентичны,
+но 537 невалиден на практике) — тег для тестов выбирать опытным путём.
+Рабочий тег пилота 001–004: `TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin`.
 
 ⚠️ **Тестовые имена стенда (`MT1.LU1.KIP1`) в конфигурации отсутствуют** —
-это синтетические имена тест-плана, реальные имена data-manager другие
-(напр. `UU_MN__LU_UU`, `USA_NPS___-Pout`). Соответствие «тест-план ↔
-реальные теги» — отдельный вопрос (см. KB-CALC-TAGSCFG-001).
+реальные имена data-manager другие. Соответствие — KB-CALC-TAGSCFG-001 и
+словарь `GLOSSARY.md`.
 
 ## Типы объектов и атрибуты (из objectTypes.csv)
 
@@ -1143,6 +1148,8 @@
 | `alarmHdlAttrs.csv` | обработка алармов: пороги, тексты (`text`/`wentText`), классы, важность | 1476 |
 | `routeAttrs.csv` | маршрутизация в Kafka (`topic`, `descentRule`) — куда публикуется тег | 844 |
 | `smoothAttrs.csv` | сглаживание значений (`smoothType`, `valueDiff`, `timeDiff`) | 38 |
+| `generalAttrs.csv` | свойства тегов: единицы измерения (`Unit`), `order` сортировки | 12 |
+| `responsibilityAreaAttrs.csv` | зоны ответственности объектов (ТУ: `HYDRO`/`HYDRO:edit`, МН: `ALL`) | 7 |
 
 Искать конфигурацию конкретного тега: grep имени объекта в нужном
 attrs-файле (колонка `object`), параметр — в колонке `parameter`.

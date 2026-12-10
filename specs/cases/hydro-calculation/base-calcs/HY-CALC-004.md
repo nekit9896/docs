@@ -10,11 +10,7 @@ status: verified
 ---
 
 # HY-CALC-004 — Расчётный напор: невалидное давление
-> **Пилот реальных тегов** (2026-12-08): роли тест-плана → реальные объекты
-> tags_configuration: KIP1 = `UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin` («517,265 км; на выходе НПС Приводино»),
-> LU1 = `UY_MN__LU_PY` (ТУ Приводино-Ярославль). В реальной конфигурации KIP —
-> прямой ребёнок LU (без SGLU в пути тега). Словарь обозначений —
-> docs/tags_configuration/GLOSSARY.md.
+> **Пилот реальных тегов** (2026-12-08, обновлён): роли тест-плана → реальные объекты tags_configuration. Формат тега = <проект>:<объект>.<атрибут>: проект TNSVHYDRO (из projects.csv), KIP1 = PRNK_LU_555_ZDV_75-Pin («557,31 км; до задвижки №75», тип KIP по objects.csv), LU1 = UY_MN__LU_PY (ТУ Приводино-Ярославль). KIP — прямой ребёнок LU (без SGLU в пути). ⚠️ Предыдущий кандидат PRNK_LU_537_ZDV_74-Pin в ручных тестах невалиден — в конфигурации различий с 555 нет (оба active + OPC-UA): валидность живёт в данных, не в конфигурации. Словарь — docs/tags_configuration/GLOSSARY.md.
 
 
 **Требование:** R-HYDR-001
@@ -28,19 +24,19 @@ Press.invalid → Head.invalid. Без валидного напора нево�
 
 **Предусловие:**
 
-- `ZDV74_PIN_HEIGHT = 63.5 м`, `ZDV74_PIN_RO = 850`, `ZDV74_PIN_MANUAL = false`
-- До теста — штатная работа: `ZDV74_PIN_HEAD = 663.2 м`, `invalid = false`
+- `ZDV75_PIN_HEIGHT = 63.5 м`, `ZDV75_PIN_RO = 850`, `ZDV75_PIN_MANUAL = false`
+- До теста — штатная работа: `ZDV75_PIN_HEAD = 663.2 м`, `invalid = false`
 
 **Действия:**
 
-1. `hmi.set("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.TI.Press", 5.0, invalid=true)` — записать невалидное давление
+1. `hmi.set("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Press", 5.0, invalid=true)` — записать невалидное давление
 2. `WAIT(event)`
-3. `hmi.get("UY_MN__LU_PY.PRNK_LU_537_ZDV_74-Pin.TI.Head")`
+3. `hmi.get("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Head")`
 
 **Ожидаемый результат:**
 
-- `ZDV74_PIN_HEAD.invalid = true` (или тег отсутствует)
-- Числовое значение `ZDV74_PIN_HEAD` не имеет значения (не используется)
+- `ZDV75_PIN_HEAD.invalid = true` (или тег отсутствует)
+- Числовое значение `ZDV75_PIN_HEAD` не имеет значения (не используется)
 - Алармы по невалидным данным не генерируются
 
 **Teardown:** `RESET()`
