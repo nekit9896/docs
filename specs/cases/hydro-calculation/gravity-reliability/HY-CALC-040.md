@@ -13,30 +13,34 @@ status: verified
 
 **Требование:** R-HYDR-043
 **Описание:** Датчик выдаёт невалидные данные (`invalid = true`) при
-`Disable = false` — сигнал пропал. `KipAlarmsAlg` генерирует `AlmFailOn`.
-Невалидные данные не используются для расчёта напора и алармов давления.
+`Disable = false` — сигнал пропал. `KipAlarmsAlg` генерирует `AlmFailOff`
+(«выключение датчика по достоверности значения давления»): `true` при
+невалидном `KIP_PRESS`, `false` при валидном. Невалидные данные не
+используются для расчёта напора и алармов давления.
 
 **Предусловие:**
 
 - `KIP1_DISABLE = false`
 - `KIP1_PRESS = 5.0` (валидный)
-- `KIP1_ALMFAILON = false`
+- `KIP1_ALMFAILOFF = false`
 - `KIP1_HEAD = 663.2` (рассчитан)
 
 **Действия:**
 
 1. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.0, invalid=true)` — пропал сигнал
 2. `WAIT(event)` — KipAlarmsAlg
-3. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOn")`
+3. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOff")`
 4. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Head")` — проверить invalid
 5. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.0, invalid=false)` — восстановить
 6. `WAIT(event)`
-7. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOn")`
+7. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOff")`
 
 **Ожидаемый результат:**
 
-- Шаг 3: `KIP1_ALMFAILON = true` (Disable=false, invalid=true → сигнал пропал)
+- Шаг 3: `KIP1_ALMFAILOFF = true` (Disable=false, invalid=true → сигнал пропал)
 - Шаг 4: `KIP1_HEAD.invalid = true` (напор не рассчитывается по невалидным данным)
-- Шаг 7: `KIP1_ALMFAILON = false` (сброшен при восстановлении)
+- Шаг 7: `KIP1_ALMFAILOFF = false` (сброшен при восстановлении)
+
+> `verified` (2026-12-08): имя тега в тест-плане (`AlmFailOn`) заменено на фактическое `AlmFailOff` (по коду, G51/G53).
 
 **Teardown:** `RESET()`

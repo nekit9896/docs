@@ -43,4 +43,21 @@ status: verified
 - Шаг 6: `KIP1_TRACESPRESS = []` (очищен)
 - Шаг 7: `LU1_TU_TRACESOFF = false` (сброшен)
 
+**Действия (часть 3: очистка всех массивов при TracesOff):**
+
+8. Накопить записи во всех массивах (KIP1: `TracesPress`, `TracesHead`,
+   `TracesPressDelta`, `TracesHeadDelta`; UR1: `TracesQVmom`, `TracesQVmomDelta`)
+9. `hmi.set("MT1.LU1.TU.TracesOff", true)`
+10. `WAIT(event)`
+11. Проверить все 6 массивов — пусты
+
+**Ожидаемый результат (часть 3):**
+
+- Шаг 11: все 6 массивов очищены (KIP: TracesPress/Head/PressDelta/HeadDelta,
+  UR: TracesQVmom/QVmomDelta) — очистка касается всех регистрируемых массивов,
+  а не только `TracesPress`
+
+> Расширение 2026-12-08 (покрытие): очистка проверялась только для
+> `TracesPress`; расширено на все массивы трассировки.
+
 **Teardown:** `RESET()`

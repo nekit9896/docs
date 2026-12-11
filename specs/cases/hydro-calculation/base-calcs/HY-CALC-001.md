@@ -10,6 +10,8 @@ status: verified
 ---
 
 # HY-CALC-001 — Расчётный напор: номинальный режим
+> **Пилот реальных тегов** (2026-12-08, обновлён): роли тест-плана → реальные объекты tags_configuration. Формат тега = <проект>:<объект>.<атрибут>: проект TNSVHYDRO (из projects.csv), KIP1 = PRNK_LU_555_ZDV_75-Pin («557,31 км; до задвижки №75», тип KIP по objects.csv), LU1 = UY_MN__LU_PY (ТУ Приводино-Ярославль). KIP — прямой ребёнок LU (без SGLU в пути). ⚠️ Предыдущий кандидат PRNK_LU_537_ZDV_74-Pin в ручных тестах невалиден — в конфигурации различий с 555 нет (оба active + OPC-UA): валидность живёт в данных, не в конфигурации. Словарь — docs/tags_configuration/GLOSSARY.md.
+
 
 **Требование:** R-HYDR-001
 **Описание:** Базовый расчёт пьезометрического напора. Давление от СДКУ
@@ -34,22 +36,25 @@ Head = (P / ρ) × 101970 + H
 **Предусловие:**
 
 - Конфигурация ТУ1 загружена: `LU_KM = [0, 50, 100, 150, 200]`, `LU_HEIGHT = [60, 62, 65, 68, 70]`
-- `KIP1_KM = 75` → `KIP1_HEIGHT = 63.5 м` (интерполяция между км 50 и 100)
-- `KIP1_MANUAL = false`
-- `KIP1_RO = 850` кг/м³
-- `KIP1_DISABLE = false`
-- `LU1_CONTROL = 0`
+- `ZDV75_PIN_KM = 75` → `ZDV75_PIN_HEIGHT = 63.5 м` (интерполяция между км 50 и 100)
+- `ZDV75_PIN_MANUAL = false`
+- `ZDV75_PIN_RO = 850` кг/м³
+- `ZDV75_PIN_DISABLE = false`
+- `UY_PY_CONTROL = 0`
 
 **Действия:**
 
-1. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.0)` — записать давление
+1. `hmi.set("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Press", 5.0)` — записать давление
 2. `WAIT(event)` — KipHeadAlg срабатывает по событию на KIP_PRESS
-3. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Head")` — прочитать напор
+3. `hmi.get("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Head")` — прочитать напор
 
 **Ожидаемый результат:**
 
-- `KIP1_HEAD = (5.0 / 850) × 101970 + 63.5 = 599.7 + 63.5 = 663.2 м`
-- `KIP1_HEAD.invalid = false`
+- `ZDV75_PIN_HEAD = (5.0 / 850) × 101970 + 63.5 = 599.7 + 63.5 = 663.2 м`
+- `ZDV75_PIN_HEAD.invalid = false`
 - Тег присутствует в ответе `hmi.get`
 
 **Teardown:** `RESET()`
+
+ТУ а потом нпс слепил - так нельзя
+на нпс нет датчиков давления

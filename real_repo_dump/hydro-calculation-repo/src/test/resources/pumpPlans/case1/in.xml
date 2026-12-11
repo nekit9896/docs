@@ -1,0 +1,21 @@
+<Regims>
+    <regim config_ID="3511" regim_ID="1336211" RegimFullName="УЯ(ПЯ)18(1/1-0-0-0{7}) / УЯ(ПЯ)18(1/1-0-0-0{7})"
+           RegimName="УЯ(ПЯ)18(1/1-0-0-0{7})"  Date_of_creation="2023-07-24T13:17:48.443"
+           Ro="8.795913696289063e+002" Nu="6.063595581054687e-005">
+        <PipelinePressure Sensor_ID="31711" Pressure="27.507" Section_ID="15470911" RouteKMbegin="2.164985300000000e+001" RealKM="5.391200000000000e+002"/>
+        <PipelinePressure Sensor_ID="40811" Pressure="N/A" Section_ID="21000511" RouteKMbegin="0.000000000000000e+000" RealKM="0.000000000000000e+000"/>
+        <PumpStation id="1911" Name="ПНС ТП Приводино" Pin="8.575903260226406e-001" Pout="9.707542654336056e+000" Pcol="9.707542654336056e+000"/>
+        <PumpStation id="2011" Name="МНС ТП Приводино" Pin="9.707542654336056e+000" Pout="3.504867498575788e+001" Pcol="3.510026116947702e+001"
+                     PsetIN="3.900000000000274e+000" PsetOUT="6.000000000000422e+001"/>
+    </regim>
+    <regim config_ID="3511" regim_ID="1343411" RegimFullName="УЯ(ПЯ)21,3(1/1-1-0-0{7}) / УЯ(ПЯ)21,3(1/1-1-0-0{7})"
+           RegimName="УЯ(ПЯ)21,3(1/1-1-0-0{7})" Date_of_creation="2023-12-26T13:16:38.773"
+           Ro="8.824000000000000e+002" Nu="6.890000000000001e-005">
+        <PipelinePressure Sensor_ID="31711" Pressure="25.7988" Section_ID="15470911" RouteKMbegin="2.164985300000000e+001" RealKM="5.391200000000000e+002"/>
+        <PipelinePressure Sensor_ID="41911" Pressure="N/A" Section_ID="13999111" RouteKMbegin="0.000000000000000e+000" RealKM="0.000000000000000e+000"/>
+        <PumpStation id="1911" Name="ПНС ТП Приводино" Pin="8.568980127029507e-001" Pout="9.806199417146150e+000" Pcol="9.806199417146150e+000"/>
+        <PumpStation id="2011" Name="МНС ТП Приводино" Pin="9.806199417146150e+000" Pout="3.379233799633122e+001" Pcol="3.386148077967079e+001"
+                     PsetIN="3.900000000000274e+000" PsetOUT="6.000000000000422e+001"/>
+        </regim>
+
+</Regims>

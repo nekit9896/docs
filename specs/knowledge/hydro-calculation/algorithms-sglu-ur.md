@@ -3,7 +3,7 @@ id: KB-CALC-ALGO-SGLU-UR-001
 title: Алгоритмы Sglu*/Ur* (сегменты, расходомеры)
 service: hydro-calculation
 group: algorithms
-source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (SgluPartGrzdvActivityAlg, SgluVisibleAlg, UrAlmDevRangeMaxMinAlg, UrQVmomDeltaAlg)
+source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (SgluPartGrzdvActivityAlg, SgluVisibleAlg, UrAlmDevRangeMaxMinAlg, UrQVmomDeltaAlg); код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/alg/ (SgluPartGrzdvActivityAlg.java, SgluVisibleAlg.java, UrAlmDevRangeMaxMinAlg.java, UrQVmomDeltaAlg.java)
 requires: [KB-CALC-ALGO-001, KB-CALC-TAGS-UR-001]
 related: [KB-CALC-TAGS-LU-001, KB-CALC-SIDEFX-001]
 status: verified

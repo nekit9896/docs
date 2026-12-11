@@ -3,7 +3,7 @@ id: KB-CALC-ALGO-LU-CTRL-001
 title: Алгоритмы Lu*: контроль, алармы, несущая (LuAlm*, LuAutoControl*, LuControl*, LuCounterKip, LuMaxAllowableP, LuNewControlTime, Checklist, DisableAndRemont, GrzdvState)
 service: hydro-calculation
 group: algorithms
-source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (соответствующие Lu*), #11.LuParameters
+source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (соответствующие Lu*), #11.LuParameters; код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/alg/ (LuControl*.java, LuAutoControl*.java, LuAlm*.java, LuStationAlg.java, LuNewControlTimeAlg.java)
 requires: [KB-CALC-ALGO-001, KB-CALC-TAGS-LU-001]
 related: [KB-CALC-STATE-001, KB-CALC-SIDEFX-001, KB-CALC-ALGO-LU-IND-001]
 status: verified

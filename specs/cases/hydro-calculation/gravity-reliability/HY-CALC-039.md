@@ -63,7 +63,7 @@ Head_possible = Head − GravityPossible
 - Шаг 4: `LU1_ALMGRAVITY = false` (Head = 402 > 400, реального самотека нет)
 - Шаг 5: `LU1_ALMGRAVITYPOSSIBLE = true` (Head − 50 = 352 < 400, риск)
 - Шаг 6: `LU1_PASSPOINTSPOSSIBLE = [65]`
-- Шаг 7: `hmi.history` возвращает запись: value=true, text содержит «риск перехода в самотечный режим, перевальная точка на км 65»
-- Шаг 10: `LU1_ALMGRAVITYPOSSIBLE = false` (риск устранён)
+- Шаг 8: `hmi.history` возвращает запись: value=true, text содержит «риск перехода в самотечный режим, перевальная точка на км 65»
+- Шаг 11: `LU1_ALMGRAVITYPOSSIBLE = false` (риск устранён)
 
 **Teardown:** `RESET()`

@@ -40,9 +40,9 @@ status: verified
 **Действия:**
 
 1. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.PressDeltaRangeMax", 1.5)` — завысить дельту
-2. `WAIT(event)` — пересчёт RangeMax и HeadRangeMax
+2. `WAIT(2c)` — пересчёт RangeMax и HeadRangeMax + проверка аларма по таймеру (LuControlSetAlg, период 1 с)
 3. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.HeadRangeMax")`
-4. Проверить аларм (тег уточняется — вероятно `KIP_ALMDEVRANGEHEADCARRIER`)
+4. `hmi.get("MT1.LU1.Alm.AlmDevRangeHeadCarrier")` — тег подтверждён кодом: `LuParameters.LU_ALMDEVRANGEHEADCARRIER = ".Alm.AlmDevRangeHeadCarrier"` (аларм на уровне **ЛУ**, пишет `LuControlSetAlg.calcAlmDevRangeHeadCarrier`); неопределённость источника «вероятно KIP_ALMDEVRANGEHEADCARRIER» снята (G57)
 5. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.PressDeltaRangeMax", 0.2)` — вернуть
 6. `WAIT(event)`
 7. Проверить: аларм сброшен

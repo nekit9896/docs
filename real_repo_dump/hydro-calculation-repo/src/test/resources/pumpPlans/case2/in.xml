@@ -1,0 +1,146 @@
+<pumpingPlan>
+    <pr Plan_report_id="1033411" RegimMap_id="1042111" Month="11" Year="2025" Config_id="3511" Config_name="Приводино-Ярославль" RegimMap_type="1">
+        <Description/>
+        <day Day_No="1" Q_plan="50.964" unit_Q_plan="тыс.т.\сут.">
+            <regim Regim_id="1366111" Regim_full_name="УЯ(ПЯ)51(1/2-2-2-2{108}) / УЯ(ПЯ)51(1/2-2-2-2{108})"
+                   Begin_hour="0.000000000000000e+000" End_hour="2.400000000000000e+001"
+                   Ro="8.752769775390625e+002" Nu="5.938214111328125e-005">
+                <Description/>
+                <Condition_info/>
+                <PScnt>5</PScnt>
+                <PUcnt>9</PUcnt>
+                <PSandPU>
+                    <PumpStation id="1911" Name="ПНС ТП Приводино" Pin="6.183435767681634e-001" Pout="7.996266623344900e+000" Pcol="7.996266623344900e+000">
+                        <PumpUnit id="5211" Name="ПНА -1 ПНС Приводино" N="6.996000000000000e+002"/>
+                    </PumpStation>
+                    <PumpStation id="2111" Name="МНС ТП Нюксеница" Pin="7.597753945210697e+000" Pout="4.753005190059361e+001" Pcol="4.753642788375304e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="6011" Name="Н-1 МНС Нюксеница" N="1.799000000000000e+003"/>
+                        <PumpUnit id="6211" Name="Н-3 МНС Нюксеница" N="1.809000000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2211" Name="МНС Погорелово" Pin="9.488637647726920e+000" Pout="4.969803157611346e+001" Pcol="4.977139846636060e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="6411" Name="Н-1 МНС Погорелово" N="1.843700000000000e+003"/>
+                        <PumpUnit id="6711" Name="Н-4 МНС Погорелово" N="1.913800000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2311" Name="МНС Грязовец" Pin="7.589483149035728e+000" Pout="4.744017446410489e+001" Pcol="4.751354102256897e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="7311" Name="Н-3 МНС Грязовец" N="1.788800000000000e+003"/>
+                        <PumpUnit id="7511" Name="Н-1 МНС Грязовец" N="1.778800000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2011" Name="МНС ТП Приводино" Pin="7.996266623344900e+000" Pout="4.732134351446995e+001" Pcol="4.740280954291819e+001" PsetIN="3.900000000000274e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="5711" Name="Н-2 МНС Приводино" N="1.749800000000000e+003"/>
+                        <PumpUnit id="5911" Name="Н-4 МНС Приводино" N="1.768700000000000e+003"/>
+                    </PumpStation>
+                </PSandPU>
+                <QConsumptionPoints>
+                    <TankPark signedQ="2.123511819619860e+006" unit="кг/ч" P="5.883989999999999e+004" TankParkName="РП Приводино ТП Приводино" id="211" signedQARMT="50.9643" unitARMT="тыс.т.\сут."/>
+                    <TankPark signedQ="-2.123511819619860e+006" unit="кг/ч" P="3.491167400000000e+005" TankParkName="Резервуарный парк ТП Ярославль" id="1811" signedQARMT="-50.9643" unitARMT="тыс.т.\сут."/>
+                </QConsumptionPoints>
+                <ProductType/>
+            </regim>
+        </day>
+        <day Day_No="2" Q_plan="50.964" unit_Q_plan="тыс.т.\сут.">
+            <regim Regim_id="1366111" Regim_full_name="УЯ(ПЯ)51(1/2-2-2-2{108}) / УЯ(ПЯ)51(1/2-2-2-2{108})"
+                   Begin_hour="0.000000000000000e+000" End_hour="2.400000000000000e+001"
+                   Ro="8.752769775390625e+002" Nu="5.938214111328125e-005">
+                <Description/>
+                <Condition_info/>
+                <PScnt>5</PScnt>
+                <PUcnt>9</PUcnt>
+                <PSandPU>
+                    <PumpStation id="1911" Name="ПНС ТП Приводино" Pin="6.183435767681634e-001" Pout="7.996266623344900e+000" Pcol="7.996266623344900e+000">
+                        <PumpUnit id="5211" Name="ПНА -1 ПНС Приводино" N="6.996000000000000e+002"/>
+                    </PumpStation>
+                    <PumpStation id="2111" Name="МНС ТП Нюксеница" Pin="7.597753945210697e+000" Pout="4.753005190059361e+001" Pcol="4.753642788375304e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="6011" Name="Н-1 МНС Нюксеница" N="1.799000000000000e+003"/>
+                        <PumpUnit id="6211" Name="Н-3 МНС Нюксеница" N="1.809000000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2211" Name="МНС Погорелово" Pin="9.488637647726920e+000" Pout="4.969803157611346e+001" Pcol="4.977139846636060e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="6411" Name="Н-1 МНС Погорелово" N="1.843700000000000e+003"/>
+                        <PumpUnit id="6711" Name="Н-4 МНС Погорелово" N="1.913800000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2311" Name="МНС Грязовец" Pin="7.589483149035728e+000" Pout="4.744017446410489e+001" Pcol="4.751354102256897e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="7311" Name="Н-3 МНС Грязовец" N="1.788800000000000e+003"/>
+                        <PumpUnit id="7511" Name="Н-1 МНС Грязовец" N="1.778800000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2011" Name="МНС ТП Приводино" Pin="7.996266623344900e+000" Pout="4.732134351446995e+001" Pcol="4.740280954291819e+001" PsetIN="3.900000000000274e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="5711" Name="Н-2 МНС Приводино" N="1.749800000000000e+003"/>
+                        <PumpUnit id="5911" Name="Н-4 МНС Приводино" N="1.768700000000000e+003"/>
+                    </PumpStation>
+                </PSandPU>
+                <QConsumptionPoints>
+                    <TankPark signedQ="2.123511819619860e+006" unit="кг/ч" P="5.883989999999999e+004" TankParkName="РП Приводино ТП Приводино" id="211" signedQARMT="50.9643" unitARMT="тыс.т.\сут."/>
+                    <TankPark signedQ="-2.123511819619860e+006" unit="кг/ч" P="3.491167400000000e+005" TankParkName="Резервуарный парк ТП Ярославль" id="1811" signedQARMT="-50.9643" unitARMT="тыс.т.\сут."/>
+                </QConsumptionPoints>
+                <ProductType/>
+            </regim>
+        </day>
+        <day Day_No="14" Q_plan="50.964" unit_Q_plan="тыс.т.\сут.">
+            <regim Regim_id="1366111" Regim_full_name="УЯ(ПЯ)51(1/2-2-2-2{108}) / УЯ(ПЯ)51(1/2-2-2-2{108})" Begin_hour="0.000000000000000e+000" End_hour="2.400000000000000e+001" Ro="8.752769775390625e+002" Nu="5.938214111328125e-005">
+                <Description/>
+                <Condition_info>Очистка:
+                    0:00 - 12:00 Q: 0 ... 58,29 тыс. тонн ДУ "ДУ Погорелово-Грязовец"</Condition_info>
+                <PScnt>5</PScnt>
+                <PUcnt>9</PUcnt>
+                <PSandPU>
+                    <PumpStation id="1911" Name="ПНС ТП Приводино" Pin="6.183435767681634e-001" Pout="7.996266623344900e+000" Pcol="7.996266623344900e+000">
+                        <PumpUnit id="5211" Name="ПНА -1 ПНС Приводино" N="6.996000000000000e+002"/>
+                    </PumpStation>
+                    <PumpStation id="2111" Name="МНС ТП Нюксеница" Pin="7.597753945210697e+000" Pout="4.753005190059361e+001" Pcol="4.753642788375304e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="6011" Name="Н-1 МНС Нюксеница" N="1.799000000000000e+003"/>
+                        <PumpUnit id="6211" Name="Н-3 МНС Нюксеница" N="1.809000000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2211" Name="МНС Погорелово" Pin="9.488637647726920e+000" Pout="4.969803157611346e+001" Pcol="4.977139846636060e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="6411" Name="Н-1 МНС Погорелово" N="1.843700000000000e+003"/>
+                        <PumpUnit id="6711" Name="Н-4 МНС Погорелово" N="1.913800000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2311" Name="МНС Грязовец" Pin="7.589483149035728e+000" Pout="4.744017446410489e+001" Pcol="4.751354102256897e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="7311" Name="Н-3 МНС Грязовец" N="1.788800000000000e+003"/>
+                        <PumpUnit id="7511" Name="Н-1 МНС Грязовец" N="1.778800000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2011" Name="МНС ТП Приводино" Pin="7.996266623344900e+000" Pout="4.732134351446995e+001" Pcol="4.740280954291819e+001" PsetIN="3.900000000000274e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="5711" Name="Н-2 МНС Приводино" N="1.749800000000000e+003"/>
+                        <PumpUnit id="5911" Name="Н-4 МНС Приводино" N="1.768700000000000e+003"/>
+                    </PumpStation>
+                </PSandPU>
+                <QConsumptionPoints>
+                    <TankPark signedQ="2.123511819619860e+006" unit="кг/ч" P="5.883989999999999e+004" TankParkName="РП Приводино ТП Приводино" id="211" signedQARMT="50.9643" unitARMT="тыс.т.\сут."/>
+                    <TankPark signedQ="-2.123511819619860e+006" unit="кг/ч" P="3.491167400000000e+005" TankParkName="Резервуарный парк ТП Ярославль" id="1811" signedQARMT="-50.9643" unitARMT="тыс.т.\сут."/>
+                </QConsumptionPoints>
+                <ProductType/>
+            </regim>
+        </day>
+        <day Day_No="30" Q_plan="50.964" unit_Q_plan="тыс.т.\сут.">
+            <regim Regim_id="1366111" Regim_full_name="УЯ(ПЯ)51(1/2-2-2-2{108}) / УЯ(ПЯ)51(1/2-2-2-2{108})" Begin_hour="0.000000000000000e+000" End_hour="2.400000000000000e+001" Ro="8.752769775390625e+002" Nu="5.938214111328125e-005">
+                <Description/>
+                <Condition_info/>
+                <PScnt>5</PScnt>
+                <PUcnt>9</PUcnt>
+                <PSandPU>
+                    <PumpStation id="1911" Name="ПНС ТП Приводино" Pin="6.183435767681634e-001" Pout="7.996266623344900e+000" Pcol="7.996266623344900e+000">
+                        <PumpUnit id="5211" Name="ПНА -1 ПНС Приводино" N="6.996000000000000e+002"/>
+                    </PumpStation>
+                    <PumpStation id="2111" Name="МНС ТП Нюксеница" Pin="7.597753945210697e+000" Pout="4.753005190059361e+001" Pcol="4.753642788375304e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="6011" Name="Н-1 МНС Нюксеница" N="1.799000000000000e+003"/>
+                        <PumpUnit id="6211" Name="Н-3 МНС Нюксеница" N="1.809000000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2211" Name="МНС Погорелово" Pin="9.488637647726920e+000" Pout="4.969803157611346e+001" Pcol="4.977139846636060e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="6411" Name="Н-1 МНС Погорелово" N="1.843700000000000e+003"/>
+                        <PumpUnit id="6711" Name="Н-4 МНС Погорелово" N="1.913800000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2311" Name="МНС Грязовец" Pin="7.589483149035728e+000" Pout="4.744017446410489e+001" Pcol="4.751354102256897e+001" PsetIN="4.000000000000282e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="7311" Name="Н-3 МНС Грязовец" N="1.788800000000000e+003"/>
+                        <PumpUnit id="7511" Name="Н-1 МНС Грязовец" N="1.778800000000000e+003"/>
+                    </PumpStation>
+                    <PumpStation id="2011" Name="МНС ТП Приводино" Pin="7.996266623344900e+000" Pout="4.732134351446995e+001" Pcol="4.740280954291819e+001" PsetIN="3.900000000000274e+000" PsetOUT="6.000000000000422e+001">
+                        <PumpUnit id="5711" Name="Н-2 МНС Приводино" N="1.749800000000000e+003"/>
+                        <PumpUnit id="5911" Name="Н-4 МНС Приводино" N="1.768700000000000e+003"/>
+                    </PumpStation>
+                </PSandPU>
+                <QConsumptionPoints>
+                    <TankPark signedQ="2.123511819619860e+006" unit="кг/ч" P="5.883989999999999e+004" TankParkName="РП Приводино ТП Приводино" id="211" signedQARMT="50.9643" unitARMT="тыс.т.\сут."/>
+                    <TankPark signedQ="-2.123511819619860e+006" unit="кг/ч" P="3.491167400000000e+005" TankParkName="Резервуарный парк ТП Ярославль" id="1811" signedQARMT="-50.9643" unitARMT="тыс.т.\сут."/>
+                </QConsumptionPoints>
+                <ProductType/>
+            </regim>
+        </day>
+    </pr>
+</pumpingPlan>

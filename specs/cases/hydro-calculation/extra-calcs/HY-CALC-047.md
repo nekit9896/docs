@@ -46,6 +46,12 @@ Priority > 0:
 | 2 | SGLU1: Priority=1, ControlOn=false, Activity=true | **true** |
 | 3 | SGLU1: Priority=1, ControlOn=false, Activity=false | **false** |
 | 4 | SGLU2: Priority=0, ControlOn=true, Activity=true | **false** |
+| 5 | SGLU1: Priority=1, ControlOn=true, Activity=false *(строка «1, true, любое» таблицы)* | **true** |
+| 6 | SGLU1: Priority=2, ControlOn=true, Activity=true *(строка «2, true, любое» таблицы)* | **false** |
+
+> ✅ (ревью, дополнение «б»): шаги 5–6 добавлены по собственной таблице источника
+> «проверка всех строк таблицы» — в действиях тест-плана эти две строки таблицы
+> не отрабатывались. Ожидания взяты из таблицы без изменений.
 
 **Ожидаемый результат:**
 

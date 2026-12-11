@@ -1,0 +1,44 @@
+{
+  "PlanGraph" : {
+    "pr" : {
+      "id" : "1033411",
+      "MapRegimeId" : "1042111",
+      "tuId" : "3511",
+      "Month" : 11.0,
+      "Year" : 2025.0
+    },
+    "days" : [ {
+      "DayId" : "1",
+      "MassRegime" : 50.964,
+      "regims" : [ {
+        "RegimeId" : "1366111",
+        "TimeBegin" : 0.0,
+        "TimeEnd" : 24.0
+      } ]
+    }, {
+      "DayId" : "2",
+      "MassRegime" : 50.964,
+      "regims" : [ {
+        "RegimeId" : "1366111",
+        "TimeBegin" : 0.0,
+        "TimeEnd" : 24.0
+      } ]
+    }, {
+      "DayId" : "14",
+      "MassRegime" : 50.964,
+      "regims" : [ {
+        "RegimeId" : "1366111",
+        "TimeBegin" : 0.0,
+        "TimeEnd" : 24.0
+      } ]
+    }, {
+      "DayId" : "30",
+      "MassRegime" : 50.964,
+      "regims" : [ {
+        "RegimeId" : "1366111",
+        "TimeBegin" : 0.0,
+        "TimeEnd" : 24.0
+      } ]
+    } ]
+  }
+}

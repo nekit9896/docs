@@ -14,7 +14,9 @@
 2. ID: `KB-*` — фрагменты знаний (`KB-<область>-<NNN>`); кейсы используют
    `case_conflu` (HY-CALC-*, HY-HIST-*, HY-SYS-*) — неизменяемы, не перенумеровываются.
 3. Статус: `verified` (перенесено точно из источника) | `needs-review`
-   (требует сверки/подтверждения разработкой) | `placeholder` (не проработано).
+   (требует сверки/подтверждения разработкой) | `placeholder` (не проработано)
+   | `cancelled` (кейс отменён владельцем; файл сохраняется для трассировки,
+   в покрытие не считается).
 4. Каждый факт живёт в ОДНОМ фрагменте; остальные ссылаются по ID.
    Дублирование фактов запрещено.
 5. Связи — только через ID; затронутые сущности ищутся grep-ом (см. ниже).
@@ -43,6 +45,7 @@
 | `knowledge/hydro-calculation/alarms-writes-validation.md` | Алармы, записи тегов, ошибки | KB-CALC-SIDEFX-001 |
 | `knowledge/hydro-calculation/test-stand.md` | Тестовый стенд HY-CALC: компоненты, I/O-механизмы, топики, начальное состояние, cleanup | KB-CALC-TESTSTAND-001 |
 | `knowledge/hydro-calculation/test-plan-rules.md` | Тест-план HY-CALC: обозначения сценариев, правила исполнения, чек-лист, допущения, покрытие | KB-CALC-TESTPLAN-001 |
+| `knowledge/hydro-calculation/tags-configuration.md` | Конфигурация тегов data-manager (tags_configuration): модель данных, где искать теги и описания (verified; открыт вопрос «тест-имена ↔ реальные теги») | KB-CALC-TAGSCFG-001 |
 | `knowledge/hydro-history-and-model/overview.md` | Сервис истории/моделирования: типы сессий, структура | KB-HM-OVERVIEW-001 |
 | `knowledge/hydro-history-and-model/sessions-lifecycle.md` | Сессии: создание, статусы, прикладные сессии, тег-время | KB-HM-SESSIONS-001 |
 | `knowledge/hydro-history-and-model/player-timeline.md` | Плеер: Timeline, tick, предподгрузка | KB-HM-PLAYER-001 |
@@ -75,6 +78,9 @@
 | `knowledge/platform/c4-platform.md` | C4 Container Level: акторы, контейнеры, связи платформы (needs-review, G31) | KB-PLAT-C4-001 |
 | `knowledge/platform/roadmap-testing.md` | Roadmap тестирования: слои, этапы 0–3, задачи/оценки, KPI (verified; исходник объединён с `old`, D37; G32, G40) | KB-PLAT-ROADMAP-001 |
 | `knowledge/platform/testops-integration.md` | Тестопс: health-check, топики Kafka, WS/HTTP-эндпоинты (verified; расхождения G33–G34 открыты) | KB-PLAT-TESTOPS-001 |
+| `knowledge/platform/ci-test-pipelines.md` | Пайпы автотестов python-qa (elmt/ci): стадии, джобы, запуск e2e (verified; G47–G48) | KB-PLAT-CI-001 |
+| `knowledge/platform/ci-templates.md` | CI-шаблоны python-qa и адаптация в sdku-test-tools/ci-templates (verified; G48) | KB-PLAT-CI-002 |
+| `knowledge/platform/ci-backend-deploy.md` | Пайпы и деплой бэкенда EVOSCADA: ci/base, джобы деплоя, compose, .env-инвентарь (verified; G49) | KB-PLAT-CI-003 |
 | `trace/case-module-matrix.md` | Матрица «модуль репо ↔ кейсы» | — |
 | `../real_repo_dump/hmi-backend-INDEX.md` | Карта дампа кода hmi-backend (навигация по 151 файлу + контрактные зоны; источник истины по hmi-backend, D45/D46) | — |
 | `cases/hydro-calculation/` | Кейсы HY-CALC-* (85) в 8 доменных группах + index.md на группу: base-calcs (3.1), imbalance (3.2), stationarity (3.3), pressure-alarms (3.4), link-alarms (3.5), gravity-reliability (3.6), extra-calcs (3.7), cascade (3.8) | HY-CALC-* |
@@ -93,6 +99,16 @@
 | 6 | `test-plan-of-system-tests.md` | ✅ переложен (52 кейса HY-SYS в 3 группах + 2 фрагмента KB-SYS-TESTSTAND/TESTPLAN; G26–G30) |
 | 7 | `C4.md` | ✅ переложен (1 фрагмент KB-PLAT-C4-001, `needs-review` — по старым диаграммам; G1, G31; переработка — отложенная задача) |
 | 8 | `roadmap_coverage.md` | ✅ переложен (2 фрагмента KB-PLAT-ROADMAP/TESTOPS-001, `verified`); 2026-11-18: объединён с исходным роадмапом `old` (D37) — канон чисел/нумерации `../plans/automation-roadmap.md` (мастер с пометками трассировки), дубликаты задач помечены «= old X.Y», добавки 0.27–0.39; 2026-11-18: публикационная чистка Confluence-версии (служебные пометки удалены, «Предподготовка и настройка стенда»); расхождения G32–G34, G35–G41; `old` утилизирован; сроки — D2/D27 |
+
+## Сырые материалы вне confluence (статус перекладки)
+
+| Источник | Статус |
+|---|---|
+| `real_repo_dump/hmi-backend` (однофайловый дамп) | ✅ индекс `hmi-backend-INDEX.md`; KB-HMI-* реверифицированы (D45/D46); формат заморожен (D59) |
+| `real_repo_dump/hydro-calculation-repo/` (дерево файлов, D59) | ✅ распилен из однофайлового дампа 2026-12-08 (96 файлов), карта `hydro-calculation-INDEX.md` (генератор `gen_hydro_index.py`, split — `split_dump_to_tree.py`); KB-CALC-* реверифицированы по коду 20/20, source дополнен путями-якорями. Сырой однофайловый дамп `hydro-calculation-repo/hydro-calculation` — архив, **не источник, не ссылаться**. `dd.md`, `FUNCTIONALITY.md` — личные документы владельца, случайно в дампе, не источник фактов |
+| `real_api_coop/hotlink-subscribe.md` | ✅ источник KB-HMI-WS-001 («Факты трафика подписок»); легализован в реестре 2026-12-08 (G47) |
+| `пример реализации других тестов в пайпах/` | ✅ переложен 2026-12-08: KB-PLAT-CI-001, KB-PLAT-CI-002 (адаптация шаблонов — G48) |
+| `файлы пайпов бэка из разных репозиториев проекта evoscada/` | ✅ переложен 2026-12-08: KB-PLAT-CI-003 (⚠️ исходники содержат реальные адреса/секреты — G49, значения не переносить) |
 
 ## Цикл поддержки документации (impact-анализ)
 

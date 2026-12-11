@@ -3,7 +3,7 @@ id: KB-CALC-ALGO-001
 title: AlgoManager, BaseAlgorithm, реестр алгоритмов
 service: hydro-calculation
 group: algorithms
-source: confluence/repo_description_hydro-calculation#4.Algorithm Manager, #10.BaseAlgorithm, #5.Algorithm Status
+source: confluence/repo_description_hydro-calculation#4.Algorithm Manager, #10.BaseAlgorithm, #5.Algorithm Status; код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/alg/BaseAlgorithm.java, real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/AlgoManager.java
 requires: [KB-CALC-OVERVIEW-001]
 related: [KB-CALC-FORMULA-001, KB-CALC-API-001, KB-CALC-STATE-001]
 status: verified
@@ -56,3 +56,7 @@ status: verified
 | LuGravitySegsAlg | KB-CALC-ALGO-LU-GRAV-001 |
 | LuIndicatorControlAlg, LuIndicatorLinkAlg | KB-CALC-ALGO-LU-IND-001 |
 | SgluPartGrzdvActivityAlg, SgluVisibleAlg, UrAlmDevRangeMaxMinAlg, UrQVmomDeltaAlg | KB-CALC-ALGO-SGLU-UR-001 |
+
+## Метрика алгоритмов (2026-12-08, по коду)
+
+В alg/ — 42 класса: BaseAlgorithm (каркас, не алгоритм) + 41 алгоритм, зарегистрированный в AlgoManager (§7.1 тест-плана «43» и диаграмма «57» — неверны). Вспомогательные (не бизнес-сценарии, решение владельца 2026-12-08): ChecklistAlg. Бизнесовых алгоритмов — 40, все покрыты сценариями (100%); полнота по тегам/веткам/границам дописана 2026-12-08 (см. кейсы HY-CALC).

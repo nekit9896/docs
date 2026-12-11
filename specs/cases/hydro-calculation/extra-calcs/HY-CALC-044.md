@@ -36,8 +36,8 @@ status: verified
 
 1. Загрузить конфигурацию ТУ1 в data-manager (PostgreSQL/Redis)
 2. `WAIT(60c)` — LuDataThinningAlg по циклу
-3. `hmi.get("MT1.LU1.TI.KM")`
-4. `hmi.get("MT1.LU1.TI.Height")`
+3. `hmi.get("MT1.LU1.Km")` *(путь по коду `LuParameters.LU_KM = ".Km"` — тег объекта ЛУ, не в TI; G51)*
+4. `hmi.get("MT1.LU1.Height")` *(по коду `LU_HEIGHT = ".Height"`; G51)*
 5. `hmi.get("MT1.LU1.TI.PmaxDefault")`
 
 **Ожидаемый результат:**

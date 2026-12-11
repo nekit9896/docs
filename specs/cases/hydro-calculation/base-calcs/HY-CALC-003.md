@@ -10,6 +10,8 @@ status: verified
 ---
 
 # HY-CALC-003 — Расчётный напор: аномальная плотность
+> **Пилот реальных тегов** (2026-12-08, обновлён): роли тест-плана → реальные объекты tags_configuration. Формат тега = <проект>:<объект>.<атрибут>: проект TNSVHYDRO (из projects.csv), KIP1 = PRNK_LU_555_ZDV_75-Pin («557,31 км; до задвижки №75», тип KIP по objects.csv), LU1 = UY_MN__LU_PY (ТУ Приводино-Ярославль). KIP — прямой ребёнок LU (без SGLU в пути). ⚠️ Предыдущий кандидат PRNK_LU_537_ZDV_74-Pin в ручных тестах невалиден — в конфигурации различий с 555 нет (оба active + OPC-UA): валидность живёт в данных, не в конфигурации. Словарь — docs/tags_configuration/GLOSSARY.md.
+
 
 **Требование:** R-HYDR-001
 **Описание:** Плотность может опуститься ниже 500 кг/м³. Если не заменить на 500 —
@@ -34,20 +36,36 @@ Head = (P / ρ_расчёт) × 101970 + H
 
 **Предусловие:**
 
-- `KIP1_HEIGHT = 63.5 м`
-- `KIP1_RO = 499` кг/м³ (ниже порога 500)
-- `KIP1_MANUAL = false`
-- `KIP1_DISABLE = false`
+- `ZDV75_PIN_HEIGHT = 63.5 м`
+- `ZDV75_PIN_RO = 499` кг/м³ (ниже порога 500)
+- `ZDV75_PIN_MANUAL = false`
+- `ZDV75_PIN_DISABLE = false`
 
 **Действия:**
 
-1. `hmi.set("MT1.LU1.SGLU1.KIP1.TI.Press", 5.0)`
+1. `hmi.set("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Press", 5.0)`
 2. `WAIT(event)`
-3. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Head")`
+3. `hmi.get("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Head")`
 
 **Ожидаемый результат:**
 
-- `KIP1_HEAD = (5.0 / 500) × 101970 + 63.5 = 1083.2 м`
+- `ZDV75_PIN_HEAD = (5.0 / 500) × 101970 + 63.5 = 1083.2 м`
 - Плотность заменена на 500 (фактически 499)
+
+**Действия (Ro отсутствует → MIN_DENSITY):**
+
+4. Убрать плотность: `ZDV75_PIN_RO` невалиден (или удалить `ZDV75_PIN_ROSCHEDULE`)
+5. `hmi.set("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Press", 5.0)`
+6. `WAIT(event)`
+7. `hmi.get("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Head")`
+
+**Ожидаемый результат (Ro отсутствует):**
+
+- Шаг 7: `ZDV75_PIN_HEAD = (5.0 / 500) × 101970 + 63.5 = 1083.2 м` — при
+  отсутствующей плотности берётся `MIN_DENSITY = 500`
+  (код `BaseAlgorithm`:39, 144: `density == null → MIN_DENSITY`)
+
+> Расширение 2026-12-08 (покрытие): ветка «Ro отсутствует (null) →
+> MIN_DENSITY» не проверялась — исходный сценарий проверял только Ro = 499.
 
 **Teardown:** `RESET()`

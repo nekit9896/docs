@@ -63,7 +63,24 @@ status: verified
 - Шаг 4: `LU1_ALMGRAVITY = true`
 - Шаг 5: `LU1_GRAVITYSEGS = ["50,80"]` (сегмент км 50–80 самотечный)
 - Шаг 6: `LU1_PASSPOINTS = [65]` (перевал на км 65)
-- Шаг 7: `hmi.history` возвращает запись: value=true, text содержит «самотечный участок км 50–80, перевальная точка на км 65»
-- Шаг 10: `LU1_ALMGRAVITY = false` (напор восстановлен, самотек устранён)
+- Шаг 8: `hmi.history` возвращает запись: value=true, text содержит «самотечный участок км 50–80, перевальная точка на км 65»
+- Шаг 11: `LU1_ALMGRAVITY = false` (напор восстановлен, самотек устранён)
+
+**Действия (плановые сегменты GravitySegsSchedule):**
+
+12. Задать плановые напоры ниже профиля: `KIP1_HEADSCHEDULE = 320.0` (км 50,
+    H = 350), `KIP2_HEADSCHEDULE = 250.0` (км 80, H = 300)
+13. `WAIT(event)` — LuGravitySegsAlg (ветка `calcByKipEventsSchedule`)
+14. `hmi.get("MT1.LU1.State.GravitySegsSchedule")`
+
+**Ожидаемый результат (плановые сегменты):**
+
+- Шаг 14: `LU1_GRAVITYSEGSSCHEDULE` заполнен плановым самотёчным сегментом
+  (HeadSchedule < H конфигурации на участке км 50–80; формат — как у
+  `GravitySegs`)
+
+> Расширение 2026-12-08 (покрытие): `LU_GRAVITYSEGSSCHEDULE` («Плановые
+> самотечные участки и участки с нулевым давлением») не проверялся —
+> исходный сценарий проверял только фактические `GravitySegs`/`PassPoints`.
 
 **Teardown:** `RESET()`

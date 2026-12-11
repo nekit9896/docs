@@ -1,0 +1,14 @@
+object;parameter;properties;active;OPERATION
+;;;;
+UU_MN___;.;"{""order"":1}";true;UPSERT
+UU_MN__LU_UU;.;"{""order"":0}";true;UPSERT
+USSN_LU_003_ZDV_3-Pin;.TI.Press;"{""Unit"":""МПа""}";true;UPSERT
+USSN_LU_041_ZDV_8-Pin;.TI.Press;"{""Unit"":""МПа""}";true;UPSERT
+CKZL_LU_214_ZDV_42-Pin;.TI.Press;"{""Unit"":""MPascal""}";true;UPSERT
+CKZL_LU_214_ZDV_42-Pin;.TI.Head;"{""Unit"":""м""}";true;UPSERT
+UY_MN___;.;"{""order"":2}";true;UPSERT
+UY_MN__LU_PY;.;"{""order"":1}";true;UPSERT
+UY_MN__LU_UP;.;"{""order"":0}";true;UPSERT
+UHSN_LU_29-1_ZDV_2-Pin;.TI.Press;"{""Unit"":""MPascal""}";true;UPSERT
+UPU_MN___;.;"{""order"":0}";true;UPSERT
+UPU_MN__LU_UPU;.;"{""order"":0}";true;UPSERT

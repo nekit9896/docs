@@ -1,0 +1,112 @@
+server:
+  port: ${WEB_SERVER_PORT:8080}
+  allowed_origins: ${SERVER_ALLOWED_ORIGINS:*}
+  servlet:
+    session:
+      persistent: false
+  error:
+    include-message: always
+    include-binding-errors: always
+  max-http-request-header-size: 10MB
+
+logging:
+  level:
+    root: ${LOGGER_ROOT_LEVEL:WARN}
+    tnt.evo.hydro.calculation: ${LOGGER_LEVEL:INFO}
+  charset:
+    console: UTF-8
+    file: UTF-8
+  pattern:
+    console: ${LOGGER_OUTPUT_PATTERN_CONFIG:%d{ISO8601} [%-22.22t] %highlight(%-5level) %yellow(%30.30C{1}) %msg%n%throwable}
+
+tn-scada:
+  datasource:
+    url: ${DB_CONNECTION_STRING:}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+    database: ${DB_TYPE:clickhouse}
+  redis:
+    address: ${REDIS_ADDRESS}
+    connection-type: ${REDIS_CONNECTION_TYPE:Sentinel}
+    sentinel-master: ${REDIS_SENTINEL_MASTER:}
+    ssl-properties:
+      ssl: ${REDIS_ENABLE_SSL:false}
+      trust-store-location: ${REDIS_TRUSTSTORE_LOCATION:}
+      trust-store-password: ${REDIS_TRUSTSTORE_PASSWORD:}
+      key-store-location: ${REDIS_KEYSTORE_LOCATION:}
+      key-store-password: ${REDIS_KEYSTORE_PASSWORD:}
+    acl:
+      username: ${REDIS_USERNAME:}
+      password: ${REDIS_PASSWORD:}
+      sentinel-username: ${REDIS_SENTINEL_USERNAME:}
+      sentinel-password: ${REDIS_SENTINEL_PASSWORD:}
+  metadata:
+    topic: ${TAG_METADATA_TOPIC:dm-meta}
+    dontShowTargetProjectInNames: true
+    target-project:
+    load-projects:
+
+  kafka:
+    listener:
+      ack-mode: MANUAL_IMMEDIATE
+      sync-commit: false
+      use-consumer-group: false
+
+  hydro:
+    formatting:
+      pressure-units: kgs
+    plan-scanner:
+      rootFolder:
+    mt:
+      dry-run-thinning: false
+      scope:
+       # - ALNN_MN___
+
+spring:
+  profiles:
+    active: default
+  data:
+    redis:
+      repositories:
+        enabled: false
+  main:
+    web-application-type: servlet
+  kafka:
+    application-id: ${KAFKA_APPLICATION_ID_CONFIG:}
+    listener.group-id: ${KAFKA_APPLICATION_ID_CONFIG:}
+    bootstrap-servers: ${BOOTSTRAP_SERVERS_CONFIG:}
+    schema-registry-url: ${SCHEMA_REGISTRY_URL_CONFIG:}
+    ssl:
+      enable-ssl: ${KAFKA_ENABLE_SSL:false}
+      key-store-location: ${KAFKA_KEYSTORE_LOCATION:}
+      key-store-password: ${KAFKA_KEYSTORE_PASSWORD:}
+      trust-store-location: ${KAFKA_TRUSTSTORE_LOCATION:}
+      trust-store-password: ${KAFKA_TRUSTSTORE_PASSWORD:}
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,heapdump,prometheus
+  tracing:
+    baggage:
+      correlation:
+        enabled:
+
+#evo-services.consensus-service.type: MOCK
+
+evo-manager:
+  app-id: ${EVO_MANAGER_APP_ID}
+  alarm-subscription:
+    topic: ${ALARM_TOPIC:history}
+  diagnostic.redu.enabled: false
+  launcher.enable: false
+  subscription:
+    hot-topics: ${EVO_MANAGER_HOT_TOPICS:}
+
+alarm-service-api:
+  type: buffered
+  root-uri: ${ALARMSERVICE_URL_ROOT:${ALARM_SERVICE_URL:}}
+  server-path: /generate-alarm
+  retry-count: 5

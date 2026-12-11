@@ -3,7 +3,7 @@ id: KB-CALC-OVERVIEW-001
 title: Микросервис hydro-calculation — назначение, слои, модель запуска
 service: hydro-calculation
 group: overview
-source: confluence/repo_description_hydro-calculation#«Обзор архитектуры», #1, #4, #5
+source: confluence/repo_description_hydro-calculation#«Обзор архитектуры», #1, #4, #5; код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/AlgoManager.java, real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/Application.java
 requires: []
 related: [KB-CALC-ALGO-001, KB-CALC-API-001, KB-CALC-CONFIG-001]
 status: verified

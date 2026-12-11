@@ -38,7 +38,7 @@ status: verified
 |---|---|---|
 | 1 | `Control = 0`, `AutoControlOn = false`, `TimeLeft = −1` | **0** |
 | 2 | `AutoControlOn = true`, `Station = true`, `Control = 0` → TimeLeft = 180 | **4** |
-| 3 | `SetAutoControlOff` → TimeLeft = −1. `Control = 1`, KIP2 Press = 5.35 (AlmPressDev = true) | **3** |
+| 3 | `SetAutoControlOff` → TimeLeft = −1. `Control = 1`, KIP1 Press = 5.3 **и** KIP2 Press = 5.35 (2 смежных датчика с AlmDevRangeMax → AlmPressDev = true) | **3** |
 | 4 | KIP2 Press = 5.0 (AlmPressDev = false), KIP1 Press = 5.3 (AlmDevMax = true) | **2** |
 | 5 | KIP1 Press = 5.0 (всё штатно) | **1** |
 | 6 | `SetControlOff` → Control = 0. `TransitionControlOn = true` → Control = 2 | **5** |

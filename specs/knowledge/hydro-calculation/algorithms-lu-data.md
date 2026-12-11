@@ -3,7 +3,7 @@ id: KB-CALC-ALGO-LU-DATA-001
 title: Алгоритмы Lu*: данные, плотность, план, трассировка (LuDataThinning, LuDiffQ, LuRoDistrib, LuStation, LuTracing, LuUnified, PumpingPlan)
 service: hydro-calculation
 group: algorithms
-source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (LuDataThinningAlg, LuDiffQAlg, LuRoDistribAlg, LuStationAlg, LuTracingAlg, LuUnifiedAlg, PumpingPlanAlg)
+source: confluence/repo_description_hydro-calculation#10.Algorithm Layer (LuDataThinningAlg, LuDiffQAlg, LuRoDistribAlg, LuStationAlg, LuTracingAlg, LuUnifiedAlg, PumpingPlanAlg); код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/alg/ (LuDataThinningAlg.java, LuDiffQAlg.java, LuTracingAlg.java, LuRoDistribAlg.java, LuUnifiedAlg.java, LuCounterKipAlg.java)
 requires: [KB-CALC-ALGO-001, KB-CALC-TAGS-LU-001]
 related: [KB-CALC-FORMULA-001, KB-CALC-TAGS-KIP-001]
 status: verified

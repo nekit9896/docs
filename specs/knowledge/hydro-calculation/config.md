@@ -3,7 +3,7 @@ id: KB-CALC-CONFIG-001
 title: Конфигурация hydro-calculation (application.yml, MtProps, PlanScannerProps)
 service: hydro-calculation
 group: config
-source: confluence/repo_description_hydro-calculation#3.Application Configuration, #13.Resources, «Конфигурация», #2.Configuration Layer
+source: confluence/repo_description_hydro-calculation#3.Application Configuration, #13.Resources, «Конфигурация», #2.Configuration Layer; код — real_repo_dump/hydro-calculation-repo/src/main/resources/application.yml, real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/prop/ (MtProps.java, PlanScannerProps.java, FormattingProps.java)
 requires: [KB-CALC-OVERVIEW-001]
 related: [KB-CALC-ALGO-LU-DATA-001]
 status: verified

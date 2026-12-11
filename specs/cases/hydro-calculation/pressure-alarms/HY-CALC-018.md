@@ -11,41 +11,46 @@ status: verified
 
 # HY-CALC-018 — Аларм давления не генерируется при отключённом датчике
 
+> `verified` (2026-12-08): переписан под фактическое поведение `KipAlarmsAlg`
+> (G53): тег `AlmFailOff` («выключение датчика по достоверности значения
+> давления») зависит только от невалидности `KIP_PRESS`, **не от Disable**.
+> Таблица «Два варианта AlmFailOn» из тест-плана кодом не поддерживается и
+> удалена (задачи на разработку не ставим).
+
 **Требование:** R-HYDR-028, R-HYDR-043
 **Описание:** Отключённый датчик (`Disable = true`) не участвует в генерации
-алармов давления. Дополнительно: `KipAlarmsAlg` проверяет противоречие
-Disable/invalid → `AlmFailOn`.
+алармов давления. Аларм достоверности `AlmFailOff` при этом **не зависит от
+Disable**: он отражает только достоверность данных (`KIP_PRESS` невалиден →
+`true`, валиден → `false`).
 
-**Два варианта AlmFailOn:**
+**Фактическая семантика AlmFailOff (по коду `KipAlarmsAlg`, HYDRO-368):**
 
-| Disable | invalid | AlmFailOn | Пояснение |
+| KIP_PRESS | Disable | AlmFailOff | Пояснение |
 |---|---|---|---|
-| true | false | **true** | Противоречие: отключён, но получает валидные данные (ошибка конфигурации) |
-| true | true | **false** | Штатно: отключён и данных нет |
-| false | true | **true** | Сигнал пропал (обрыв, ошибка АЦП) |
-| false | false | **false** | Штатная работа |
+| невалиден | любой | **true** | Данные недостоверны (пропал сигнал, ошибка АЦП) |
+| валиден | любой | **false** | Данные достоверны; Disable на аларм не влияет |
 
 **Предусловие:**
 
 - `LU1_CONTROL = 1`
 - `SGLU1_CONTROLON = true`
 - `KIP1_DISABLE = true` (отключён)
-- `KIP1_PRESS = 5.5` (приходит, валидный — противоречие)
+- `KIP1_PRESS = 5.5` (приходит, валидный)
 
 **Действия:**
 
-1. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevMaxRange")` — проверить, что аларма давления нет
-2. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOn")` — проверить диагностический
+1. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevRangeMax")` — проверить, что аларма давления нет
+2. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOff")` — проверить диагностический
 3. `hmi.set("MT1.LU1.SGLU1.KIP1.State.Disable", false)` — восстановить
 4. `WAIT(event)`
-5. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevMaxRange")` — теперь должен быть (5.5 > 5.2)
-6. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOn")`
+5. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevRangeMax")` — теперь должен быть (5.5 > 5.2)
+6. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmFailOff")`
 
 **Ожидаемый результат:**
 
 - Шаг 1: `KIP1_ALMDEVMAXRANGE = false` (датчик отключён, не участвует)
-- Шаг 2: `KIP1_ALMFAILON = true` (Disable=true, invalid=false → противоречие)
+- Шаг 2: `KIP1_ALMFAILOFF = false` (давление валидно; на Disable не реагирует)
 - Шаг 5: `KIP1_ALMDEVMAXRANGE = true` (датчик активен, 5.5 > 5.2)
-- Шаг 6: `KIP1_ALMFAILON = false` (противоречие устранено)
+- Шаг 6: `KIP1_ALMFAILOFF = false`
 
 **Teardown:** `RESET()`

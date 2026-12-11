@@ -47,7 +47,7 @@ variables:
   GITLAB_SERVER_URL: "gitlab...ru"
   GITLAB_SERVER_SCHEME: "https"
   GITLAB_API_V4_URL: ${GITLAB_SERVER_SCHEME}://${GITLAB_SERVER_URL}/api/v4
-  SECURITY_CHECK_URL_PIPELINE: "${GITLAB_API_V4_URL}/projects/882/trigger/pipeline"
+  SECURITY_CHECK_URL_PIPELINE: "${GITLAB_API_V4_URL}/projects.csv/882/trigger/pipeline"
   SECURITY_CHECK_BRANCH: "master"
 
   # --- Образы сборки ---

@@ -1,0 +1,830 @@
+parent;name;label;type;OPERATION
+;;;;
+;_Imitator;Настройки имитатора;_IMITATOR;UPSERT
+;_Konfig;;_Konfig;UPSERT
+;UU_MN___;МН Уса-Ухта;MT;UPSERT
+UU_MN___;UU_MN__LU_UU;ТУ Уса-Ухта;LU;UPSERT
+UU_MN__LU_UU;USA_NPS___-Pout;"0 км; на выходе НПС Уса";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_003_ZDV_3-Pin;"3,78 км; до задвижки №3";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_003_ZDV_3-Pout;"3,78 км; после задвижки №3";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_018_ZDV_5-Pin;"18,69 км; до задвижки №5";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_018_ZDV_5-Pout;"18,69 км; после задвижки №5";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_024_ZDV_6-Pin;"24,27 км; до задвижки №6";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_024_ZDV_6-Pout;"24,27 км; после задвижки №6";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_041_ZDV_8-Pin;"41,95 км; до задвижки №8";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_041_ZDV_8-Pout;"41,95 км; после задвижки №8";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_041_ZDV_10-Pout;"41,95 км; на рез. нитке р. Уса";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_045_ZDV_13-Pin;"45,16 км; до задвижки №13";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_045_ZDV_11-Pin;"45,16 км; на рез. нитке р. Уса";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_045_ZDV_13-Pout;"45,16 км; после задвижки №13";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_056_ZDV_14-Pin;"56,24 км; до задвижки №14";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_056_ZDV_14-Pout;"55,24 км; после задвижки №14";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_057_ZDV_15-Pin;"57,26 км; до задвижки №15";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_057_ZDV_15-Pout;"57,26 км; после задвижки №15";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_074_ZDV_16-Pin;"74,76 км; до задвижки №16";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_074_ZDV_16-Pout;"74,76 км; после задвижки №16";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_082_ZDV_17-Pin;"81,4 км; до задвижки №17";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_082_ZDV_19-Pout;"81 км; на рез. нитке р. Сыня";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_082_ZDV_17-Pout;"81,4 км; после задвижки №17";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_083_ZDV_20-Pin;"82 км; на рез. нитке р. Сыня";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_083_ZDV_22-Pin;"83,08 км; до задвижки №22";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_083_ZDV_22-Pout;"83,08 км; после задвижки №22";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_095_ZDV_23-Pin;"95,06 км; до задвижки №23";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_095_ZDV_23-Pout;"95,06 км; после задвижки №23";KIP;UPSERT
+UU_MN__LU_UU;SYN_NPS___-PconnIn;"108,5 км; на входе УППС Сыня";KIP;UPSERT
+UU_MN__LU_UU;SYN_NPS___-PconnOut;"108,55 км; на выходе УППС Сыня, до задвижки №26";KIP;UPSERT
+UU_MN__LU_UU;SYN_NPS___-Pin;"107,4 км; на входе НПС Сыня";KIP;UPSERT
+UU_MN__LU_UU;SYN_NPS___-Pout;"107,4 км; на выходе НПС Сыня";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_117_ZDV_27-Pin;"117,34 км; до задвижки №27";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_117_ZDV_27-Pout;"117,34 км; после задвижки №27";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_142_ZDV_28-Pin;"142,86 км; до задвижки №28";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_142_ZDV_28-Pout;"142,86 км; после задвижки №28";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_165_ZDV_29-Pin;"165,87 км; до задвижки №29";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_165_ZDV_29-Pout;"165,87 км; после задвижки №29";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_165_ZDV_31-Pout;"165,7 км; на рез. нитке р. Печора";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_167_ZDV_34-Pin;"167,63 км; до задвижки №34";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_167_ZDV_32-Pin;"167,6 км; на рез. нитке р. Печора";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_167_ZDV_34-Pout;"167,63 км; после задвижки №34";KIP;UPSERT
+UU_MN__LU_UU;PEC_NPS___-Pin;"168,5 км; на входе НПС Печора";KIP;UPSERT
+UU_MN__LU_UU;PEC_NPS___-Pout;"168,5 км; на выходе НПС Печора";KIP;UPSERT
+UU_MN__LU_UU;PEC_NPS___-PconnIn;"168,5 км; на входе УППС Печора, до задвижки №35";KIP;UPSERT
+UU_MN__LU_UU;PEC_NPS___-PconnOut;"168,5 км; на выходе УППС Печора, после задвижки №36";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_177_ZDV_37-Pin;"178,25 км; до задвижки №37";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_177_ZDV_37-Pout;"178,25 км; после задвижки №37";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_188_ZDV_38-Pin;"188,69 км; до задвижки №38";KIP;UPSERT
+UU_MN__LU_UU;SNCK_LU_188_ZDV_38-Pout;"188,69 км; после задвижки №38";KIP;UPSERT
+UU_MN__LU_UU;CIK_NPS___-PconnIn;"214,77 км; на входе УППС Чикшино, до задвижки №40";KIP;UPSERT
+UU_MN__LU_UU;CIK_NPS___-PconnOut;"214,77 км; на выходе УППС Чикшино, после задвижки №41";KIP;UPSERT
+UU_MN__LU_UU;CIK_NPS___-Pin;"214,77 км; на входе НПС Чикшино";KIP;UPSERT
+UU_MN__LU_UU;CIK_NPS___-Pout;"214,77 км; на выходе НПС Чикшино";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_214_ZDV_42-Pin;"214,9 км; до задвижки №42";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_214_ZDV_42-Pout;"214,9 км; после задвижки №42";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_214_ZDV_44-Pout;"213,7 км; на рез. нитке р. Чикшина";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_215_ZDV_45-Pin;"213,9 км; на рез. нитке р. Чикшина";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_215_ZDV_47-Pin;"215,5 км; до задвижки №47";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_215_ZDV_47-Pout;"215,5 км; после задвижки №47";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_231_ZDV_48-Pin;"231,12 км; до задвижки №48";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_231_ZDV_48-Pout;"231,12 км; после задвижки №48";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_241_ZDV_241-Pin;"241 км; до задвижки №48A";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_241_ZDV_241-Pout;"241 км; после задвижки №48A";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_251_ZDV_49-Pin;"251,09 км; до задвижки №49";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_251_ZDV_49-Pout;"251,09 км; после задвижки №49";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_274_ZDV_50-Pin;"274,2 км; до задвижки №50";KIP;UPSERT
+UU_MN__LU_UU;CKZL_LU_274_ZDV_50-Pout;"274,2 км; после задвижки №50";KIP;UPSERT
+UU_MN__LU_UU;ZEL_NPS___-PconnIn;"289,13 км; на входе УППС Зелоноборск";KIP;UPSERT
+UU_MN__LU_UU;ZEL_NPS___-PconnOut;"289,13 км; на выходе УППС Зелоноборск";KIP;UPSERT
+UU_MN__LU_UU;ZEL_NPS___-Pin;"286,8 км; на входе НПС Зелоноборск";KIP;UPSERT
+UU_MN__LU_UU;ZEL_NPS___-Pout;"286,8 км; на выходе НПС Зеленоборск";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_301_ZDV_55-Pin;"301,67 км; до задвижки №55";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_301_ZDV_55-Pout;"301,67 км; после задвижки №55";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_328_ZDV_58-Pin;"328,66 км; до задвижки №58";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_328_ZDV_58-Pout;"328,66 км; после задвижки №58";KIP;UPSERT
+UU_MN__LU_UU;TAE_NPS___-Pin;"344,59 км; на входе НПС Таежная";KIP;UPSERT
+UU_MN__LU_UU;TAE_NPS___-Pout;"344,59 км; на выходе НПС Таежная";KIP;UPSERT
+UU_MN__LU_UU;TAE_NPS___-PconnIn;"344,59 км; на входе УППС Таежная";KIP;UPSERT
+UU_MN__LU_UU;TAE_NPS___-PconnOut;"344,59 км; на выходе УППС Таежная";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_348_ZDV_61-Pin;"348,78 км; до задвижки №61";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_348_ZDV_61-Pout;"348,78 км; после задвижки №61";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_366_ZDV_63-Pin;"366,99 км; до задвижки №63";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_366_ZDV_63-Pout;"366,99 км; после задвижки №63";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_380_ZDV_64-Pin;"380,49 км; до задвижки №64";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_380_ZDV_64-Pout;"380,49 км; после задвижки №64";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_391_ZDV_65-Pin;"391,34 км; до задвижки №65";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_391_ZDV_65-Pout;"391,34 км; после задвижки №65";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_407_ZDV_68-Pout;"408,18 км;  на рез. нитке р. Ижма";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_408_ZDV_69-Pin;"408,84 км;  на рез. нитке р. Ижма";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_407_ZDV_66-Pin;"408,18 км; до задвижки №66";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_407_ZDV_66-Pout;"408,18 км; после задвижки №66";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_408_ZDV_71-Pin;"408,84 км; до задвижки №71";KIP;UPSERT
+UU_MN__LU_UU;ZLUH_LU_408_ZDV_71-Pout;"408,84 км; после задвижки №71";KIP;UPSERT
+UU_MN__LU_UU;UHT_NPS_1__-PconnIn;"410,7 км; на входе в РП Ухта-1";KIP;UPSERT
+UU_MN__LU_UU;USSN_LU_003_ZDV_3_Status;ЛУ УСА-СЫНЯ КП 3,76 км Задвижка 3;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_018_ZDV_5_Status;ЛУ УСА-СЫНЯ КП 18,62 км.Задвижка 5;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_024_ZDV_6_Status;ЛУ УСА-СЫНЯ КП 24,17 км.Задвижка 6;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-6_ZDV_9_Status;ЛУ УХТА-СИНДОР КП 46,03 км.Задвижка 9;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_041_ZDV_151_Status;ЛУ УСА-СЫНЯ КП 41,78 км.Задвижка 151;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_041_ZDV_10_Status;ЛУ УСА-СЫНЯ КП 41,78 км.Задвижка 10;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_045_ZDV_12_Status;ЛУ УСА-СЫНЯ КП 44,98 км.Задвижка 12;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_045_ZDV_171_Status;ЛУ УСА-СЫНЯ КП 44,98 км.Задвижка 171;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_045_ZDV_11_Status;ЛУ УСА-СЫНЯ КП 44,98 км.Задвижка 11;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_045_ZDV_13_Status;ЛУ УСА-СЫНЯ КП 44,98 км.Задвижка 13;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_056_ZDV_14_Status;ЛУ УСА-СЫНЯ КП 56,09 км.Задвижка 14;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_057_ZDV_15_Status;ЛУ УСА-СЫНЯ КП 57,26 км.Задвижка 15;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_074_ZDV_16_Status;ЛУ УСА-СЫНЯ 74,63 км.Задвижка 16;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_082_ZDV_17_Status;ЛУ УСА-СЫНЯ 81,56 км.Задвижка 17;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_082_ZDV_18_Status;ЛУ УСА-СЫНЯ 81,56 км.Задвижка 18;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_082_ZDV_251_Status;ЛУ УСА-СЫНЯ 81,56 км.Задвижка 251;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_082_ZDV_19_Status;ЛУ УСА-СЫНЯ 81,56 км.Задвижка 19;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_083_ZDV_20_Status;ЛУ УСА-СЫНЯ 83,02 км.Задвижка 20;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_083_ZDV_21_Status;ЛУ УСА-СЫНЯ 83,02 км.Задвижка 21;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_083_ZDV_22_Status;ЛУ УСА-СЫНЯ 83,02 км.Задвижка 22;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_083_ZDV_267_Status;ЛУ УСА-СЫНЯ 83,02 км.Задвижка 267;ZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_095_ZDV_23_Status;ЛУ УСА-СЫНЯ КП 95,77 км.Задвижка 23;ZDV;UPSERT
+UU_MN__LU_UU;SNCK_LU_117_ZDV_27_Status;ЛУ СЫНЯ-ЧИКШИНО КП 116,4 км.Задвижка 27;ZDV;UPSERT
+UU_MN__LU_UU;SNCK_LU_142_ZDV_28_Status;ЛУ СЫНЯ-ЧИКШИНО КП 142,78 км.Задвижка 28;ZDV;UPSERT
+UU_MN__LU_UU;SNCK_LU_165_ZDV_29_Status;ЛУ СЫНЯ-ЧИКШИНО КП 165,89 км.Задвижка 29;ZDV;UPSERT
+UU_MN__LU_UU;SNCK_LU_165_ZDV_30_Status;ЛУ СЫНЯ-ЧИКШИНО КП 165,89 км.Задвижка 30;ZDV;UPSERT
+UU_MN__LU_UU;SNCK_LU_165_ZDV_31_Status;ЛУ СЫНЯ-ЧИКШИНО КП 165,89 км.Задвижка 31;ZDV;UPSERT
+UU_MN__LU_UU;SNCK_LU_167_ZDV_32_Status;ЛУ СЫНЯ-ЧИКШИНО КП 167,61 км.Задвижка 32;ZDV;UPSERT
+UU_MN__LU_UU;SNCK_LU_167_ZDV_33_Status;ЛУ СЫНЯ-ЧИКШИНО КП 167,61 км.Задвижка 33;ZDV;UPSERT
+UU_MN__LU_UU;SNCK_LU_167_ZDV_34_Status;ЛУ СЫНЯ-ЧИКШИНО КП 167,61 км.Задвижка 34;ZDV;UPSERT
+UU_MN__LU_UU;SNCK_LU_177_ZDV_37_Status;ЛУ СЫНЯ-ЧИКШИНО КП 177,87 км.Задвижка 37;ZDV;UPSERT
+UU_MN__LU_UU;SNCK_LU_188_ZDV_38_Status;ЛУ СЫНЯ-ЧИКШИНО КП 188,61 км.Задвижка 38;ZDV;UPSERT
+UU_MN__LU_UU;CKZL_LU_214_ZDV_42_Status;ЛУ ЧИКШИНО-ЗЕЛЕНОБОРСК КП 214,9 км.Задвижка 42;ZDV;UPSERT
+UU_MN__LU_UU;CKZL_LU_214_ZDV_43_Status;ЛУ ЧИКШИНО-ЗЕЛЕНОБОРСК КП 214,9 км.Задвижка 43;ZDV;UPSERT
+UU_MN__LU_UU;CKZL_LU_214_ZDV_44_Status;ЛУ ЧИКШИНО-ЗЕЛЕНОБОРСК КП 214,9 км.Задвижка 44;ZDV;UPSERT
+UU_MN__LU_UU;CKZL_LU_215_ZDV_45_Status;ЛУ ЧИКШИНО-ЗЕЛЕНОБОРСК КП 215,38 км.Задвижка 45;ZDV;UPSERT
+UU_MN__LU_UU;CKZL_LU_215_ZDV_46_Status;ЛУ ЧИКШИНО-ЗЕЛЕНОБОРСК КП 215,38 км.Задвижка 46;ZDV;UPSERT
+UU_MN__LU_UU;CKZL_LU_215_ZDV_47_Status;ЛУ ЧИКШИНО-ЗЕЛЕНОБОРСК КП 215,38 км.Задвижка 47;ZDV;UPSERT
+UU_MN__LU_UU;CKZL_LU_231_ZDV_48_Status;ЛУ ЧИКШИНО-ЗЕЛЕНОБОРСК КП 230,99 км.Задвижка 48;ZDV;UPSERT
+UU_MN__LU_UU;CKZL_LU_241_ZDV_241_Status;ЛУ ЧИКШИНО-ЗЕЛЕНОБОРСК КП 241,16 км.Задвижка 48a;ZDV;UPSERT
+UU_MN__LU_UU;CKZL_LU_251_ZDV_49_Status;ЛУ ЧИКШИНО-ЗЕЛЕНОБОРСК КП 250,9 км.Задвижка 49;ZDV;UPSERT
+UU_MN__LU_UU;CKZL_LU_274_ZDV_50_Status;ЛУ ЧИКШИНО-ЗЕЛЕНОБОРСК КП 274,05 км.Задвижка 50;ZDV;UPSERT
+UU_MN__LU_UU;ZEL_NPS__ZDV_51_Status;НПС ЗЕЛЕНОБОРСК.Задвижка 51;ZDV;UPSERT
+UU_MN__LU_UU;ZEL_NPS__ZDV_54_Status;НПС ЗЕЛЕНОБОРСК.Задвижка 54;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_301_ZDV_55_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 301,2 км.Задвижка 55;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_328_ZDV_58_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 328,98 км.Задвижка 58;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_348_ZDV_61_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 349,19 км.Задвижка 61;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_366_ZDV_63_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 367,29 км.Задвижка 63;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_380_ZDV_64_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 380,98 км.Задвижка 64;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_391_ZDV_65_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 391,84 км.Задвижка 65;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_407_ZDV_552_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 407,71 км.Задвижка 552;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_407_ZDV_66_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 407,71 км.Задвижка 66;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_407_ZDV_67_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 407,71 км.Задвижка 67;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_407_ZDV_68_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 407,71 км.Задвижка 68;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_408_ZDV_566_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 408,84 км.Задвижка 566;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_408_ZDV_567_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 408,84 км.Задвижка 567;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_408_ZDV_69_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 408,84 км.Задвижка 69;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_408_ZDV_70_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 408,84 км.Задвижка 70;ZDV;UPSERT
+UU_MN__LU_UU;ZLUH_LU_408_ZDV_71_Status;ЛУ ЗЕЛЕНОБОРСК-УХТА КП 408,84 км.Задвижка 71;ZDV;UPSERT
+UU_MN__LU_UU;CIK_NPS___State;Чикшино;NPS;UPSERT
+UU_MN__LU_UU;PEC_NPS___State;Печора;NPS;UPSERT
+UU_MN__LU_UU;SYN_NPS___State;Сыня;NPS;UPSERT
+UU_MN__LU_UU;TAE_NPS___State;Таежная;NPS;UPSERT
+UU_MN__LU_UU;USA_NPS___State;Уса;NPS;UPSERT
+UU_MN__LU_UU;ZEL_NPS___State;Зеленоборск;NPS;UPSERT
+UU_MN__LU_UU;USSN_KP_003__;КП 3,76 км;KP;UPSERT
+UU_MN__LU_UU;USSN_KP_018__;КП 18,62 км;KP;UPSERT
+UU_MN__LU_UU;USSN_KP_024__;КП 24,17 км;KP;UPSERT
+UU_MN__LU_UU;USSN_KP_041__;КП 41,78 км;KP;UPSERT
+UU_MN__LU_UU;USSN_KP_045__;КП 44,98 км;KP;UPSERT
+UU_MN__LU_UU;USSN_KP_056__;КП 56,14 км;KP;UPSERT
+UU_MN__LU_UU;USSN_KP_057__;КП 57,14 км;KP;UPSERT
+UU_MN__LU_UU;USSN_KP_074__;КП 74,63 км;KP;UPSERT
+UU_MN__LU_UU;USSN_KP_082__;КП 81,56 км;KP;UPSERT
+UU_MN__LU_UU;USSN_KP_083__;КП 83,02 км;KP;UPSERT
+UU_MN__LU_UU;USSN_KP_095__;КП 95,77 км;KP;UPSERT
+UU_MN__LU_UU;SNCK_KP_117__;КП 116,4 км;KP;UPSERT
+UU_MN__LU_UU;SNCK_KP_142__;КП 142,78 км;KP;UPSERT
+UU_MN__LU_UU;SNCK_KP_165__;КП 165,89 км;KP;UPSERT
+UU_MN__LU_UU;SNCK_KP_167__;КП 167,61 км;KP;UPSERT
+UU_MN__LU_UU;SNCK_KP_177__;КП 177,87 км;KP;UPSERT
+UU_MN__LU_UU;SNCK_KP_188__;КП 188,61 км;KP;UPSERT
+UU_MN__LU_UU;CKZL_KP_214__;КП 214,77 км;KP;UPSERT
+UU_MN__LU_UU;CKZL_KP_215__;КП 215,38 км;KP;UPSERT
+UU_MN__LU_UU;CKZL_KP_231__;КП 230,99 км;KP;UPSERT
+UU_MN__LU_UU;CKZL_KP_241__;КП 241,16 км;KP;UPSERT
+UU_MN__LU_UU;CKZL_KP_251__;КП 250,9 км;KP;UPSERT
+UU_MN__LU_UU;CKZL_KP_274__;КП 274,05 км;KP;UPSERT
+UU_MN__LU_UU;ZLUH_KP_301__;КП 301,2 км;KP;UPSERT
+UU_MN__LU_UU;ZLUH_KP_328__;КП 328,98 км;KP;UPSERT
+UU_MN__LU_UU;ZLUH_KP_348__;КП 349,19 км;KP;UPSERT
+UU_MN__LU_UU;ZLUH_KP_366__;КП 367,29 км;KP;UPSERT
+UU_MN__LU_UU;ZLUH_KP_380__;КП 380,98 км;KP;UPSERT
+UU_MN__LU_UU;ZLUH_KP_391__;КП 391,84 км;KP;UPSERT
+UU_MN__LU_UU;ZLUH_KP_407__;КП 407,71 км;KP;UPSERT
+UU_MN__LU_UU;ZLUH_KP_408__;КП 408,84 км;KP;UPSERT
+;UY_MN___;МН Ухта-Ярославль;MT;UPSERT
+UY_MN___;UY_MN__LU_PY;ТУ Приводино-Ярославль;LU;UPSERT
+UY_MN__LU_PY;PRI_NPS___-Pout;"517,265 км; на выходе НПС Приводино";KIP;UPSERT
+UY_MN__LU_PY;PRI_NPS___-PconnOut;"517,265 км; на выходе УППС Приводино, до задвижки №73";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_537_ZDV_74-Pin;"538,82 км; до задвижки №74";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_537_ZDV_74-Pout;"538,82 км; после задвижки №74";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_555_ZDV_75-Pin;"557,31 км; до задвижки №75";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_555_ZDV_75-Pout;"557,31 км; после задвижки №75";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_586_ZDV_76-Pin;"587,55 км; до задвижки №76";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_586_ZDV_76-Pout;"587,55 км; после задвижки №76";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_588_ZDV_77-Pin;"589,56 км; до задвижки №77";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_588_ZDV_77-Pout;"589,56 км; после задвижки №77";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_616_ZDV_78-Pin;"617,36 км; до задвижки №78";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_616_ZDV_78-Pout;"617,36 км; после задвижки №78";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_646_ZDV_79-Pin;"648,17 км; до задвижки №79";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_646_ZDV_79-Pout;"648,17 км; после задвижки №79";KIP;UPSERT
+UY_MN__LU_PY;NUK_NPS___-Pin;"660,447 км; на входе НПС Нюксеница";KIP;UPSERT
+UY_MN__LU_PY;NUK_NPS___-Pout;"660,447 км; на выходе НПС Нюксеница";KIP;UPSERT
+UY_MN__LU_PY;NUK_NPS___-PconnIn;"660,447 км; на входе УППС Нюксеница, перед задвижкой №80";KIP;UPSERT
+UY_MN__LU_PY;NUK_NPS___-PconnOut;"660,447 км; на выходе УППС Нюксеница";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-6_ZDV_82-Pin;"669,96 км; до задвижки №82";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-6_ZDV_82-Pout;"669,96 км; после задвижки №82";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-6A_ZDV_84-Pout;"670.41 км;  на рез. нитке р. Уфтюга";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-9_ZDV_87-Pin;"670,3 км; до задвижки №87";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-9A_ZDV_85-Pin;"670,75 км;  на рез. нитке р. Уфтюга";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-9_ZDV_87-Pout;"670,3 км; после задвижки №87";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_683_ZDV_88-Pin;"684,38 км; до задвижки №88";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_683_ZDV_88-Pout;"684,38 км; после задвижки №88";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_708_ZDV_89-Pin;"709,51 км; до задвижки №89";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_708_ZDV_89-Pout;"709,51 км; после задвижки №89";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_726_ZDV_90-Pin;"727,49 км; до задвижки №90";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_726_ZDV_90-Pout;"727,49 км; после задвижки №90";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_749_ZDV_91-Pin;"750,92 км; до задвижки №91";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_749_ZDV_91-Pout;"750,92 км; после задвижки №91";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_773_ZDV_93-Pin;"775,17 км; до задвижки №93";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_773_ZDV_93-Pout;"775,17 км; после задвижки №93";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_788_ZDV_94-Pin;"790,21 км; до задвижки №94";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_788_ZDV_94-Pout;"790,21 км; после задвижки №94";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_789_ZDV_95-Pin;"790,89 км; до задвижки №95";KIP;UPSERT
+UY_MN__LU_PY;NKPG_LU_789_ZDV_95-Pout;"790,89 км; после задвижки №95";KIP;UPSERT
+UY_MN__LU_PY;POG_NPS___-PconnIn;"815,052 км; на входе УППС Погорелово, после задвижки №97";KIP;UPSERT
+UY_MN__LU_PY;POG_NPS___-PconnOut;"815,052 км; на выходе узла УППС Погорелово, до задвижки №100";KIP;UPSERT
+UY_MN__LU_PY;POG_NPS___-Pin;"815,052 км; на входе НПС Погорелово";KIP;UPSERT
+UY_MN__LU_PY;POG_NPS___-Pout;"815,052 км; на выходе НПС Погорелово";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_822_ZDV_101-Pin;"823,89 км; до задвижки №101";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_822_ZDV_101-Pout;"823,89 км; после задвижки №101";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_822_ZDV_103-Pout;"824,35 км;  на рез. нитке р. Шонтас";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_823_ZDV_106-Pin;"824,35 км; до задвижки №106";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_823_ZDV_104-Pin;"824,81 км; на рез. нитке р. Шонтас";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_823_ZDV_106-Pout;"824,35 км; после задвижки №106";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_836_ZDV_107-Pin;"838,21 км; до задвижки №107";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_859_ZDV_116-Pout;"834,8 км;  на рез. нитке р. Шаболга";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_860_ZDV_117-Pin;"835,2 км;  на рез. нитке р. Шаболга";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_836_ZDV_107-Pout;"838,21 км; после задвижки №107";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_859_ZDV_114-Pin;"860,78 км; до задвижки №114";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_859_ZDV_114-Pout;"860,78 км; после задвижки №114";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_860_ZDV_119-Pin;"861,51 км; до задвижки №119";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_860_ZDV_119-Pout;"861,51 км; после задвижки №119";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_880_ZDV_120-Pin;"881,93 км; до задвижки №120";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_880_ZDV_120-Pout;"881,93 км; после задвижки №120";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_900_ZDV_121-Pin;"902,27 км; до задвижки №121";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_900_ZDV_121-Pout;"902,27 км; после задвижки №121";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_917_ZDV_122-Pin;"919,15 км; до задвижки №122";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_917_ZDV_122-Pout;"919,15 км; после задвижки №122";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_929_ZDV_123-Pin;"931,07 км; до задвижки №123";KIP;UPSERT
+UY_MN__LU_PY;PGGR_LU_929_ZDV_123-Pout;"931,07 км; после задвижки №123";KIP;UPSERT
+UY_MN__LU_PY;GRY_NPS___-Pin;"962,417 км; на входе НПС Грязовец";KIP;UPSERT
+UY_MN__LU_PY;GRY_NPS___-Pout;"962,417 км; на выходе НПС Грязовец";KIP;UPSERT
+UY_MN__LU_PY;GRY_NPS___-PconnIn;"962,417 км; на входе УППС Грязовец, до задвижки №125";KIP;UPSERT
+UY_MN__LU_PY;GRY_NPS___-PconnOut;"962,417 км; на выходе УППС Грязовец";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_978_ZDV_128-Pin;"980,42 км; до задвижки №128";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_978_ZDV_128-Pout;"980,42 км; после задвижки №128";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1003_ZDV_129-Pin;"1005,5 км; до задвижки №129";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1003_ZDV_129-Pout;"1005,5 км; после задвижки №129";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1007-6_ZDV_130-Pin;"1009,49 км; до задвижки №130";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1007-6_ZDV_130-Pout;"1009,49 км; после задвижки №130";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1007-9_ZDV_131-Pin;"1009,86 км; до задвижки №131";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1007-9_ZDV_131-Pout;"1009,86 км; после задвижки №131";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1027_ZDV_132-Pin;"1029,43 км; до задвижки №132";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1027_ZDV_132-Pout;"1029,43 км; после задвижки №132";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1045_ZDV_134-Pin;"1047,16 км; до задвижки №134";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1045_ZDV_134-Pout;"1047,16 км; после задвижки №134";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1075_ZDV_136-Pin;"1077,22 км; до задвижки №136";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1075_ZDV_136-Pout;"1077,22 км; после задвижки №136";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097_ZDV_137-Pin;"1099,27 км; до задвижки №137";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097_ZDV_139-Pout;"1099,27 км;  на рез. нитке р. Волга";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097_ZDV_137-Pout;"1099,27 км; после задвижки №137";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098_ZDV_142-Pin;"1100,73 км; до задвижки №142";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098_ZDV_140-Pin;"1100,73 км;  на рез. нитке р. Волга";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098_ZDV_142-Pout;"1100,73 км; после задвижки №142";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1116_ZDV_144-Pin;"1118,5 км; до задвижки №144";KIP;UPSERT
+UY_MN__LU_PY;GRJR_LU_1116_ZDV_144-Pout;"1118,5 км; после задвижки №144";KIP;UPSERT
+UY_MN__LU_PY;YAR_NPS___-Pin;"1139,5 км; на входе в ПСН Ярославль, до задвижки №146";KIP;UPSERT
+UY_MN__LU_PY;PRNK_LU_537_ZDV_74_Status;ЛУ ПРИВОДИНО-НЮКСЕНИЦА КП 538,84 км.Задвижка 74;ZDV;UPSERT
+UY_MN__LU_PY;PRNK_LU_555_ZDV_75_Status;ЛУ ПРИВОДИНО-НЮКСЕНИЦА КП 557,33 км.Задвижка 75;ZDV;UPSERT
+UY_MN__LU_PY;PRNK_LU_586_ZDV_76_Status;ЛУ ПРИВОДИНО-НЮКСЕНИЦА КП 587,57 км.Задвижка 76;ZDV;UPSERT
+UY_MN__LU_PY;PRNK_LU_588_ZDV_77_Status;ЛУ ПРИВОДИНО-НЮКСЕНИЦА КП 589,58 км.Задвижка 77;ZDV;UPSERT
+UY_MN__LU_PY;PRNK_LU_616_ZDV_78_Status;ЛУ ПРИВОДИНО-НЮКСЕНИЦА КП 617,39 км.Задвижка 78;ZDV;UPSERT
+UY_MN__LU_PY;PRNK_LU_646_ZDV_79_Status;ЛУ ПРИВОДИНО-НЮКСЕНИЦА КП 648,19 км.Задвижка 79;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-6A_ZDV_82_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,41 км.Задвижка 82;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-6A_ZDV_84_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,41 км.Задвижка 84;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-6_ZDV_650_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,41 км.Задвижка 650;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-6_ZDV_660_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,41 км.Задвижка 660;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-6_ZDV_82_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,41 км.Задвижка 82;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-6_ZDV_83_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,41 км.Задвижка 83;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-6_ZDV_83-1_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,41 км.Задвижка 83-1;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-9A_ZDV_85_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,78 км.Задвижка 85;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-9A_ZDV_87_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,78 км.Задвижка 87;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-9_ZDV_662_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,78 км.Задвижка 662;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-9_ZDV_671_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,78 км.Задвижка 671;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-9_ZDV_86_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,78 км.Задвижка 86;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-9_ZDV_86-1_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,78 км.Задвижка 86-1;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_668-9_ZDV_87_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 670,78 км.Задвижка 87;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_683_ZDV_88_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 684,83 км.Задвижка 88;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_708_ZDV_89_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 709,95 км.Задвижка 89;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_726_ZDV_90_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 727,93 км.Задвижка 90;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_749_ZDV_91_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 751,37 км.Задвижка 91;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_773_ZDV_93_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 775,62 км.Задвижка 93;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_788_ZDV_94_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 790,66 км.Задвижка 94;ZDV;UPSERT
+UY_MN__LU_PY;NKPG_LU_789_ZDV_95_Status;ЛУ НЮКСЕНИЦА-ПОГОРЕЛОВО КП 791,34 км.Задвижка 95;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_822_ZDV_101_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 824,35 км.Задвижка 101;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_822_ZDV_102_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 824,35 км.Задвижка 102;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_822_ZDV_103_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 824,35 км.Задвижка 103;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_823_ZDV_104_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 824,81 км.Задвижка 104;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_823_ZDV_105_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 824,81 км.Задвижка 105;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_823_ZDV_106_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 824,81 км.Задвижка 106;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_836_ZDV_107_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 838,67 км.Задвижка 107;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_836_ZDV_108_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 838,67 км.Задвижка 108;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_837_ZDV_111_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 839,7 км.Задвижка 111;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_859_ZDV_114_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 861,23 км.Задвижка 114;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_859_ZDV_115_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 861,23 км.Задвижка 115;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_859_ZDV_116_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 861,23 км.Задвижка 116;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_859_ZDV_851_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 861,23 км.Задвижка 851;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_860_ZDV_117_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 861,97 км.Задвижка 117;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_860_ZDV_118_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 861,97 км.Задвижка 118;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_860_ZDV_119_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 861,97 км.Задвижка 119;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_860_ZDV_870_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 861,97 км.Задвижка 870;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_880_ZDV_120_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 882,38 км.Задвижка 120;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_900_ZDV_121_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 902,28 км.Задвижка 121;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_917_ZDV_122_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 919,6 км.Задвижка 122;ZDV;UPSERT
+UY_MN__LU_PY;PGGR_LU_929_ZDV_123_Status;ЛУ ПОГОРЕЛОВО-ГРЯЗОВЕЦ КП 931,01 км.Задвижка 123;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_978_ZDV_128_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 980,24 км.Задвижка 128;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1003_ZDV_129_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1005,5 км.Задвижка 129;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1007-6_ZDV_130_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1009,51 км.Задвижка 130;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1007-9_ZDV_131_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1009,83 км.Задвижка 131;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1027_ZDV_132_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1029,08 км.Задвижка 132;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1045_ZDV_134_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1047,16 км.Задвижка 134;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1075_ZDV_136_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1077,22 км.Задвижка 136;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097A_ZDV_13-8_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1098,99 км.Задвижка 13-8;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097_ZDV_137_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1098,99 км.Задвижка 137;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097_ZDV_137-1_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1098,99 км.Задвижка 137/1;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097_ZDV_138_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1098,99 км.Задвижка 138;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097_ZDV_138-1_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1098,99 км.Задвижка 138/1;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097_ZDV_138-2_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1098,99 км.Задвижка 138/2;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097_ZDV_139_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1098,99 км.Задвижка 139;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097_ZDV_951_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1098,99 км.Задвижка 951;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1097_ZDV_952_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1098,99 км.Задвижка 952;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098A_ZDV_14-7_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1100,73 км.Задвижка 14-7;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098_ZDV_140_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1100,73 км.Задвижка 140;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098_ZDV_141_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1100,73 км.Задвижка 141;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098_ZDV_141-1_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1100,73 км.Задвижка 141/1;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098_ZDV_141-2_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1100,73 км.Задвижка 141/2;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098_ZDV_142_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1100,73 км.Задвижка 142;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098_ZDV_142-1_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1100,73 км.Задвижка 142/1;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098_ZDV_965_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1100,73 км.Задвижка 965;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1098_ZDV_966_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1100,73 км.Задвижка 966;ZDV;UPSERT
+UY_MN__LU_PY;GRJR_LU_1116_ZDV_144_Status;ЛУ ГРЯЗОВЕЦ-ЯРОСЛАВЛЬ КП 1118,5 км.Задвижка 144;ZDV;UPSERT
+UY_MN__LU_PY;JAR_PSN__ZDV_1000_Status;УСН ЯРОСЛАВЛЬ.Задвижка 147 (3);ZDV;UPSERT
+UY_MN__LU_PY;JAR_PSN__ZDV_1003_Status;УСН ЯРОСЛАВЛЬ.Задвижка 148 (12);ZDV;UPSERT
+UY_MN__LU_PY;JAR_PSN__ZDV_1007_Status;УСН ЯРОСЛАВЛЬ.Задвижка 1007 (9);ZDV;UPSERT
+UY_MN__LU_PY;JAR_PSN__ZDV_146_Status;УСН ЯРОСЛАВЛЬ.Задвижка 146 (7);ZDV;UPSERT
+UY_MN__LU_PY;GRY_NPS___State;Грязовец;NPS;UPSERT
+UY_MN__LU_PY;YAR_NPS___State;Ярославль;NPS;UPSERT
+UY_MN__LU_PY;NUK_NPS___State;Нюксеница;NPS;UPSERT
+UY_MN__LU_PY;POG_NPS___State;Погорелово;NPS;UPSERT
+UY_MN__LU_UP;PRI_NPS___State_UP;Приводино;NPS;UPSERT
+UY_MN__LU_PY;PRNK_KP_537__;КП 538,84 км;KP;UPSERT
+UY_MN__LU_PY;PRNK_KP_555__;КП 557,33 км;KP;UPSERT
+UY_MN__LU_PY;PRNK_KP_586__;КП 587,57 км;KP;UPSERT
+UY_MN__LU_PY;PRNK_KP_588__;КП 589,58 км;KP;UPSERT
+UY_MN__LU_PY;PRNK_KP_616__;КП 617,39 км;KP;UPSERT
+UY_MN__LU_PY;PRNK_KP_646__;КП 648,19 км;KP;UPSERT
+UY_MN__LU_PY;NKPG_KP_668-6__;КП 670,41 км;KP;UPSERT
+UY_MN__LU_PY;NKPG_KP_668-6A__;КП 670,41 км;KP;UPSERT
+UY_MN__LU_PY;NKPG_KP_668-9__;КП 670,78 км;KP;UPSERT
+UY_MN__LU_PY;NKPG_KP_668-9A__;КП 670,78 км;KP;UPSERT
+UY_MN__LU_PY;NKPG_KP_683__;КП 684,83 км;KP;UPSERT
+UY_MN__LU_PY;NKPG_KP_708__;КП 709,95 км;KP;UPSERT
+UY_MN__LU_PY;NKPG_KP_726__;КП 727,93 км;KP;UPSERT
+UY_MN__LU_PY;NKPG_KP_749__;КП 751,37 км;KP;UPSERT
+UY_MN__LU_PY;NKPG_KP_773__;КП 775,62 км;KP;UPSERT
+UY_MN__LU_PY;NKPG_KP_788__;КП 790,66 км;KP;UPSERT
+UY_MN__LU_PY;NKPG_KP_789__;КП 791,34 км;KP;UPSERT
+UY_MN__LU_PY;PGGR_KP_822__;КП 824,35 км;KP;UPSERT
+UY_MN__LU_PY;PGGR_KP_823__;КП 824,81 км;KP;UPSERT
+UY_MN__LU_PY;PGGR_KP_836__;КП 838,67 км;KP;UPSERT
+UY_MN__LU_PY;PGGR_KP_859__;КП 861,23 км;KP;UPSERT
+UY_MN__LU_PY;PGGR_KP_860__;КП 861,97 км;KP;UPSERT
+UY_MN__LU_PY;PGGR_KP_880__;КП 882,38 км;KP;UPSERT
+UY_MN__LU_PY;PGGR_KP_900__;КП 902,28 км;KP;UPSERT
+UY_MN__LU_PY;PGGR_KP_917__;КП 919,6 км;KP;UPSERT
+UY_MN__LU_PY;PGGR_KP_929__;КП 931,01 км;KP;UPSERT
+UY_MN__LU_PY;GRJR_KP_978__;КП 980,24 км;KP;UPSERT
+UY_MN__LU_PY;GRJR_KP_1003__;КП 1005,5 км;KP;UPSERT
+UY_MN__LU_PY;GRJR_KP_1007-6__;КП 1009,51 км;KP;UPSERT
+UY_MN__LU_PY;GRJR_KP_1007-9__;КП 1009,83 км;KP;UPSERT
+UY_MN__LU_PY;GRJR_KP_1027__;КП 1029,08 км;KP;UPSERT
+UY_MN__LU_PY;GRJR_KP_1045__;КП 1047,16 км;KP;UPSERT
+UY_MN__LU_PY;GRJR_KP_1075__;КП 1077,22 км;KP;UPSERT
+UY_MN__LU_PY;GRJR_KP_1097__;КП 1098,24 км;KP;UPSERT
+UY_MN__LU_PY;GRJR_KP_1098__;КП 1101,16 км;KP;UPSERT
+UY_MN__LU_PY;GRJR_KP_1116__;КП 1118,5 км;KP;UPSERT
+UY_MN___;UY_MN__LU_UP;ТУ Ухта-Приводино;LU;UPSERT
+UY_MN__LU_UP;UHT_NPS_1__-PconnOut;"0 км; на выходе УППС Ухта-1, до задвижки №2";KIP;UPSERT
+UY_MN__LU_UP;UHT_NPS___-Pout;"0 км; на выходе НПС Ухта-1";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_29-1_ZDV_2-Pin;"29,08 км; до задвижки №2";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_29-1_ZDV_2-Pout;"29,08 км; после задвижки №2";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_29-6_ZDV_3-Pin;"29,58 км; до задвижки №3";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_29-6_ZDV_3-Pout;"29.58 км; после задвижки №3";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-2_ZDV_4-Pin;"45,19 км; до задвижки №4";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-2_ZDV_4-Pout;"45,19 км; после задвижки №4";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-2_ZDV_6-Pout;"45,09 км;  на рез. нитке р. Ухта";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-6_ZDV_9-Pin;"45,56 км; до задвижки №9";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-6_ZDV_9-Pout;"45,56 км; после задвижки №9";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-6_ZDV_7-Pin;"45,56 км;  на рез. нитке р. Ухта";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_63_ZDV_10-Pin;"63,27 км; до задвижки №10";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_63_ZDV_10-Pout;"63,27 км; после задвижки №10";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_64_ZDV_11-Pin;"64,02 км; до задвижки №11";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_64_ZDV_11-Pout;"64,02 км; после задвижки №11";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_82_ZDV_12-Pout;"82,66 км; после задвижки №12";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_112_ZDV_13-Pin;"112,85 км; до задвижки №13";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_112_ZDV_13-Pout;"112,85 км; после задвижки №13";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_113_ZDV_14-Pin;"113,31 км; до задвижки №14";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_113_ZDV_14-Pout;"113,31 км; после задвижки №14";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_118-4_ZDV_15-Pin;"118,81 км; до задвижки №15";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_118-4_ZDV_15-Pout;"118,81 км; после задвижки №15";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_118-9_ZDV_16-Pin;"119,43 км; до задвижки №16";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_118-9_ZDV_16-Pout;"119,43 км; после задвижки №16";KIP;UPSERT
+UY_MN__LU_UP;SIN_NPS___-Pin;"143,75 км; на входе УППС Синдор";KIP;UPSERT
+UY_MN__LU_UP;SIN_NPS___-Pout;"143,75 км; на входе НПС Синдор";KIP;UPSERT
+UY_MN__LU_UP;SIN_NPS___-PconnIn;"143,75 км; на выходе НПС Синдор";KIP;UPSERT
+UY_MN__LU_UP;SIN_NPS___-PconnOut;"143,75 км; на выходе УППС Синдор";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_167_ZDV_20-Pin;"167,68 км; до задвижки №20";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_167_ZDV_20-Pout;"167,68 км; после задвижки №20";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_189_ZDV_21-Pin;"190,15 км; до задвижки №21";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_189_ZDV_21-Pout;"190,15 км; после задвижки №21";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-2_ZDV_23-Pin;"213,6 км; до задвижки №23";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-2_ZDV_23-Pout;"213,6 км; после задвижки №23";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-2_ZDV_25-Pout;"213,6 км;  на рез. нитке р. Вымь";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-7_ZDV_26-Pin;"214,11 км;  на рез. нитке р. Вымь";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-7_ZDV_28-Pin;"214,11 км; до задвижки №28";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-7_ZDV_28-Pout;"214,11 км; после задвижки №28";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_231_ZDV_29-Pin;"231,49 км; до задвижки №29";KIP;UPSERT
+UY_MN__LU_UP;SNMK_LU_231_ZDV_29-Pout;"231,49 км; после задвижки №29";KIP;UPSERT
+UY_MN__LU_UP;MIK_NPS___-PconnIn;"257,73 км; на входе УППС Микунь, до задвижки №30";KIP;UPSERT
+UY_MN__LU_UP;MIK_NPS___-PconnOut;"257,73 км; на выходе УППС Микунь, до задвижки №32";KIP;UPSERT
+UY_MN__LU_UP;MIK_NPS___-Pin;"257,73 км; на входе НПС Микунь";KIP;UPSERT
+UY_MN__LU_UP;MIK_NPS___-Pout;"257,73 км; на выходе НПС Микунь";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_278_ZDV_33-Pin;"278,57 км; до задвижки №33";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_278_ZDV_33-Pout;"278,57 км; после задвижки №33";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_293_ZDV_34-Pin;"293,66 км; до задвижки №34";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_293_ZDV_34-Pout;"293,66 км; после задвижки №34";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_309_ZDV_35-Pin;"309,52 км; до задвижки №35";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_309_ZDV_37-Pout;"309,52 км;  на рез. нитке р. Вычегда";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_309_ZDV_35-Pout;"309,52 км; после задвижки №35";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_312_ZDV_40-Pin;"312,79 км; до задвижки №40";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_312_ZDV_38-Pin;"312,79 км;  на рез. нитке р. Вычегда";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_312_ZDV_40-Pout;"312,79 км; после задвижки №40";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_321_ZDV_41-Pin;"321,77 км; до задвижки №41";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_321_ZDV_41-Pout;"321,77 км; после задвижки №41";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_343_ZDV_42-Pin;"344,27 км; до задвижки №42";KIP;UPSERT
+UY_MN__LU_UP;MKUR_LU_343_ZDV_42-Pout;"344,27 км; после задвижки №42";KIP;UPSERT
+UY_MN__LU_UP;URD_NPS___-PconnIn;"371,51 км; на входе УППС Урдома";KIP;UPSERT
+UY_MN__LU_UP;URD_NPS___-PconnOut;"371,51 км; на выходе УППС";KIP;UPSERT
+UY_MN__LU_UP;URD_NPS___-Pin;"371,51 км; на входе НПС Урдома";KIP;UPSERT
+UY_MN__LU_UP;URD_NPS___-Pout;"371,51 км; на выходе НПС Урдома";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_395_ZDV_49-Pin;"396,24 км; до задвижки №49";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_395_ZDV_49-Pout;"396,24 км; после задвижки №49";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_397_ZDV_50-Pin;"397,99 км; до задвижки №50";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_397_ZDV_50-Pout;"397,99 км; после задвижки №50";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_417_ZDV_52-Pin;"418,07 км; до задвижки №52";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_417_ZDV_52-Pout;"418,07 км; после задвижки №52";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_437_ZDV_53-Pin;"438,24 км; до задвижки №53";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_437_ZDV_53-Pout;"438,24 км; после задвижки №53";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_438_ZDV_54-Pin;"438,66 км; до задвижки №55";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_438_ZDV_54-Pout;"438,66 км; после задвижки №55";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_448_ZDV_56-Pin;"448,91 км; до задвижки №56";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_448_ZDV_58-Pout;"443,2 км; на рез. нитке р. Виледь";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_449_ZDV_59-Pin;"443,4 км;  на рез. нитке р. Виледь";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_448_ZDV_56-Pout;"448,91 км; после задвижки №56";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_449_ZDV_61-Pin;"449,55 км; до задвижки №61";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_449_ZDV_61-Pout;"449,55 км; после задвижки №61";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_481_ZDV_62-Pin;"482,15 км; до задвижки №62";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_481_ZDV_62-Pout;"482,15 км; после задвижки №62";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_498_ZDV_64-Pin;"498,85 км; до задвижки №64";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_498_ZDV_66-Pout;"498,86 км;  на рез. нитке р. Северная Двина";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_498_ZDV_64-Pout;"498,87 км; после задвижки №64";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_499_ZDV_69-Pin;"500,4 км; до задвижки №69";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_499_ZDV_67-Pin;"500,4 км;  на рез. нитке р. Северная Двина";KIP;UPSERT
+UY_MN__LU_UP;URPR_LU_499_ZDV_69-Pout;"500,38 км; после задвижки №69";KIP;UPSERT
+UY_MN__LU_UP;PRI_NPS___-PconnIn;"517,265 км; на входе УППС Приводино, после задвижки №70";KIP;UPSERT
+UY_MN__LU_UP;UHSN_LU_29-1_ZDV_2_Status;ЛУ УХТА-СИНДОР КП 29,08 км.Задвижка 2;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_29-6_ZDV_3_Status;ЛУ УХТА-СИНДОР КП 29,58 км.Задвижка 3;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-2_ZDV_4_Status;ЛУ УХТА-СИНДОР КП 45,09 км.Задвижка 4;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-2_ZDV_5_Status;ЛУ УХТА-СИНДОР КП 45,09 км.Задвижка 5;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-2_ZDV_151_Status;ЛУ УХТА-СИНДОР КП 45,09 км.Задвижка 151;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-2_ZDV_152_Status;ЛУ УХТА-СИНДОР КП 45,09  км.Задвижка 152;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-2_ZDV_5-1_Status;ЛУ УХТА-СИНДОР КП 45,09 км.Задвижка 5/1;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-6_ZDV_7_Status;ЛУ УХТА-СИНДОР КП 46,03 км.Задвижка 7;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-6_ZDV_8_Status;ЛУ УХТА-СИНДОР КП 46,03 км.Задвижка 8;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-6_ZDV_8-1_Status;ЛУ УХТА-СИНДОР КП 46,03 км.Задвижка 8-1;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_63_ZDV_10_Status;ЛУ УХТА-СИНДОР КП 63,27 км.Задвижка 10;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_64_ZDV_11_Status;ЛУ УХТА-СИНДОР КП 64,02 км.Задвижка 11;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_82_ZDV_12_Status;ЛУ УХТА-СИНДОР КП 82,66 км.Задвижка 12;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_112_ZDV_13_Status;ЛУ УХТА-СИНДОР КП 112,85 км.Задвижка 13;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_113_ZDV_14_Status;ЛУ УХТА-СИНДОР КП 113,31 км.Задвижка 14;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_118-4_ZDV_15_Status;ЛУ УХТА-СИНДОР КП 118,81 км.Задвижка 15;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_118-9_ZDV_16_Status;ЛУ УХТА-СИНДОР КП 119,43 км.Задвижка 16;ZDV;UPSERT
+UY_MN__LU_UP;SNMK_LU_167_ZDV_20_Status;ЛУ СИНДОР-МИКУНЬ КП 167,68 км.Задвижка 20;ZDV;UPSERT
+UY_MN__LU_UP;SNMK_LU_189_ZDV_21_Status;ЛУ СИНДОР-МИКУНЬ КП 190,15 км.Задвижка 21;ZDV;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-2_ZDV_23_Status;ЛУ СИНДОР-МИКУНЬ КП 213,58 км.Задвижка 23;ZDV;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-2_ZDV_24_Status;ЛУ СИНДОР-МИКУНЬ КП 213,58 км.Задвижка 24;ZDV;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-2_ZDV_25_Status;ЛУ СИНДОР-МИКУНЬ КП 213,58 км.Задвижка 25;ZDV;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-2_ZDV_251_Status;ЛУ СИНДОР-МИКУНЬ КП 213,58 км.Задвижка 251;ZDV;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-7_ZDV_26_Status;ЛУ СИНДОР-МИКУНЬ КП 214,24 км.Задвижка 26;ZDV;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-7_ZDV_27_Status;ЛУ СИНДОР-МИКУНЬ КП 214,24 км.Задвижка 27;ZDV;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-7_ZDV_28_Status;ЛУ СИНДОР-МИКУНЬ КП 214,24 км.Задвижка 28;ZDV;UPSERT
+UY_MN__LU_UP;SNMK_LU_213-7_ZDV_281_Status;ЛУ СИНДОР-МИКУНЬ КП 214,24 км.Задвижка 281;ZDV;UPSERT
+UY_MN__LU_UP;SNMK_LU_231_ZDV_29_Status;ЛУ СИНДОР-МИКУНЬ КП 231,49 км.Задвижка 29;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_278_ZDV_33_Status;ЛУ МИКУНЬ-УРДОМА КП 278,57 км.Задвижка 33;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_293_ZDV_34_Status;ЛУ МИКУНЬ-УРДОМА КП 293,66 км.Задвижка 34;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_309_ZDV_35_Status;ЛУ МИКУНЬ-УРДОМА КП 309,52 км.Задвижка 35;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_309_ZDV_351_Status;ЛУ МИКУНЬ-УРДОМА.КП 309,52 км.Задвижка 351;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_309_ZDV_36_Status;ЛУ МИКУНЬ-УРДОМА.КП 309,52 км.Задвижка 36;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_309_ZDV_37_Status;ЛУ МИКУНЬ-УРДОМА КП 309,52 км.Задвижка 37;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_312_ZDV_38_Status;ЛУ МИКУНЬ-УРДОМА КП 312,79 км.Задвижка 38;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_312_ZDV_381_Status;ЛУ МИКУНЬ-УРДОМА.КП 312,79 км.Задвижка 381;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_312_ZDV_39_Status;ЛУ МИКУНЬ-УРДОМА.КП 312,79 км.Задвижка 39;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_312_ZDV_40_Status;ЛУ МИКУНЬ-УРДОМА КП 312,79 км.Задвижка 40;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_321_ZDV_41_Status;ЛУ МИКУНЬ-УРДОМА КП 321,77 км.Задвижка 41;ZDV;UPSERT
+UY_MN__LU_UP;MKUR_LU_343_ZDV_42_Status;ЛУ МИКУНЬ-УРДОМА КП 344,27 км.Задвижка 42;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_395_ZDV_49_Status;ЛУ УРДОМА-ПРИВОДИНО КП 396,24 км.Задвижка 49;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_397_ZDV_50_Status;ЛУ УРДОМА-ПРИВОДИНО КП 397,99 км.Задвижка 50;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_417_ZDV_52_Status;ЛУ УРДОМА-ПРИВОДИНО КП 418,07 км.Задвижка 52;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_437_ZDV_53_Status;ЛУ УРДОМА-ПРИВОДИНО КП 438,24 км.Задвижка 53;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_438_ZDV_54_Status;ЛУ УРДОМА-ПРИВОДИНО КП 438,9 км.Задвижка 55;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_448_ZDV_450_Status;ЛУ УРДОМА-ПРИВОДИНО КП 448,93 км.Задвижка 450;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_448_ZDV_56_Status;ЛУ УРДОМА-ПРИВОДИНО КП 448,93 км.Задвижка 56;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_448_ZDV_57_Status;ЛУ УРДОМА-ПРИВОДИНО КП 448,93 км.Задвижка 57;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_448_ZDV_58_Status;ЛУ УРДОМА-ПРИВОДИНО КП 448,93 км.Задвижка 58;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_449_ZDV_464_Status;ЛУ УРДОМА-ПРИВОДИНО КП 449,57 км.Задвижка 464;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_449_ZDV_465_Status;ЛУ УРДОМА-ПРИВОДИНО КП 449,57 км.Задвижка 465;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_449_ZDV_60_Status;ЛУ УРДОМА-ПРИВОДИНО КП 449,57 км.Задвижка 60;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_449_ZDV_61_Status;ЛУ УРДОМА-ПРИВОДИНО КП 449,57 км.Задвижка 61;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_481_ZDV_62_Status;ЛУ УРДОМА-ПРИВОДИНО КП 482,17 км.Задвижка 62;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_498A_ZDV_65-1_Status;ЛУ УРДОМА-ПРИВОДИНО КП 498,87 км.Задвижка 65/1;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_498_ZDV_500_Status;ЛУ УРДОМА-ПРИВОДИНО КП 498,87 км.Задвижка 500;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_498_ZDV_64_Status;ЛУ УРДОМА-ПРИВОДИНО КП 498,87A км.Задвижка 64;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_498_ZDV_65_Status;ЛУ УРДОМА-ПРИВОДИНО КП 498,87 км.Задвижка 65;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_498_ZDV_66_Status;ЛУ УРДОМА-ПРИВОДИНО КП 498,87 км.Задвижка 66;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_499A_ZDV_68-1_Status;ЛУ УРДОМА-ПРИВОДИНО КП 500,4 км.Задвижка 68/1;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_499_ZDV_514_Status;ЛУ УРДОМА-ПРИВОДИНО КП 500,4 км.Задвижка 514;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_499_ZDV_67_Status;ЛУ УРДОМА-ПРИВОДИНО КП 500,4 км.Задвижка 67;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_499_ZDV_68_Status;ЛУ УРДОМА-ПРИВОДИНО КП 500,4 км.Задвижка 68;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_499_ZDV_69_Status;ЛУ УРДОМА-ПРИВОДИНО КП 500,4 км.Задвижка 69;ZDV;UPSERT
+UU_MN__LU_UU;UHT_NPS_1__State_UU;Ухта-1;NPS;UPSERT
+UY_MN__LU_UP;MIK_NPS___State;Микунь;NPS;UPSERT
+UY_MN__LU_UP;SIN_NPS___State;Синдор;NPS;UPSERT
+UY_MN__LU_UP;URD_NPS___State;Урдома;NPS;UPSERT
+UY_MN__LU_UP;UHSN_KP_29-1__;КП 29,08 км;KP;UPSERT
+UY_MN__LU_UP;UHSN_KP_29-6__;КП 29,58 км;KP;UPSERT
+UY_MN__LU_UP;UHSN_KP_45-2__;КП 45,09 км;KP;UPSERT
+UY_MN__LU_UP;UHSN_KP_45-6__;КП 46,03 км;KP;UPSERT
+UY_MN__LU_UP;UHSN_KP_63__;КП 63,27 км;KP;UPSERT
+UY_MN__LU_UP;UHSN_KP_64__;КП 64,02 км;KP;UPSERT
+UY_MN__LU_UP;UHSN_KP_82__;КП 82,66 км;KP;UPSERT
+UY_MN__LU_UP;UHSN_KP_112__;КП 112,85 км;KP;UPSERT
+UY_MN__LU_UP;UHSN_KP_113__;КП 113,31 км;KP;UPSERT
+UY_MN__LU_UP;UHSN_KP_118-4__;КП 118,81 км;KP;UPSERT
+UY_MN__LU_UP;UHSN_KP_118-9__;КП 119,43 км;KP;UPSERT
+UY_MN__LU_UP;SNMK_KP_167__;КП 167,68 км;KP;UPSERT
+UY_MN__LU_UP;SNMK_KP_189__;КП 190,15 км;KP;UPSERT
+UY_MN__LU_UP;SNMK_KP_213-2__;КП 213,58 км;KP;UPSERT
+UY_MN__LU_UP;SNMK_KP_213-7__;КП 214,24 км;KP;UPSERT
+UY_MN__LU_UP;SNMK_KP_231__;КП 231,49 км;KP;UPSERT
+UY_MN__LU_UP;MKUR_KP_278__;КП 278,57 км;KP;UPSERT
+UY_MN__LU_UP;MKUR_KP_293__;КП 293,66 км;KP;UPSERT
+UY_MN__LU_UP;MKUR_KP_309__;КП 309,52 км;KP;UPSERT
+UY_MN__LU_UP;MKUR_KP_312__;КП 312,79 км;KP;UPSERT
+UY_MN__LU_UP;MKUR_KP_321__;КП 321,77 км;KP;UPSERT
+UY_MN__LU_UP;MKUR_KP_343__;КП 344,27 км;KP;UPSERT
+UY_MN__LU_UP;URPR_KP_395__;КП 396,24 км;KP;UPSERT
+UY_MN__LU_UP;URPR_KP_397__;КП 397,99 км;KP;UPSERT
+UY_MN__LU_UP;URPR_KP_417__;КП 418,07 км;KP;UPSERT
+UY_MN__LU_UP;URPR_KP_437__;КП 438,24 км;KP;UPSERT
+UY_MN__LU_UP;URPR_KP_438__;КП 438,9 км;KP;UPSERT
+UY_MN__LU_UP;URPR_KP_448__;КП 448,93 км;KP;UPSERT
+UY_MN__LU_UP;URPR_KP_449__;КП 449,57 км;KP;UPSERT
+UY_MN__LU_UP;URPR_KP_481__;КП 482,17 км;KP;UPSERT
+UY_MN__LU_UP;URPR_KP_498__;КП 498,87 км;KP;UPSERT
+UY_MN__LU_UP;URPR_KP_499__;КП 500,41 км;KP;UPSERT
+;UPU_MN___;МН Ухта-ПСУ Ухта;MT;UPSERT
+UPU_MN__LU_UPU;UHT_NPS_2__State;ПСУ Ухта;NPS;UPSERT
+UPU_MN___;UPU_MN__LU_UPU;ТУ Ухта-ПСУ Ухта;LU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_USA_TO_R_USA;Уса-Сыня. Сегмент от НПС Уса до реки Уса.;SGLU;UPSERT
+UY_MN__LU_UP;UHT_NPS_1__State_UP;Ухта-1;NPS;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_USA_MAIN;Уса-Сыня. Основной сегмент река Уса.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_USA_RESERVE;Уса-Сыня. Резервный сегмент река Уса.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_USA_TO_R_BSYNYA;Уса-Сыня. Сегмент от реки Уса до реки Большая Сыня.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_BSYNYA_MAIN;Уса-Сыня. Основной сегмент река Большая Сыня.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_BSYNYA_RESERVE;Уса-Сыня. Резервный сегмент река Большая Сыня.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_SYNYA_TO_NPS_SYNYA;Уса-Сыня. Сегмент от реки Сыня до НПС Сыня.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_USA_MAIN;Уса-Сыня. Основной сегмент река Уса.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_USA_RESERVE;Уса-Сыня. Резервный сегмент река Уса.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_USA_RESERVE_GRP_1;Уса-Сыня. Резервный сегмент река Уса. Группа задвижек 9, 10 и 151.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_USA_RESERVE_GRP_2;Уса-Сыня. Резервный сегмент река Уса. Группа задвижек 11, 12 и 171.;GRZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_041_ZDV_8_Status;ЛУ УСА-СЫНЯ КП 41,78 км.Задвижка 8;ZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_BSYNYA_MAIN;Уса-Сыня. Основной сегмент река Большая Сыня.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_BSYNYA_RESERVE;Уса-Сыня. Резервный сегмент река Большая Сыня.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_BSYNYA_RESERVE_GRP_1;Уса-Сыня. Резервный сегмент река Большая Сыня. Группа задвижек 18, 251 и 19.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_BSYNYA_RESERVE_GRP_2;Уса-Сыня. Резервный сегмент река Большая Сыня. Группа задвижек 20, 267 и 21.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_SYNYA;Уса-Сыня. Сегмент в НПС Сыня.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_SYNYA_TO_R_PECHORA;Уса-Сыня. Сегмент от НПС Сыня до реки Печора.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_PECHORA_MAIN;Уса-Сыня. Основной сегмент река Печора.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_PECHORA_RESERVE;Уса-Сыня. Резервный сегмент река Печора.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_PECHORA_TO_NPS_PECHORA;Уса-Сыня. Сегмент от реки Печора до НПС Печора.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_PECHORA;Уса-Сыня. Сегмент в НПС Печора.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_PECHORA_TO_NPS_CHIKSHINO;Уса-Сыня. Сегмент от НПС Печора до НПС Чикшино.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_CHIKSHINO;Уса-Сыня. Сегмент в НПС Чикшино.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_CHIKSHINO_TO_R_CHIKSHINA;Уса-Сыня. Сегмент от НПС Чикшино до реки Чикшина;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_CHIKSHINA_MAIN;Уса-Сыня. Основной сегмент река Чикшина.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_CHIKSHINA_RESERVE;Уса-Сыня. Резервный сегмент река Чикшина.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_CHIKSHINA_TO_NPS_ZELENOBORSK;Уса-Сыня. Сегмент от реки Чикшина до НПС Зеленоборск.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_ZELENOBORSK;Уса-Сыня. Сегмент в НПС Зеленоборск.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_ZELENOBORSK_TO_NPS_TAEZHNAYA;Уса-Сыня. Сегмент от НПС Зеленоборск до НПС Таежная.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_TAEZHNAYA;Уса-Сыня. Сегмент в НПС Таежная.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_TAEZHNAYA_TO_R_IZHMA;Уса-Сыня. Сегмент от НПС Таежная до реки Ижма.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_IZHMA_MAIN;Уса-Сыня. Основной сегмент река Ижма.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_IZHMA_RESERVE;Уса-Сыня. Резервный сегмент река Ижма.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_R_IZHMA_TO_NPS_UHTA_1;Уса-Сыня. Сегмент от реки Ижма до НПС Ухта.;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_NPS_SYNYA;Уса-Сыня. Сегмент НПС Сыня.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_PECHORA_MAIN;Уса-Сыня. Основной сегмент река Печора.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_PECHORA_RESERVE;Уса-Сыня. Резервный сегмент река Печора.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_PECHORA_RESERVE_GRP_1;Уса-Сыня. Резервный сегмент река Печора. Группа задвижек 30 и 31.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_PECHORA_RESERVE_GRP_2;Уса-Сыня. Резервный сегмент река Печора. Группа задвижек 32 и 33.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_NPS_PECHORA;Уса-Сыня. Сегмент НПС Печора.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_NPS_CHIKSHINO;Уса-Сыня. Сегмент НПС Чикшино.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_CHIKSHINA_MAIN;Уса-Сыня. Основной сегмент река Чикшина.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_CHIKSHINA_RESERVE;Уса-Сыня. Резервный сегмент река Чикшина.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_CHIKSHINA_RESERVE_GRP_1;Уса-Сыня. Резервный сегмент река Чикшина. Группа задвижек 43 и 44.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_CHIKSHINA_RESERVE_GRP_2;Уса-Сыня. Резервный сегмент река Чикшина. Группа задвижек 45 и 46.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_NPS_ZELENOBORSK;Уса-Сыня. Сегмент НПС Зеленоборск.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_NPS_TAEZHNAYA;Уса-Сыня. Сегмент НПС Таежная.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_IZHMA_MAIN;Уса-Сыня. Основной сегмент река Ижма.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_IZHMA_RESERVE;Уса-Сыня. Резервный сегмент река Ижма.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_IZHMA_RESERVE_GRP_1;Уса-Сыня. Резервный сегмент река Ижма. Группа задвижек 67, 552 и 68.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_IZHMA_RESERVE_GRP_2;Уса-Сыня. Резервный сегмент река Ижма. Группа задвижек 69, 566, 567 и 70.;GRZDV;UPSERT
+UU_MN__LU_UU;SYN_NPS__ZDV_1_Status;НПС Сыня. Задвижка 1;ZDV;UPSERT
+UU_MN__LU_UU;SYN_NPS__ZDV_2_Status;НПС Сыня. Задвижка 2;ZDV;UPSERT
+UU_MN__LU_UU;PEC_NPS__ZDV_1_Status;НПС Печора. Задвижка 1;ZDV;UPSERT
+UU_MN__LU_UU;PEC_NPS__ZDV_2_Status;НПС Печора. Задвижка 2;ZDV;UPSERT
+UU_MN__LU_UU;CIK_NPS__ZDV_1_Status;НПС Чикшино. Задвижка 1;ZDV;UPSERT
+UU_MN__LU_UU;CIK_NPS__ZDV_2_Status;НПС Чикшино. Задвижка 2;ZDV;UPSERT
+UU_MN__LU_UU;ZEL_NPS__ZDV_1_Status;НПС Зеленоборск. Задвижка 1;ZDV;UPSERT
+UU_MN__LU_UU;ZEL_NPS__ZDV_2_Status;НПС Зеленоборск. Задвижка 2;ZDV;UPSERT
+UU_MN__LU_UU;TAE_NPS__ZDV_1_Status;НПС Таежная. Задвижка 1;ZDV;UPSERT
+UU_MN__LU_UU;TAE_NPS__ZDV_2_Status;НПС Таежная. Задвижка 2;ZDV;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_SYNYA_TECH;НПС Сыня. Сегмент технологический;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_USA_TECH;НПС Уса. Сегмент технологический;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__SGLU_NPS_TAE_TECH;НПС Таежная. Сегмент технологический;SGLU;UPSERT
+UU_MN__LU_UU;UU_MN__PLTM_CHIKSHINO;Плотномер Чикшино;PLTM;UPSERT
+UU_MN__LU_UU;UU_MN__PLTM_USA_;Плотномер Уса;PLTM;UPSERT
+UU_MN__LU_UU;UU_MN__UR_USA_;Расходомер Уса;UR;UPSERT
+UY_MN__LU_PY;UY_MN__PLTM_PRIVODINO;Плотномер Приводино;PLTM;UPSERT
+UY_MN__LU_PY;UY_MN__UR_PRIVODINO;Расходомер Приводино;UR;UPSERT
+UY_MN__LU_UP;UY_MN__PLTM_UHTA_1;Плотномер Ухта;PLTM;UPSERT
+UY_MN__LU_UP;UY_MN__UR_UHTA_1;Расходомер Ухта;UR;UPSERT
+UPU_MN__LU_UPU;UHT_NPS_1__State_UPU;Ухта-1;NPS;UPSERT
+UPU_MN__LU_UPU;UPU_KP_1__;0;KP;UPSERT
+UPU_MN__LU_UPU;UPU_KP_2__;11,523;KP;UPSERT
+UPU_MN__LU_UPU;UHT_PNS_1__-PconnOut;"0 км; на выходе к ПСУ Ухта";KIP;UPSERT
+UPU_MN__LU_UPU;UHT_NPS_2__-PconnIn;"11,52298 км; на выходе к ПСУ Ухта";KIP;UPSERT
+UPU_MN__LU_UPU;UPU_MN__SGLU_NPS_UHTA_1_TO_NPS_UHTA_2;Уса-Сыня. Сегмент от НПС Ухта-1 до ПСУ Ухта.;SGLU;UPSERT
+UY_MN__LU_PY;PRI_NPS___State_PY;Приводино;NPS;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_NPS_UHTA_TO_R_UHTA;Ухта-Приводино. Сегмент от НПС Ухта до реки Ухта.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_UHTA_MAIN;Ухта-Приводино. Основной сегмент река Ухта.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_UHTA_RESERVE;Ухта-Приводино. Резервный сегмент река Ухта.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_UHTA_TO_NPS_SINDOR;Ухта-Приводино. Сегмент от реки Ухта до НПС Синдор.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_NPS_SINDOR;Ухта-Приводино. Сегмент НПС Синдор.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_NPS_SINDOR_TO_R_VIM;Ухта-Приводино. Сегмент от НПС Синдор до реки Вымь.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_VIM_MAIN;Ухта-Приводино. Основной сегмент река Вымь.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_VIM_RESERVE;Ухта-Приводино. Резервный сегмент река Вымь.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_VIM_TO_NPS_MIKUN;Ухта-Приводино. Сегмент от реки Вымь до НПС Микунь.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_NPS_MIKUN;Ухта-Приводино. Сегмент НПС Микунь.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_NPS_MIKUN_TECH;Ухта-Приводино. Сегмент технический НПС Микунь.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_NPS_MIKUN_TO_R_VICHEGDA;Ухта-Приводино. Сегмент от НПС Микунь до реки Вычегда.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_VICHEGDA_MAIN;Ухта-Приводино. Основной сегмент река Вычегда.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_VICHEGDA_RESERVE;Ухта-Приводино. Резервный сегмент река Вычегда.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_VICHEGDA_TO_NPS_URDOMA;Ухта-Приводино. Сегмент от реки Вымь до НПС Урдома.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_NPS_URDOMA;Ухта-Приводино. Сегмент НПС Урдома.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_NPS_URDOMA_TECH;Ухта-Приводино. Сегмент технический НПС Урдома.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_NPS_URDOMA_TO_R_VILED;Ухта-Приводино. Сегмент от НПС Урдома до реки Выледь.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_VILED_MAIN;Ухта-Приводино. Основной сегмент река Выледь.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_VILED_RESERVE;Ухта-Приводино. Резервный сегмент река Выледь.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_VILED_TO_R_SDVINA;Ухта-Приводино. Сегмент от реки Выледь до реки С.Двина.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_SDVINA_MAIN;Ухта-Приводино. Основной сегмент река С.Двина.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_SDVINA_RESERVE;Ухта-Приводино. Резервный сегмент река С.Двина.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__SGLU_R_SDVINA_TO_NPS_PRIVODINO;Ухта-Приводино. Сегмент от реки С.Двина до НПС Приводино.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_NPS_PRIVODINO_TO_NPS_NUKENSA;Приводино-Ярославль. Сегмент от НПС Приводино до НПС Нюксеница.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_NPS_NUKENSA;Приводино-Ярославль. Сегмент НПС Нюксеница.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_NPS_NUKENSA_TO_R_YFTUGA;Приводино-Ярославль. Сегмент от НПС Нюксеница до реки Уфтюга.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_YFTUGA_MAIN;Приводино-Ярославль. Основной сегмент река Уфтюга.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_YFTUGA_RESERVE;Приводино-Ярославль. Резервный сегмент река Уфтюга.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_YFTUGA_TO_NPS_POGORELOVO;Приводино-Ярославль. Сегмент от реки Уфтюга до НПС Погорелово.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_NPS_POGORELOVO;Приводино-Ярославль. Сегмент НПС Погорелово.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_NPS_POGORELOVO_TO_R_SHONTAS;Приводино-Ярославль. Сегмент от НПС Погорелово до реки Шонтас.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_SHONTAS_MAIN;Приводино-Ярославль. Основной сегмент река Шонтас.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_SHONTAS_RESERVE;Приводино-Ярославль. Резервный сегмент река Шонтас.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_SHONTAS_TO_R_SHABOLGA;Приводино-Ярославль. Сегмент от реки Шонтас до реки Шаболга.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_SHABOLGA_MAIN;Приводино-Ярославль. Основной сегмент река Шаболга.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_SHABOLGA_TO_R_SYHONA;Приводино-Ярославль. Сегмент от реки Шаболга до реки Сухона.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_SYHONA_MAIN;Приводино-Ярославль. Основной сегмент река Сухона.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_SYHONA_RESERVE;Приводино-Ярославль. Резервный сегмент река Сухона.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_SYHONA_TO_NPS_GRYZOVEC;Приводино-Ярославль. Сегмент от реки Шаболга до НПС Грязовец.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_NPS_GRYZOVEC;Приводино-Ярославль. Сегмент НПС Грязовец.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_NPS_GRYZOVEC_TO_R_VOLGA;Приводино-Ярославль. Сегмент от НПС Грязовец до реки Волга.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_VOLGA_MAIN;Приводино-Ярославль. Основной сегмент река Волга.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_VOLGA_RESERVE;Приводино-Ярославль. Резервный сегмент река Волга.;SGLU;UPSERT
+UY_MN__LU_PY;PY_MN__SGLU_R_VOLGA_TO_NPS_YAROSLAVL;Приводино-Ярославль. Сегмент от реки Волга до НПС Ярославль.;SGLU;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_UHTA_MAIN;Ухта-Приводино. Основной сегмент река Ухта.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_UHTA_RESERVE;Ухта-Приводино. Резервный сегмент река Ухта.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_UHTA_RESERVE_GRP_1;Ухта-Приводино. Резервный сегмент река Ухта. Группа задвижек 5/1, 152 и 6.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_UHTA_RESERVE_GRP_2;Ухта-Приводино. Резервный сегмент река Ухта. Группа задвижек 8/1, 171 и 7.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_NPS_SINDOR;Ухта-Приводино. Сегмент НПС Синдор.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VIM_MAIN;Ухта-Приводино. Основной сегмент река Вымь.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VIM_RESERVE;Ухта-Приводино. Резервный сегмент река Вымь.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VIM_RESERVE_GRP_1;Ухта-Приводино. Резервный сегмент река Вымь. Группа задвижек 24, 251 и 25.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VIM_RESERVE_GRP_2;Ухта-Приводино. Резервный сегмент река Вымь. Группа задвижек 26, 281 и 27.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_NPS_MIKUN;Ухта-Приводино. Сегмент НПС Микунь.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VICHEGDA_MAIN;Ухта-Приводино. Основной сегмент река Вычегда.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VICHEGDA_RESERVE;Ухта-Приводино. Резервный сегмент река Вычегда.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VICHEGDA_RESERVE_GRP_1;Ухта-Приводино. Резервный сегмент река Вычегда. Группа задвижек 36, 351 и 37.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VICHEGDA_RESERVE_GRP_2;Ухта-Приводино. Резервный сегмент река Вычегда. Группа задвижек 38, 381 и 39.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_NPS_URDOMA;Ухта-Приводино. Сегмент НПС Урдома.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VILED_MAIN;Ухта-Приводино. Основной сегмент река Выледь.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VILED_RESERVE;Ухта-Приводино. Резервный сегмент река Выледь.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VILED_RESERVE_GRP_1;Ухта-Приводино. Резервный сегмент река Выледь. Группа задвижек 57, 450 и 58.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VILED_RESERVE_GRP_2;Ухта-Приводино. Резервный сегмент река Выледь. Группа задвижек 59, 464 и 60.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_SDVINA_MAIN;Ухта-Приводино. Основной сегмент река С.Двина.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_SDVINA_RESERVE;Ухта-Приводино. Резервный сегмент река С.Двина.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_SDVINA_RESERVE_GRP_1;Ухта-Приводино. Резервный сегмент река С.Двина. Группа задвижек 65, 500 и 66.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_SDVINA_RESERVE_GRP_2;Ухта-Приводино. Резервный сегмент река С.Двина. Группа задвижек 67, 514 и 68.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_NPS_NUKENSA;Приводино-Ярославль. Сегмент НПС Нюксеница.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_YFTUGA_MAIN;Приводино-Ярославль. Основной сегмент река Уфтюга.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_YFTUGA_RESERVE;Приводино-Ярославль. Резервный сегмент река Уфтюга.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_YFTUGA_RESERVE_GRP_1;Приводино-Ярославль. Резервный сегмент река Уфтюга. Группа задвижек 83-1, 83 и 84.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_YFTUGA_RESERVE_GRP_2;Приводино-Ярославль. Резервный сегмент река Уфтюга. Группа задвижек 86-1, 86 и 85.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_NPS_POGORELOVO;Приводино-Ярославль. Сегмент НПС Погорелово.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_SHONTAS_MAIN;Приводино-Ярославль. Основной сегмент река Шонтас.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_SHONTAS_RESERVE;Приводино-Ярославль. Резервный сегмент река Шонтас.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_SHONTAS_RESERVE_GRP_1;Приводино-Ярославль. Резервный сегмент река Шонтас. Группа задвижек102 и 103.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_SHONTAS_RESERVE_GRP_2;Приводино-Ярославль. Резервный сегмент река Шонтас. Группа задвижек 104 и 105.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_SHABOLGA_MAIN;Приводино-Ярославль. Основной сегмент река Шаболга.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_SYHONA_MAIN;Приводино-Ярославль. Основной сегмент река Сухона.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_SYHONA_RESERVE;Приводино-Ярославль. Резервный сегмент река Сухона.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_SYHONA_RESERVE_GRP_1;Приводино-Ярославль. Резервный сегмент река Сухона. Группа задвижек 115, 851 и 116.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_SYHONA_RESERVE_GRP_2;Приводино-Ярославль. Резервный сегмент река Сухона. Группа задвижек 117, 870 и 118.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_NPS_GRYZOVEC;Приводино-Ярославль. Сегмент НПС Грязовец.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_VOLGA_MAIN;Приводино-Ярославль. Основной сегмент река Волга.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_VOLGA_RESERVE;Приводино-Ярославль. Резервный сегмент река Волга.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_VOLGA_RESERVE_GRP_1;Приводино-Ярославль. Резервный сегмент река Волга. Группа задвижек 138/1, 138 и 139.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_VOLGA_RESERVE_GRP_2;Приводино-Ярославль. Резервный сегмент река Волга. Группа задвижек 141/1, 141 и 140.;GRZDV;UPSERT
+UU_MN__LU_UU;USSN_LU_041_ZDV_9_Status;ЛУ УСА-СЫНЯ КП 41,78 км.Задвижка 9;ZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-2_ZDV_6_Status;ЛУ УХТА-СИНДОР КП 45,09 км.Задвижка 6;ZDV;UPSERT
+UU_MN__LU_UU;UHSN_LU_82_ZDV_12-Pin;"82,66 км; до задвижки №12";KIP;UPSERT
+UY_MN__LU_UP;SIN_NPS__ZDV_1_Status;НПС Синдор. Задвижка 1;ZDV;UPSERT
+UY_MN__LU_UP;SIN_NPS__ZDV_2_Status;НПС Синдор. Задвижка 2;ZDV;UPSERT
+UY_MN__LU_UP;MIK_NPS__ZDV_1_Status;НПС Микунь. Задвижка 1;ZDV;UPSERT
+UY_MN__LU_UP;MIK_NPS__ZDV_2_Status;НПС Микунь. Задвижка 2;ZDV;UPSERT
+UY_MN__LU_UP;URD_NPS__ZDV_1_Status;НПС Урдома. Задвижка 1;ZDV;UPSERT
+UY_MN__LU_UP;URD_NPS__ZDV_2_Status;НПС Урдома. Задвижка 2;ZDV;UPSERT
+UY_MN__LU_PY;NUK_NPS__ZDV_1_Status;НПС Нюксеница. Задвижка 1;ZDV;UPSERT
+UY_MN__LU_PY;NUK_NPS__ZDV_2_Status;НПС Нюксеница. Задвижка 2;ZDV;UPSERT
+UY_MN__LU_PY;POG_NPS__ZDV_1_Status;НПС Погорелово. Задвижка 1;ZDV;UPSERT
+UY_MN__LU_PY;POG_NPS__ZDV_2_Status;НПС Погорелово. Задвижка 2;ZDV;UPSERT
+UY_MN__LU_PY;GRY_NPS__ZDV_1_Status;НПС Грязовец. Задвижка 1;ZDV;UPSERT
+UY_MN__LU_PY;GRY_NPS__ZDV_2_Status;НПС Грязовец. Задвижка 2;ZDV;UPSERT
+;UP_MN__GRZDV_R_SDVINA_RESERVE_GRP_1_1;Ухта-Приводино. Резервный сегмент река С.Двина. Группа задвижек 500 и 66.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_SDVINA_RESERVE_GRP_2_1;Ухта-Приводино. Резервный сегмент река С.Двина. Группа задвижек 67 и 514.;GRZDV;UPSERT
+UU_MN__LU_UU;CIK_NPS_KP;214,77 км;KP;UPSERT
+UU_MN__LU_UU;PEC_NPS_KP;169,835 км;KP;UPSERT
+UU_MN__LU_UU;SYN_NPS_KP;108,5 км;KP;UPSERT
+UU_MN__LU_UU;TAE_NPS_KP;344,59 км;KP;UPSERT
+UU_MN__LU_UU;USA_NPS_KP;0 км;KP;UPSERT
+UU_MN__LU_UU;ZEL_NPS_KP;289,13 км;KP;UPSERT
+UU_MN__LU_UU;UHT_NPS_1_KP_UU;410,64 км;KP;UPSERT
+UY_MN__LU_PY;GRY_NPS_KP;962,417 км;KP;UPSERT
+UY_MN__LU_PY;YAR_NPS_KP;1138,91 км;KP;UPSERT
+UY_MN__LU_PY;NUK_NPS_KP;660,447 км;KP;UPSERT
+UY_MN__LU_PY;POG_NPS_KP;815,052 км;KP;UPSERT
+UY_MN__LU_PY;PRI_NPS_KP_PY;517,265 км;KP;UPSERT
+UY_MN__LU_UP;PRI_NPS_KP_UP;517,265 км;KP;UPSERT
+UY_MN__LU_UP;MIK_NPS_KP;257,73 км;KP;UPSERT
+UY_MN__LU_UP;SIN_NPS_KP;143,75 км;KP;UPSERT
+UY_MN__LU_UP;URD_NPS_KP;374,51 км;KP;UPSERT
+UY_MN__LU_UP;UHT_NPS_1_KP_UP;0 км;KP;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_USA_RESERVE_GRP_1_1;Уса-Сыня. Резервный сегмент река Уса. Группа задвижек 151 и 10.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_USA_RESERVE_GRP_2_1;Уса-Сыня. Резервный сегмент река Уса. Группа задвижек 11 и 171.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_BSYNYA_RESERVE_GRP_1_1;Уса-Сыня. Резервный сегмент река Большая Сыня. Группа задвижек 251 и 19.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_BSYNYA_RESERVE_GRP_2_1;Уса-Сыня. Резервный сегмент река Большая Сыня. Группа задвижек 267 и 20.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_IZHMA_RESERVE_GRP_1_1;Уса-Сыня. Резервный сегмент река Ижма. Группа задвижек 552 и 68.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_IZHMA_RESERVE_GRP_2_1;Уса-Сыня. Резервный сегмент река Ижма. Группа задвижек 69, 566 и 567.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_UHTA_RESERVE_GRP_1_1;Ухта-Приводино. Резервный сегмент река Ухта. Группа задвижек 152 и 6.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_UHTA_RESERVE_GRP_2_1;Ухта-Приводино. Резервный сегмент река Ухта. Группа задвижек 171 и 7.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VIM_RESERVE_GRP_1_1;Ухта-Приводино. Резервный сегмент река Вымь. Группа задвижек 251 и 25.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VIM_RESERVE_GRP_2_1;Ухта-Приводино. Резервный сегмент река Вымь. Группа задвижек 26 и 281.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VICHEGDA_RESERVE_GRP_1_1;Ухта-Приводино. Резервный сегмент река Вычегда. Группа задвижек 351 и 37.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VICHEGDA_RESERVE_GRP_2_1;Ухта-Приводино. Резервный сегмент река Вычегда. Группа задвижек 38 и 381.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VILED_RESERVE_GRP_1_1;Ухта-Приводино. Резервный сегмент река Выледь. Группа задвижек 450 и 58.;GRZDV;UPSERT
+UY_MN__LU_UP;UP_MN__GRZDV_R_VILED_RESERVE_GRP_2_1;Ухта-Приводино. Резервный сегмент река Выледь. Группа задвижек 59 и 464.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_YFTUGA_RESERVE_GRP_1_1;Приводино-Ярославль. Резервный сегмент река Уфтюга. Группа задвижек 650 и 84.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_YFTUGA_RESERVE_GRP_2_1;Приводино-Ярославль. Резервный сегмент река Уфтюга. Группа задвижек 662-1 и 85.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_SYHONA_RESERVE_GRP_1_1;Приводино-Ярославль. Резервный сегмент река Сухона. Группа задвижек 851 и 116.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_SYHONA_RESERVE_GRP_2_1;Приводино-Ярославль. Резервный сегмент река Сухона. Группа задвижек 117 и 870.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_VOLGA_RESERVE_GRP_1_1;Приводино-Ярославль. Резервный сегмент река Волга. Группа задвижек 952 и 139.;GRZDV;UPSERT
+UY_MN__LU_PY;PY_MN__GRZDV_R_VOLGA_RESERVE_GRP_2_1;Приводино-Ярославль. Резервный сегмент река Волга. Группа задвижек 966 и 140.;GRZDV;UPSERT
+UU_MN__LU_UU;UU_MN__GRZDV_R_IZHMA_RESERVE_GRP_2_2;Уса-Сыня. Резервный сегмент река Ижма. Группа задвижек 566 и 567.;GRZDV;UPSERT
+UY_MN__LU_UP;UHSN_LU_45-6_ZDV_171_Status;ЛУ УХТА-СИНДОР КП 45,09 км.Задвижка 171;ZDV;UPSERT
+UY_MN__LU_UP;URPR_LU_449_ZDV_59_Status;ЛУ УРДОМА-ПРИВОДИНО КП 449,57 км.Задвижка 59;ZDV;UPSERT
+;_diag_alarm_service;;_DIAG;UPSERT
+;_diag_data_manager;;_DIAG;UPSERT
+;_diag_hmi_backend;;_DIAG;UPSERT
+;_diag_history_and_model;;_DIAG;UPSERT
+;_Player;;_Player;UPSERT

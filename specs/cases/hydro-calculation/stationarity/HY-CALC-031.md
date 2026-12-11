@@ -26,7 +26,7 @@ status: verified
 1. `hmi.set("MT1.LU1.TU.SetAutoControlOff", true)`
 2. `WAIT(event)`
 3. `hmi.get("MT1.LU1.State.AutoControlOn")`
-4. `hmi.get("MT1.LU1.State.ControlAutoTimeLeft")`
+4. `hmi.get("MT1.LU1.Timer.ControlAutoTimeLeft")` *(путь по коду, G51)*
 5. `hmi.get("MT1.LU1.State.Control")`
 
 **Ожидаемый результат:**

@@ -43,4 +43,19 @@ status: verified
 - Шаг 5: `LU1_INDICATORLINK = 1` (жёлтый)
 - Шаг 8: `LU1_INDICATORLINK = 0` (4 ≥ 3, норма)
 
+**Действия (граница: CounterKIP ровно = LimitKIP):**
+
+9. Установить `LU1_LIMITKIP = 3`
+10. Обеспечить ровно 3 валидных KIP из 5 (`KIP4`, `KIP5` — `invalid=true`)
+11. `WAIT(2c)`
+12. `hmi.get("MT1.LU1.State.CounterKIP")`, `hmi.get("MT1.LU1.Alm.AlmKIPCountLink")`
+
+**Ожидаемый результат (граница):**
+
+- `LU1_COUNTERKIP = 3` = `LimitKIP` → `LU1_ALMKIPCOUNTLINK = false`
+  (аларм «меньше допустимого» срабатывает строго при `CounterKIP < LimitKIP`)
+
+> Расширение 2026-12-08 (граница §4.4): `CounterKIP` ровно = `LimitKIP`
+> не проверялось.
+
 **Teardown:** `RESET()`

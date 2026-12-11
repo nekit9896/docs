@@ -3,7 +3,7 @@ id: KB-CALC-MODELLING-001
 title: Режим моделирования и Kafka (modelling/)
 service: hydro-calculation
 group: integration
-source: confluence/repo_description_hydro-calculation#9.Modelling Layer, #6.DTO Layer, «Точки интеграции (Kafka)»
+source: confluence/repo_description_hydro-calculation#9.Modelling Layer, #6.DTO Layer, «Точки интеграции (Kafka)»; код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/modelling/
 requires: [KB-CALC-API-001]
 related: [KB-CALC-SIDEFX-001]
 status: verified

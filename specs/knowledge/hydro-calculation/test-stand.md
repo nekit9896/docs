@@ -3,7 +3,7 @@ id: KB-CALC-TESTSTAND-001
 title: Тестовый стенд hydro-calculation: компоненты, механизмы ввода/вывода, топики, начальное состояние, cleanup
 service: hydro-calculation
 group: test-plan
-source: confluence/test-plan-hydro-calculation.md#2.ТЕСТОВЫЙ.СТЕНД
+source: confluence/test-plan-hydro-calculation.md#2.ТЕСТОВЫЙ.СТЕНД; код — имена из hmi-backend: real_repo_dump/hmi-backend (service/HmiEvoService.java, proto/ProtoValidator.java, errors/ValueConversionException.java)
 requires: []
 related: [KB-HMI-REST-VAL-001, KB-HMI-WS-001, KB-HMI-STREAM-001, KB-HMI-OVERVIEW-001, KB-HMI-MODEL-001, KB-CALC-MODELLING-001, KB-CALC-TESTPLAN-001]
 status: verified

@@ -33,7 +33,7 @@ status: verified
 1. Симулировать: на KIP_A/B/C `Press` прыгает ±0.6 МПа (превышает DevMaxStation = 0.5)
 2. `WAIT(event)`
 3. `hmi.get("MT1.LU1.State.Station")`
-4. `hmi.get("MT1.LU1.State.ControlAutoTimeLeft")` — если автопостановка была активна
+4. `hmi.get("MT1.LU1.Timer.ControlAutoTimeLeft")` — если автопостановка была активна (путь по коду `LuParameters.LU_CONTROLAUTOTIMELEFT = ".Timer.ControlAutoTimeLeft"`, в тест-плане — `.State.ControlAutoTimeLeft`, G51)
 
 **Ожидаемый результат:**
 

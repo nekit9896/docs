@@ -3,7 +3,7 @@ id: KB-CALC-STATE-001
 title: Состояния системы (LU_CONTROL, LU_STATION, индикаторы)
 service: hydro-calculation
 group: states
-source: confluence/repo_description_hydro-calculation#«Состояния системы», #10 (LuIndicatorControlAlg, LuIndicatorLinkAlg)
+source: confluence/repo_description_hydro-calculation#«Состояния системы», #10 (LuIndicatorControlAlg, LuIndicatorLinkAlg); код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/alg/ (LuIndicatorControlAlg.java, LuControlSetAlg.java, LuControlUnsetAlg.java)
 requires: [KB-CALC-MODEL-001]
 related: [KB-CALC-ALGO-LU-IND-001, KB-CALC-TAGS-LU-001]
 status: verified
@@ -30,7 +30,7 @@ status: verified
 
 | Значение | State | Описание |
 |---|---|---|
-| 0 | ControlOn | Контроль включён |
+| 0 | ControlOn | Контроль не ведётся (Control=0) |
 | 1 | Norm | Нормальный режим |
 | 2 | LonesomeKipAlarmed | Аларм на одиночном датчике |
 | 3 | RangedKipAlarmed | Аларм на датчике с диапазоном |

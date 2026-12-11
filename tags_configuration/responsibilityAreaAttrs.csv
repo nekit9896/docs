@@ -1,0 +1,9 @@
+object;parameter;active;responsibilityArea;OPERATION
+;;;;
+UU_MN___;.;true;"[""ALL""]";UPSERT
+UU_MN__LU_UU;.;true;"[""HYDRO"",""HYDRO:edit""]";UPSERT
+UY_MN___;.;true;"[""ALL""]";UPSERT
+UY_MN__LU_PY;.;true;"[""HYDRO"",""HYDRO:edit""]";UPSERT
+UY_MN__LU_UP;.;true;"[""HYDRO"",""HYDRO:edit""]";UPSERT
+UPU_MN___;.;true;"[""ALL""]";UPSERT
+UPU_MN__LU_UPU;.;true;"[""HYDRO"",""HYDRO:edit""]";UPSERT

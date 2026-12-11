@@ -3,7 +3,7 @@ id: KB-CALC-API-001
 title: Evo API — точки интеграции hydro-calculation
 service: hydro-calculation
 group: integration
-source: confluence/repo_description_hydro-calculation#«Точки интеграции (API Layer)», #8.Filter Layer, #«Валидация», #«Авторизация»
+source: confluence/repo_description_hydro-calculation#«Точки интеграции (API Layer)», #8.Filter Layer, #«Валидация», #«Авторизация»; код — real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/controller/SessionsController.java, real_repo_dump/hydro-calculation-repo/src/main/java/tnt/evo/hydro/calculation/filter/
 requires: [KB-CALC-OVERVIEW-001]
 related: [KB-CALC-MODELLING-001, KB-CALC-SIDEFX-001]
 status: verified

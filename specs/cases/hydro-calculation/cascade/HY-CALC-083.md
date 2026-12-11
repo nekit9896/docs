@@ -39,7 +39,7 @@ KIP_VISIBLE=false. Проверяем полный каскад.
 4. `hmi.get("MT1.LU1.SGLU1.State.Activity")` → false
 5. `hmi.get("MT1.LU1.SGLU1.State.Visible")` → false
 6. `hmi.get("MT1.LU1.SGLU1.KIP1.State.Visible")` → false
-7. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevMaxRange")` — нет (SGLU_CONTROLON может быть false)
+7. `hmi.get("MT1.LU1.SGLU1.KIP1.Alm.AlmDevRangeMax")` — нет (по коду: `KipAlmDevRangeMaxMinAlg` требует `SGLU_CONTROLON ≠ 0`, G54)
 8. `hmi.get("MT1.LU1.State.CounterKIP")` — **проверить**: считает ли KIP1 (Press валидный, но Visible=false)
 
 **Действия (часть 2: проверка при открытии):**
@@ -56,7 +56,7 @@ KIP_VISIBLE=false. Проверяем полный каскад.
 - Шаг 4: `SGLU1_ACTIVITY = false`
 - Шаг 5: `SGLU1_VISIBLE = false` (Priority=1, ControlOn=false, Activity=false → по формуле: (false AND true) OR (false AND 1) = false)
 - Шаг 6: `KIP1_VISIBLE = false` (SGLU невидим)
-- Шаг 8: `LU1_COUNTERKIP` — **зафиксировать фактическое поведение**. Ожидание: KIP1 считается (т.к. Press валидный, CounterKIP считает по invalid, а не по Visible)
+- Шаг 8: `LU1_COUNTERKIP` = число датчиков с **валидным** `KIP_PRESS` (KIP1 учтён, т.к. Press валидный) — вопрос источника снят по коду (G57)
 - Шаг 11: `SGLU1_ACTIVITY = true`
 - Шаг 12: `SGLU1_VISIBLE = true` (Priority=1, ControlOn=false, Activity=true → (false AND true) = true)
 - Шаг 13: `KIP1_VISIBLE = true`
@@ -66,5 +66,7 @@ KIP_VISIBLE=false. Проверяем полный каскад.
 `KIP_PRESS.invalid` или по `KIP_VISIBLE`? Если по invalid — датчик «невидимый»
 (Visible=false) всё равно учитывается в `CounterKIP`. Это важно для корректности
 `IndicatorLink`.
+
+> ✅ (ревью G57, вопрос снят): по коду `LuCounterKipAlg.countKipOnline` (HYDRO-95) счётчик `LU_COUNTERKIP` считает датчики **только по валидности `KIP_PRESS`** (`getFiniteValueOrNull(kip + KIP_PRESS) != null`) — `Disable` и `Visible` не учитываются. Таким образом KIP1 с `Visible=false`, но валидным Press — **учитывается** (ожидание шага 8 подтверждено).
 
 **Teardown:** `RESET()`

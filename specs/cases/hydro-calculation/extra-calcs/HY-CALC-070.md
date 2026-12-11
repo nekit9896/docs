@@ -46,6 +46,7 @@ DiffQavgStation = DiffQavg при Station = true (зафиксированное
 
 1. `hmi.set("MT1.LU1.SGLU2.UR2.TI.QVmom", 130.0)` — резкий рост (DiffQmom = 10)
 2. `WAIT(60c)` — DiffQmom = 10, но DiffQavg ещё ~0.5 (только 1 мин из 60)
+   > ⚠️ (ревью G55): по коду `LuDiffQAlg` мгновенный `DiffQmom` пересчитывается **по подписке** на теги краевых расходомеров (дебаунс 1000 мс), а не «на 2-секундном цикле»; цикл 2 с (`calcAvg`) считает `DiffQavg`/`DiffQavgStation`. Лимиты для `AlmDevQavg`/`AlmDevQavgStation` — отдельные теги `DiffQavgLimit*`/`DiffQavgLimitStation*` (не `DiffQmomLimitMax`).
 3. `hmi.get("MT1.LU1.TI.DiffQmom")` → 10.0
 4. `hmi.get("MT1.LU1.TI.DiffQavg")` → ~0.65 (немного выросло)
 5. `hmi.get("MT1.LU1.Alm.AlmDevQmom")` → true (мгновенный аларм)
@@ -63,5 +64,24 @@ DiffQavgStation = DiffQavg при Station = true (зафиксированное
 **Примечание:** Тест с ожиданием 1 часа — ночной. Для ускорения: временно
 уменьшить окно усреднения в ИМ (если возможно) или проверять только логику через
 Redis (записать DiffQavg напрямую и проверить аларм).
+
+**Действия (часть 2: DiffQavgStation и AlmDevQavgStation):**
+
+10. Убедиться `LU1_STATION = true`; проверить `LU1_DIFFQAVGSTATION` — зафиксирован
+11. Установить лимиты: `LU1_DIFFQAVGLIMITSTATIONMAX = 1.5`, `LU1_DIFFQAVGLIMITSTATIONMIN = -1.5`
+12. `hmi.set("MT1.LU1.SGLU2.UR2.TI.QVmom", 130.0)` — DiffQavgStation растёт
+13. `WAIT(event)` (цикл `calcAvg`, 2 с)
+14. `hmi.get("MT1.LU1.TI.DiffQavgStation")`
+15. `hmi.get("MT1.LU1.Alm.AlmDevQavgStation")`
+
+**Ожидаемый результат (часть 2):**
+
+- Шаг 10: `LU1_DIFFQAVGSTATION` зафиксирован (значение DiffQavg на момент выхода на стационарность)
+- Шаг 14: `LU1_DIFFQAVGSTATION` обновляется от `DiffQavg` при Station=true
+- Шаг 15: `LU1_ALMDEVQAVGSTATION = true`, когда `|DiffQavgStation| > DiffQavgLimitStationMax`
+  (лимиты — отдельные теги `DiffQavgLimitStationMin/Max`, код `LuDiffQAlg`:123-124)
+
+> Расширение 2026-12-08 (покрытие): `DiffQavgStation`/`AlmDevQavgStation` с
+> лимитами `DiffQavgLimitStation*` не проверялись исходным сценарием.
 
 **Teardown:** `RESET()`

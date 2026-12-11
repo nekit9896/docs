@@ -10,6 +10,8 @@ status: verified
 ---
 
 # HY-CALC-002 — Расчётный напор: ручная корректировка высоты
+> **Пилот реальных тегов** (2026-12-08, обновлён): роли тест-плана → реальные объекты tags_configuration. Формат тега = <проект>:<объект>.<атрибут>: проект TNSVHYDRO (из projects.csv), KIP1 = PRNK_LU_555_ZDV_75-Pin («557,31 км; до задвижки №75», тип KIP по objects.csv), LU1 = UY_MN__LU_PY (ТУ Приводино-Ярославль). KIP — прямой ребёнок LU (без SGLU в пути). ⚠️ Предыдущий кандидат PRNK_LU_537_ZDV_74-Pin в ручных тестах невалиден — в конфигурации различий с 555 нет (оба active + OPC-UA): валидность живёт в данных, не в конфигурации. Словарь — docs/tags_configuration/GLOSSARY.md.
+
 
 **Требование:** R-HYDR-001
 **Описание:** Оператор вручную задаёт поправку к высоте (`HeightCorrection`) —
@@ -33,24 +35,24 @@ status: verified
 
 **Предусловие:**
 
-- `KIP1_HEIGHT = 63.5 м` (из конфигурации ТУ)
-- `KIP1_HEIGHTCORRECTION = 70.0 м` (уже задано оператором ранее)
-- `KIP1_MANUAL = false`
-- `KIP1_RO = 850`
-- `KIP1_PRESS = 5.0` МПа (стабильно)
+- `ZDV75_PIN_HEIGHT = 63.5 м` (из конфигурации ТУ)
+- `ZDV75_PIN_HEIGHTCORRECTION = 70.0 м` (уже задано оператором ранее)
+- `ZDV75_PIN_MANUAL = false`
+- `ZDV75_PIN_RO = 850`
+- `ZDV75_PIN_PRESS = 5.0` МПа (стабильно)
 
 **Действия:**
 
-1. `hmi.set("MT1.LU1.SGLU1.KIP1.State.Manual", true)` — включить ручной режим
+1. `hmi.set("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.State.Manual", true)` — включить ручной режим
 2. `WAIT(event)`
-3. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Head")` — проверить при Manual=1
-4. `hmi.set("MT1.LU1.SGLU1.KIP1.State.Manual", false)` — выключить ручной режим
+3. `hmi.get("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Head")` — проверить при Manual=1
+4. `hmi.set("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.State.Manual", false)` — выключить ручной режим
 5. `WAIT(event)`
-6. `hmi.get("MT1.LU1.SGLU1.KIP1.TI.Head")` — проверить при Manual=0
+6. `hmi.get("TNSVHYDRO:PRNK_LU_555_ZDV_75-Pin.TI.Head")` — проверить при Manual=0
 
 **Ожидаемый результат:**
 
-- При Manual=1: `KIP1_HEAD = 669.7 м` (используется HeightCorrection = 70.0)
-- При Manual=0: `KIP1_HEAD = 663.2 м` (используется Height = 63.5 из конфигурации ТУ)
+- При Manual=1: `ZDV75_PIN_HEAD = 669.7 м` (используется HeightCorrection = 70.0)
+- При Manual=0: `ZDV75_PIN_HEAD = 663.2 м` (используется Height = 63.5 из конфигурации ТУ)
 
 **Teardown:** `RESET()`
