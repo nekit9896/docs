@@ -11,4 +11,4 @@
 
 Карта знаний, конвенции (front-matter, ID, статусы) и цикл поддержки —
 `INDEX.md` (читать перед задачей). Impact-анализ правок —
-`../skills/impact-sync.md`.
+скилл `impact-sync`.
