@@ -43,35 +43,29 @@ autotests:
 
 | Переменная | Назначение | Обязательна |
 |---|---|---|
-| `EVOSCADA_DOCKER_REPOSITORY` | хост Docker Registry Nexus | да |
-| `EVOSCADA_DOCKER_LOGIN_RW` | логин Docker Registry (docker login/push) | да |
-| `EVOSCADA_DOCKER_PASSWORD_RW` | пароль Docker Registry | да |
-| `NEXUS_PYPI_URL` | URL pip/poetry-прокси Nexus (без кредов в URL) | да |
-| `NEXUS_USER` | логин pip/poetry-прокси | да |
-| `NEXUS_PASSWORD` | пароль прокси **в base64** (раскодируется в скрипте) | да |
+| `DOCKER_AUTH_CONFIG` | docker-config JSON с учёткой Nexus: docker pull/push (кладётся в `~/.docker/config.json`) и креды pip/poetry (извлечение из auth-записи) | да (в CI); локально — существующий `~/.docker/config.json` |
+| `NEXUS_CERTIFICATE` | корпоративный CA Nexus (PEM, цепочкой) — только для шага CA в `Dockerfile` | нет (вердикт по probe) |
 | `DOCKER_BUILDKIT` | `1` (секреты сборки) | да (устанавливается job'ом) |
 
 **Выход**: `0` и строка `==> готово: <полная ссылка образа>` в stdout; ненулевой код при ошибке входа/сборки/публикации (частичный результат не публикуется).
 
-**Побочные эффекты**: `docker login` (креды в `~/.docker/config.json` job-контейнера), `docker build`, `docker push`. Секреты передаются в сборку только через `docker build --secret` (не через `--build-arg`).
+**Побочные эффекты**: запись `DOCKER_AUTH_CONFIG` в `~/.docker/config.json` job-контейнера, `docker build`, `docker push`. Секреты передаются в сборку только через `docker build --secret` (не через `--build-arg`).
 
 ## C3. Контракт CI-переменных (окружение job'ов)
 
 | Переменная | Тип | Дефолт в YAML | Назначение |
 |---|---|---|---|
-| `EVOSCADA_DOCKER_REPOSITORY` | config | `evoscada-docker.artifacts...ru` | реестр публикации |
+| `EVOSCADA_DOCKER_REPOSITORY` | config | `evoscada-docker.artifacts...ru` (полный хост) | реестр публикации |
 | `DOCKER_BUILD_IMAGE` | config | `evoscada-docker.artifacts...ru/docker:20.10.17-evoscada` | образ job'а сборки |
 | `DOCKER_DIND_IMAGE` | config | `evoscada-docker.artifacts...ru/docker:20.10.17-dind-evoscada` | dind-сервис (имя уточнить) |
-| `PYTHON_IMAGE` | config | `base-docker.artifacts...ru/python:3.12-alpine3.23-checked` | образ lint/test; `BASE_IMAGE` Dockerfile |
-| `EVOSCADA_DOCKER_LOGIN_RW` | secret (masked) | — | docker login/push |
-| `EVOSCADA_DOCKER_PASSWORD_RW` | secret (masked) | — | docker login/push |
-| `NEXUS_PYPI_URL` | config | — | URL pip/poetry-прокси |
-| `NEXUS_USER` | secret (masked) | — | логин pip/poetry-прокси |
-| `NEXUS_PASSWORD` | secret (masked) | — | пароль прокси в base64 |
+| `PYTHON_IMAGE` | config | `base-docker.artifacts...ru/python:3.12-slim-bookworm-checked` | образ lint/test; `BASE_IMAGE` Dockerfile |
+| `DOCKER_AUTH_CONFIG` | secret (masked) | — | docker-config JSON: pull/push образов + креды pip/poetry (одна учётка на всё - D52) |
+| `NEXUS_CERTIFICATE` | config | — | CA Nexus (PEM) для шага в `Dockerfile`; опционально (вердикт по probe) |
 
-Креды гибридные (решение 2026-11-30 по эталону python-qa): pip/poetry — `NEXUS_*`,
-docker push — `EVOSCADA_DOCKER_*_RW`. Секреты существуют только как masked CI
-variables уровня группы/проекта; в файлах репозитория и слоях образа отсутствуют (FR-006).
+Учётка одна (решение D52): `DOCKER_AUTH_CONFIG` покрывает docker pull/push и
+pip/poetry (креды извлекаются из auth-записи). Секреты существуют только как
+masked CI variables уровня группы/проекта; в файлах репозитория и слоях образа
+отсутствуют (FR-006).
 
 ## C4. Контракт триггеров пайплайна (поведение)
 

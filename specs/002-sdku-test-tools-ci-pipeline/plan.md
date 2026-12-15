@@ -18,7 +18,7 @@
 
 **Testing**: pytest — юнит-тесты `sdku-test-tools/tests/`; валидация пайплайна — сценариями `quickstart.md` (запуск из CI).
 
-**Target Platform**: Linux-контейнеры (база `base-docker.artifacts...ru/python:3.12-alpine3.23-checked`), GitLab CI runner `scada-main-runner`.
+**Target Platform**: Linux-контейнеры (база `base-docker.artifacts...ru/python:3.12-slim-bookworm-checked`), GitLab CI runner `scada-main-runner`.
 
 **Project Type**: библиотека инструментов + инфраструктура сборки (CI/CD); изменения — в репозитории `sdku-test-tools` (отдельный git-репозиторий), планирование — в `docs/specs/002-*`.
 

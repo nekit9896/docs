@@ -1,0 +1,598 @@
+
+
+Далее сбор констант и прочего как это делает бэкенд в своих деплоях - как примеры
+#
+# evoscada/deploy/cspa-tnsv-preprod/Repository
+https://gitlab.tn.tngrp.ru/evoscada/deploy/cspa-tnsv-preprod/-/blob/master/.env?ref_type=heads
+# .env
+# IMAGE_REPOSITORY=evoscada-docker.artifacts.tn.tngrp.ru
+#TRUSTSTORE_PATH=/data/certs/cacerts
+ #CA_PATH=/data/certs/ca.pem
+ #KEYSTORE_PATH=/data/certs/keystore.jks
+ #CERT_HOST_PATH=/data/certs/host.pem
+ #CERT_KEY_PATH=/data/certs/host.key
+#
+#.base-compose.yml
+#            VAULT_CACERT: /usr/local/app/ca.pem
+ #            VAULT_SKIP_VERIFY: "true"
+ #            TN_SCADA_REDIS_SSL_PROPERTIES_KEY_STORE_LOCATION: "/usr/local/app/keystore.jks"
+ #            TN_SCADA_REDIS_SSL_PROPERTIES_TRUST_STORE_LOCATION: "/usr/local/app/cacerts"
+#
+#hmi-backend.yml
+#    volumes:
+ #      - ${TRUSTSTORE_PATH}:/usr/local/app/cacerts
+ #      - ${CA_PATH}:/usr/local/app/ca.pem
+ #      - ${KEYSTORE_PATH}:/usr/local/app/keystore.jks
+ #      - ${TRUSTSTORE_PATH}:/etc/pki/ca-trust/extracted/java/cacerts
+ #      - ${VAULT_CSPA_HMI_BACKEND_PATH}:/opt/vault
+#
+
+
+evoscada/deploy/cspa-tnsv-preprod
+.gitlab-ci.yml
+
+stages:
+    - deploy
+    - send-info-to_Jira
+
+include:
+  - "**/.gitlab-ci-deploy*.yml"
+  - .project_config.yml
+
+.base_deploy:
+    image: evoscada-docker.artifacts.tn.tngrp.ru/alpine:3.16.2-mgmt-evoscada
+    stage: deploy
+    tags:
+      - $RUNNER
+    variables:
+      TU : ""
+    rules:
+        - if: $CI_PIPELINE_SOURCE=="pipeline" && $DEPLOY_APP==$APPLICATION && ($TU=="" || $TU==$PROJECT)
+          when: always
+    before_script:
+      - |
+         if [ "$TU" != "" ]; then
+           APPLICATION=$APPLICATION-$TU
+         fi
+         eval KEY=\$$SSHKEY
+         mkdir -p /root/.ssh/
+         cp $KEY /root/.ssh/ssh.key && chmod 600 /root/.ssh/ssh.key
+         sed --in-place "s/VERSION-SHORT_COMMIT_SHA/$VERSION_SHORT_COMMIT_SHA/" ./$APPLICATION/$APPLICATION.yml
+         sed --in-place "s/<APPLICATION>/$APPLICATION/" ./$APPLICATION/$APPLICATION.yml
+         sed --in-place "s/<CLUSTER_IP>/$CLUSTER_IP/" ./.env
+         sed --in-place "s/<URL_ROOT>/$URL_ROOT/" ./.env
+         sed -i "s|DOCKER_PATH=<DOCKER_PATH>|DOCKER_PATH=$DOCKER_PATH|g" ./.env
+         sed -i "s|DOCKER_MANIFESTS_PATH=<DOCKER_MANIFESTS_PATH>|DOCKER_MANIFESTS_PATH=$DOCKER_MANIFESTS_PATH|g" ./.env
+         SERVERID=1
+         if [ $VAULT -eq 1 ]; then
+            curl -s -k -H "X-Vault-Token: $VAULT_ROOT_TOKEN" -X GET https://vault.$URL_ROOT/v1/auth/approle/role/$DEPLOY_APP/role-id |sed -E 's/.*"role_id":\s*"([^"]*).*/\1/' > ./$APPLICATION/role_id
+            sed --in-place "s/<URL_ROOT>/$URL_ROOT/" ./$APPLICATION/agent.hcl
+            sed --in-place "s/<APPLICATION>/$DEPLOY_APP/" ./$APPLICATION/agent.hcl
+         fi
+         for SERVER in $SERVERS
+           do
+             SERVERIP=$(nslookup $SERVER |  awk '/^Address: / { print $2 }')
+             sed --in-place "s/<SERVER_$SERVERID>/$SERVER/" ./.env
+             sed --in-place "s/<IP_$SERVERID>/$SERVERIP/" ./.env
+             SERVERID=$(expr $SERVERID + 1)
+           done
+    script:
+      - |
+        SERVERID=1
+        for SERVER in $SERVERS
+          do
+            cp ./.env ./.env_$SERVERID
+            SERVERIP=$(nslookup $SERVER |  awk '/^Address: / { print $2 }')
+            sed --in-place "s/<SERVER_HOSTNAME>/$SERVER/" ./.env_$SERVERID
+            sed --in-place "s/<SERVER_ID>/$SERVERID/" ./.env_$SERVERID
+            sed --in-place "s/<SERVER_IP>/$SERVERIP/" ./.env_$SERVERID
+            OTHERID=1
+            i=1
+            for OTHER in $SERVERS
+              do
+                if [ $SERVERID -ne $OTHERID ]; then
+                  sed --in-place "s/<SERVER_REPLICAS_$i>/$OTHER/" ./.env_$SERVERID
+                  sed --in-place "s/<OTHER_SERVER_ID_$i>/$OTHERID/" ./.env_$SERVERID
+                  i=$(expr $i + 1)
+                fi
+                OTHERID=$(expr $OTHERID + 1)
+              done
+            if [ $VAULT -eq 1 ]; then
+              ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "mkdir -p $DOCKER_MANIFESTS_PATH/vault/$APPLICATION/"
+              scp -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key ./$APPLICATION/role_id ./$APPLICATION/agent.hcl $DOCKER_USER@${SERVER}:$DOCKER_MANIFESTS_PATH/vault/$APPLICATION/
+              ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "chmod 755 $DOCKER_MANIFESTS_PATH/vault/$APPLICATION/ && chmod 644 $DOCKER_MANIFESTS_PATH/vault/$APPLICATION/* "
+            fi
+            if [ "$CONF_FILE" != "" ]; then
+              for CONF in $CONF_FILE
+                do
+                  ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "mkdir -p $DOCKER_PATH/$APPLICATION/"
+                  scp -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key ./$APPLICATION/$CONF $DOCKER_USER@${SERVER}:$DOCKER_PATH/$APPLICATION/$CONF
+                  ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "chmod 755 $DOCKER_PATH/$APPLICATION && chmod 644 $DOCKER_PATH/$APPLICATION/*"
+                done
+            fi
+            scp -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key ./$APPLICATION/$APPLICATION.yml .env_$SERVERID .base-compose.yml $DOCKER_USER@${SERVER}:$DOCKER_MANIFESTS_PATH/
+            ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "docker rm -f $APPLICATION-0$SERVERID && docker-compose --file=$DOCKER_MANIFESTS_PATH/$APPLICATION.yml --env-file=$DOCKER_MANIFESTS_PATH/.env_$SERVERID up --detach --force-recreate"
+            sleep 5
+            ssh -l $DOCKER_USER -o StrictHostKeyChecking=no -i /root/.ssh/ssh.key $DOCKER_USER@${SERVER} "docker ps | grep $APPLICATION"
+            SERVERID=$(expr $SERVERID + 1)
+          done
+
+
+
+.project_config.yml
+variables:
+  SSHKEY: SDKU_TNSV_SSHKEY
+  DOCKER_USER: scada-docker
+  DOCKER_USER_PATH: /data/scada-docker
+  DOCKER_MANIFESTS_PATH: /data/scada-docker/manifests
+  DOCKER_PATH: /data/scada-data/cspa
+  SERVER_1: VDC01-DISRVCS03.TN.TNGRP.RU
+  SERVER_2: VDC01-DISRVCS04.TN.TNGRP.RU
+  CLUSTER_IP: 10.7.209.16
+  URL_ROOT: tnsv.tn.tngrp.ru
+  VAULT_ROOT_TOKEN: ...
+  RUNNER: sdku-tnsv-runner
+
+
+
+.env
+SERVER_ID=0<SERVER_ID>
+SERVER_HOSTNAME=<SERVER_HOSTNAME>
+SERVER_IP=<SERVER_IP>
+
+OTHER_SERVER_ID_1=0<OTHER_SERVER_ID_1>
+
+SERVER_KAF_1: VDC01-DISRKAF01.tn.tngrp.ru
+SERVER_KAF_2: VDC01-DISRKAF02.tn.tngrp.ru
+SERVER_KAF_3: VDC01-DISRKAF03.tn.tngrp.ru
+
+SERVER_REPLICAS_1=<SERVER_REPLICAS_1>
+
+BASE_WEIGHT=1
+
+CLUSTER_IP=<CLUSTER_IP>
+URL_ROOT=<URL_ROOT>
+DOCKER_PATH=<DOCKER_PATH>
+DOCKER_MANIFESTS_PATH=<DOCKER_MANIFESTS_PATH>
+#CLUSTER_HOSTNAME=cspa-test-01.tn.tngrp.ru
+#DOMAIN_NAME=tn.tngrp.ru
+SERVER_1=<SERVER_1>
+SERVER_2=<SERVER_2>
+
+SERVER_IP_1=<IP_1>
+SERVER_IP_2=<IP_2>
+
+ALARMS_HEADER_TITLE=МН. ТУ Уса-Ярославль
+
+CSPA_TU_NAME_1=USUH_MT___
+IMPEXP_ALARM_TU_PREFIX_1=МН У-У. ТУ Уса-Ухта. ЦСПА.
+CSPA_ALARM_TEXT_OBJECT_PREFIX_MAP_1={"USUH_MT___":"МН У-У. ТУ Уса-Ухта. ЦСПА.","USSN_LU___":"МН У-У. ТУ Уса-Ухта. ЦСПА. ЛУ Уса-Сыня.","SNPE_LU___":"МН У-У. ТУ Уса-Ухта. ЦСПА. ЛУ Сыня-Печора.","PECK_LU___":"МН У-У. ТУ Уса-Ухта. ЦСПА. ЛУ Печора-Чикшино.","CKZL_LU___":"МН У-У. ТУ Уса-Ухта. ЦСПА. ЛУ Чикшино-Зеленоборск.","ZLTA_LU___":"МН У-У. ТУ Уса-Ухта. ЦСПА. ЛУ Зеленоборск-Таежная.","ZLUH_LU___":"МН У-У. ТУ Уса-Ухта. ЦСПА. ЛУ Таежная-Ухта.","USA_NPS___":"МН У-У. ТУ Уса-Ухта. ЦСПА. НПС Уса.","SYN_NPS___":"МН У-У. ТУ Уса-Ухта. ЦСПА. НПС Сыня.","PEC_NPS___":"МН У-У. ТУ Уса-Ухта. ЦСПА. НПС Печора.","CIK_NPS___":"МН У-У. ТУ Уса-Ухта. ЦСПА. НПС Чикшино.","ZEL_NPS___":"МН У-У. ТУ Уса-Ухта. ЦСПА. НПС Зеленоборск.","TAE_NPS___":"МН У-У. ТУ Уса-Ухта. ЦСПА. НПС Таежная.","UHT_NPS_1__":"МН У-У. ТУ Уса-Ухта. ЦСПА. НПС Ухта-1.","CIK_PSP___":"МН У-У. ТУ Уса-Ухта. ЦСПА. ПСП Чикшино.","ZEL_PSP___":"МН У-У. ТУ Уса-Ухта. ЦСПА. ПСП Зеленоборск.","USUH_SMLU_UHPR__":"МН У-У. ТУ Уса-Ухта. ЦСПА. Смежный ТУ Ухта-Приводино","USUH_SMLU_PRJR__":"МН У-У. ТУ Уса-Ухта. ЦСПА. Смежный ТУ Приводино-Ярославль"}
+TARGET_PROJECT_1=USUH
+CSPA_TU_NAME_2=UHPR_MT___
+IMPEXP_ALARM_TU_PREFIX_2=МН У-Я. ТУ Ухта-Приводино. ЦСПА.
+CSPA_ALARM_TEXT_OBJECT_PREFIX_MAP_2={"UHPR_MT___":"МН У-Я. ТУ Ухта-Приводино. ЦСПА.","UHSN_LU___":"МН У-Я. ТУ Ухта-Приводино. ЦСПА. ЛУ Ухта-Синдор.","SNMK_LU___":"МН У-Я. ТУ Ухта-Приводино. ЦСПА. ЛУ Синдор-Микунь.","MKUR_LU___":"МН У-Я. ТУ Ухта-Приводино. ЦСПА. ЛУ Микунь-Урдома.","URPR_LU___":"МН У-Я. ТУ Ухта-Приводино. ЦСПА. ЛУ Урдома-Приводино.","UHT_NPS_1__":"МН У-Я. ТУ Ухта-Приводино. ЦСПА. НПС Ухта-1.","SIN_NPS___":"МН У-Я. ТУ Ухта-Приводино. ЦСПА. НПС Синдор.","MIK_NPS___":"МН У-Я. ТУ Ухта-Приводино. ЦСПА. НПС Микунь.","URD_NPS___":"МН У-Я. ТУ Ухта-Приводино. ЦСПА. НПС Урдома.","PRI_NPS___":"МН У-Я. ТУ Ухта-Приводино. ЦСПА. НПС Приводино.","UHPR_SMLU_PRJR__":"МН У-Я. ТУ Ухта-Приводино. ЦСПА. Смежный ТУ Приводино-Ярославль","UHPR_SMLU_USUH__":"МН У-Я. ТУ Ухта-Приводино. ЦСПА. Смежный ТУ Уса-Ухта"}
+TARGET_PROJECT_2=UHPR
+CSPA_TU_NAME_3=PRJR_MT___
+IMPEXP_ALARM_TU_PREFIX_3=МН У-Я. ТУ Приводино-Ярославль. ЦСПА.
+CSPA_ALARM_TEXT_OBJECT_PREFIX_MAP_3={"PRJR_MT___":"МН У-Я. ТУ Приводино-Ярославль. ЦСПА.","PRNK_LU___":"МН У-Я. ТУ Приводино-Ярославль. ЦСПА. ЛУ Приводино-Нюксеница.","NKPG_LU___":"МН У-Я. ТУ Приводино-Ярославль. ЦСПА. ЛУ Нюксеница-Погорелово.","PGGR_LU___":"МН У-Я. ТУ Приводино-Ярославль. ЦСПА. ЛУ Погорелово-Грязовец.","GRJR_LU___":"МН У-Я. ТУ Приводино-Ярославль. ЦСПА. ЛУ Грязовец-Ярославль.","PRI_NPS___":"МН У-Я. ТУ Приводино-Ярославль. ЦСПА. НПС Приводино.","NUK_NPS___":"МН У-Я. ТУ Приводино-Ярославль. ЦСПА. НПС Нюксеница.","POG_NPS___":"МН У-Я. ТУ Приводино-Ярославль. ЦСПА. НПС Погорелово.","GRY_NPS___":"МН У-Я. ТУ Приводино-Ярославль. ЦСПА. НПС Грязовец.","YAR_NPS___":"МН У-Я. ТУ Приводино-Ярославль. ЦСПА. НПС Ярославль.","PRJR_SMLU_UHPR__":"МН У-Я. ТУ Приводино-Ярославль. ЦСПА. Смежный ТУ Ухта-Приводино"}
+TARGET_PROJECT_3=PRJR
+#<<NEXT_TU>>
+
+POSTGRES_PORT=5000
+POSTGRES_HOST=<SERVER_IP>
+POSTGRES_SCADA_USER=scada-user
+POSTGRES_SCADA_DB=tn-scada-tnsv-cspa-usjr
+POSTGRES_ALARMS_DB=tn-scada-alarms-tnsv-cspa-usjr
+POSTGRES_AUDIT_DB=grant-access-audit-events-tnsv-cspa-usjr
+
+KAFKA_SERVERS_SSL=${SERVER_KAF_1}:9093,${SERVER_KAF_2}:9093,${SERVER_KAF_3}:9093
+KAFKA_SCHEMA_REGISTRY_URL=http://${SERVER_KAF_1}:8081,http://${SERVER_KAF_2}:8081,http://${SERVER_KAF_3}:8081
+
+ALARM_TOPIC=tnsv-cspa-usjr-alarms
+ALARM_TOPIC_COMPACT=tnsv-cspa-usjr-alarms-compact
+ACK_ALARM_TOPIC=tnsv-cspa-usjr-ack-alarm
+
+MAIN_TOPIC_1=tnsv-cspa-usuh-main
+MAIN_TOPIC_COMPACT_1=tnsv-cspa-usuh-main-compact
+TIMERS_TOPIC_1=tnsv-cspa-usuh-timers
+TIMERS_TOPIC_COMPACT_1=tnsv-cspa-usuh-timers-compact
+MAIN_TOPIC_2=tnsv-cspa-uhpr-main
+MAIN_TOPIC_COMPACT_2=tnsv-cspa-uhpr-main-compact
+TIMERS_TOPIC_2=tnsv-cspa-uhpr-timers
+TIMERS_TOPIC_COMPACT_2=tnsv-cspa-uhpr-timers-compact
+MAIN_TOPIC_3=tnsv-cspa-prjr-main
+MAIN_TOPIC_COMPACT_3=tnsv-cspa-prjr-main-compact
+TIMERS_TOPIC_3=tnsv-cspa-prjr-timers
+TIMERS_TOPIC_COMPACT_3=tnsv-cspa-prjr-timers-compact
+#<<NEXT_TU_TOPICS>>
+
+KAFKA_CONSUMER_SESSION_TIMEOUT=1800
+KAFKA_PRODUCER_SESSION_TIMEOUT=1800
+#KAFKA_CONSUMER_SESSION_TIMEOUT=2500
+#KAFKA_PRODUCER_SESSION_TIMEOUT=2500
+KAFKA_CONSUMER_REQUEST_TIMEOUT_MS=900
+KAFKA_CONSUMER_DEFAULT_API_TIMEOUT_MS=900
+KAFKA_CONSUMER_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS=1800
+KAFKA_CONSUMER_SOCKET_CONNECTION_SETUP_TIMEOUT_MS=500
+#KAFKA_CONSUMER_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS=5000
+#KAFKA_CONSUMER_SOCKET_CONNECTION_SETUP_TIMEOUT_MS=900
+KAFKA_CONSUMER_HEARTBEAT_INTERVAL_MS=500
+KAFKA_CONSUMER_MAX_POLL_INTERVAL_MS=10000
+KAFKA_PRODUCER_HEARTBEAT_INTERVAL_MS=500
+KAFKA_PRODUCER_DELIVERY_TIMEOUT_MS=3000
+#KAFKA_PRODUCER_DELIVERY_TIMEOUT_MS=3500
+KAFKA_PRODUCER_MAX_BLOCK_MS=2500
+KAFKA_PRODUCER_REQUEST_TIMEOUT_MS=900
+KAFKA_PRODUCER_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS=1800
+KAFKA_PRODUCER_SOCKET_CONNECTION_SETUP_TIMEOUT_MS=500
+#KAFKA_PRODUCER_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS=5000
+#KAFKA_PRODUCER_SOCKET_CONNECTION_SETUP_TIMEOUT_MS=900
+KAFKA_PRODUCER_LINGER_MS=15
+SPRING_KAFKA_STREAMS_SESSION_TIMEOUT_MS=2500
+SPRING_KAFKA_STREAMS_REQUEST_TIMEOUT_MS=900
+SPRING_KAFKA_STREAMS_DEFAULT_API_TIMEOUT_MS=3500
+SPRING_KAFKA_STREAMS_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS=1800
+SPRING_KAFKA_STREAMS_SOCKET_CONNECTION_SETUP_TIMEOUT_MS=500
+#SPRING_KAFKA_STREAMS_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS=5000
+#SPRING_KAFKA_STREAMS_SOCKET_CONNECTION_SETUP_TIMEOUT_MS=900
+SPRING_KAFKA_STREAMS_HEARTBEAT_INTERVAL_MS=500
+SPRING_KAFKA_STREAMS_DELIVERY_TIMEOUT_MS=3500
+SPRING_KAFKA_STREAMS_MAX_BLOCK_MS=2500
+KAFKA_PRODUCER_HTTP_CONNECT_TIMEOUT_MS=1000
+KAFKA_PRODUCER_HTTP_READ_TIMEOUT_MS=1000
+KAFKA_CONSUMER_HTTP_CONNECT_TIMEOUT_MS=1000
+KAFKA_CONSUMER_HTTP_READ_TIMEOUT_MS=1000
+REDIS_CONNECT_TIMEOUT=10000
+REDIS_TIMEOUT=10000
+SCHEMAREGISTRY_HTTP_CONNECT_TIMEOUT_MS=2000
+SCHEMAREGISTRY_HTTP_READ_TIMEOUT_MS=2000
+
+REDIS_SENTINEL_NODES=${SERVER_KAF_1}:26379,${SERVER_KAF_2}:26379,${SERVER_KAF_3}:26379
+REDIS_METADATA_TOPIC=dm-meta-tnsv-cspa-usjr
+REDIS_CONNECTION_TYPE=Sentinel
+REDIS_ALERT_CLASS_TOPIC=alert-class-tnsv-cspa-usjr
+REDIS_ALERT_HANDLER_TOPIC=alert-hdl-tnsv-cspa-usjr
+REDIS_SENTINEL_MASTER=redis-scada-master
+
+CLICKHOUSE_URL=jdbc:clickhouse://clickhouse.tnsv.tn.tngrp.ru:443
+CLICKHOUSE_DB=tnsv_cspa_usjr
+CLICKHOUSE_PORT=10443
+CLICKHOUSE_USER=default
+
+DATA_MANAGER_URL_ROOT=https://data-manager-cspa.<URL_ROOT>
+HMI_BACKEND_URL=https://hmi-backend-cspa.<URL_ROOT>
+GRANT_ACCESS_URL=https://grant-access.<URL_ROOT>
+GRANT_ACCESS_AUDIT_URL=https://grant-access-audit.<URL_ROOT>
+GRANT_ACCESS=grant-access
+NGINX_URL=https://nginx.<URL_ROOT>
+NGINX_URL_SHORT=nginx.<URL_ROOT>
+ALARM_SERVICE_URL_1=https://alarm-service-usuh.<URL_ROOT>
+ALARM_SERVICE_URL_2=https://alarm-service-uhpr.<URL_ROOT>
+ALARM_SERVICE_URL_3=https://alarm-service-prjr.<URL_ROOT>
+REDU_SERVER_URL=https://redu-server-cspa.<URL_ROOT>
+GA_URL=https://grant-access.<URL_ROOT>
+
+DATA_MANAGER_URL_SHORT=data-manager-cspa
+KEYCLOAK_URL_SHORT=sso
+VAULT_URL_SHORT=vault
+CLICKHOUSE_URL_SHORT=clickhouse
+GRANT_ACCESS_URL_SHORT=grant-access
+GRANT_ACCESS_AUDIT_URL_SHORT=grant-access-audit
+GRANT_ACCESS_FRONT_URL_SHORT=grant-access-front
+GRANT_ACCESS_INTEGRITY_URL_SHORT=security-packages
+GRANT_ACCESS_INTEGRITY_H1_URL_SHORT=security-packages-h1
+GRANT_ACCESS_INTEGRITY_H2_URL_SHORT=security-packages-h2
+GRANT_ACCESS_INTEGRITY_H3_URL_SHORT=security-packages-h3
+IMPEXP_URL_SHORT=cspa-impexp-usuh
+ALARM_SERVICE_URL_SHORT=alarm-service-usuh
+ALARM_VIEW_SERVICE_URL_SHORT=alarm-view-service-cspa
+HMI_BACKEND_CSPA_URL_SHORT=hmi-backend-cspa
+REDU_SERVER_URL_SHORT=redu-server
+PROMETHEUS_URL_SHORT=prometheus
+
+KC_URL=https://sso.<URL_ROOT>
+KC_REALM=master
+KC_ADMIN_USERNAME=admin
+KC_GA_USERNAME=admin-grant-access
+KC_DB_USERNAME=keycloak-user
+KC_NGINX_USERNAME=admin-nginx
+KC_DB_NAME=keycloak-tnsv
+KC_SERVICE_HMI_FRONTEND=hmi-frontend-cspa
+KC_SERVICE_HMI_PARA=hmi-frontend-para-cspa
+KC_SERVICE_HMI_TRENDS=hmi-frontend-trends-cspa
+KC_SERVICE_HMI_BACKEND=hmi-backend-cspa
+KC_SERVICE_HMI_ALARMS=hmi-frontend-alarms-cspa
+KC_SERVICE_ALARMS_BACKEND=alarm-view-service-cspa
+KC_SERVICE_DM=data-manager-cspa
+KC_SERVICE_GA=grant-access
+KC_SERVICE_GA_FRONT=grant-access-front
+KC_SERVICE_GA_AUDIT=grant-access-audit
+KC_SERVICE_GA_INTEGRITY=security-packages
+KC_ALARM_SERVICE_1=alarm-service-usuh
+KC_ALARM_SERVICE_2=alarm-service-uhpr
+KC_ALARM_SERVICE_3=alarm-service-prjr
+
+KC_SERVICE_IMPEXP=cspa-impexp-usuh
+KC_SERVICE_IMPEXP_2=cspa-impexp-uhpr
+KC_SERVICE_IMPEXP_3=cspa-impexp-prjr
+#<<NEXT_TU_IMPEXPS>>
+
+OPENSEARCH_CLIENT_HOST=os.<URL_ROOT>
+OPENSEARCH_CLIENT_SCHEMA=https
+OPENSEARCH_CLIENT_PORT=443
+OPENSEARCH_CLIENT_USER_NAME=SRV_EP
+
+TRUSTSTORE_PATH=/data/certs/cacerts
+CA_PATH=/data/certs/ca.pem
+KEYSTORE_PATH=/data/certs/keystore.jks
+CERT_HOST_PATH=/data/certs/host.pem
+CERT_KEY_PATH=/data/certs/host.key
+
+
+SCADA_DATA_CSPA_SDKU_PINGER_PATH=${DOCKER_PATH}/cspa-sdku-pinger
+SCADA_DATA_GA_PATH=${DOCKER_PATH}/grant-access
+SCADA_DATA_GA_FRONT_PATH=${DOCKER_PATH}/grant-access-front
+SCADA_DATA_NGINX_PATH=${DOCKER_PATH}/nginx
+SCADA_DATA_EVO_SHEDULER_PATH=${DOCKER_PATH}/evo-sheduler
+
+SCADA_DATA_CSPA_ALG_PATH=${DOCKER_PATH}/cspa-alg-usuh
+SCADA_DATA_CSPA_DIAG_PATH=${DOCKER_PATH}/cspa-diag-usuh
+SCADA_DATA_SECURITY_PACKAGES_PATH=${DOCKER_PATH}/security-packages-usuh
+SCADA_DATA_OPC_UA_CLIENT_PATH=${DOCKER_PATH}/opc-ua-client-usuh
+SCADA_DATA_KAFKA_HISTORY_WRITER_PATH=${DOCKER_PATH}/kafka-history-writer
+SCADA_DATA_KAFKA_CH_REPLICATIOR_PATH=${DOCKER_PATH}/kafka-ch-replicator
+
+SCADA_DATA_CSPA_ALG_PATH_2=${DOCKER_PATH}/cspa-alg-uhpr
+SCADA_DATA_CSPA_DIAG_PATH_2=${DOCKER_PATH}/cspa-diag-uhpr
+SCADA_DATA_SECURITY_PACKAGES_PATH_2=${DOCKER_PATH}/security-packages-uhpr
+SCADA_DATA_OPC_UA_CLIENT_PATH_2=${DOCKER_PATH}/opc-ua-client-uhpr
+SCADA_DATA_CSPA_ALG_PATH_3=${DOCKER_PATH}/cspa-alg-prjr
+SCADA_DATA_CSPA_DIAG_PATH_3=${DOCKER_PATH}/cspa-diag-prjr
+SCADA_DATA_SECURITY_PACKAGES_PATH_3=${DOCKER_PATH}/security-packages-prjr
+SCADA_DATA_OPC_UA_CLIENT_PATH_3=${DOCKER_PATH}/opc-ua-client-prjr
+#<<NEXT_TU_SCADADATA>>
+
+#image
+IMAGE_REPOSITORY=evoscada-docker.artifacts.tn.tngrp.ru
+
+IMAGE_CSPA_ALG=cspa-alg:1.0.1-2tu-SNAPSHOT-18a9b411-redos
+IMAGE_CSPA_HMI_BACKEND=cspa-hmi-backend:1.1.17-SNAPSHOT-e6d49cf1-redos
+IMAGE_ALARM_SERVICE=alarm-service:0.0.3.2-SNAPSHOT-7e5bd817-redos
+IMAGE_ALARM_VIEW_SERVICE=alarm-view-service:0.0.4.0-SNAPSHOT-bfcb4ae4-redos
+IMAGE_CSPA_COMMUNICATION=cspa-communication:1.0.5-2tu-e1fca6fd-redos
+IMAGE_CSPA_DIAG=cspa-diag:1.0.5-cedfda0b-redos
+IMAGE_CSPA_IMPEXP=cspa-impexp:3.2.0-2tu-9a2fc0fb-redos
+IMAGE_CSPA_PINGER=cspa-sdku-pinger:1.0.1-SNAPSHOT-c9933e52-redos
+IMAGE_OPC_UA_CLIENT=opc-ua-client:1.0.10-2tu-191d7104-redos
+IMAGE_DATA_MANAGER=data-manager:1.2.17-2tu-47510612-redos
+IMAGE_GRANT_ACCESS=grant-access:1.2.1-SNAPSHOT-1cc24b62-redos
+IMAGE_GRANT_ACCESS_FRONT=grant-access-front:0.0.0-2637c50a-evoszi-crt
+IMAGE_GRANT_ACCESS_AUDIT=grant-access-audit:1.2.0-af760b85-redos
+IMAGE_NGINX=nginx:isolated
+IMAGE_HMI_FRONTEND_CSPA=hmi-frontend-cspa:0.0.0-3ea4a074
+IMAGE_HMI_FRONTEND_ALARMS=hmi-frontend-alarms:0.0.0-1177ea15
+IMAGE_HMI_FRONTEND_TRENDS=hmi-frontend-trends:0.0.0-70e8211d-cspa-test-sintec
+IMAGE_HMI_FRONTEND_PARA=hmi-frontend-para:0.0.0-9bc2844b
+IMAGE_KAFKA_CH_REPLICATIOR=kafka-ch-replicatior:0.0.5-SNAPSHOT-3f033c28-redos
+IMAGE_REDU_SERVER=redu-server:3.0.9-aca3c7ab-redos
+IMAGE_KAFKA_HISTORY_WRITER=kafka-history-writer:0.0.62-SNAPSHOT-2f6c4524-redos
+IMAGE_SECURITY_PACKAGES=security-packages:1.2.0-586f6326-redos
+
+
+
+.base-compose.yml
+services:
+    base-docker:
+        extra_hosts:
+        - "${SERVER_1}:${SERVER_IP_1}"
+        - "${SERVER_2}:${SERVER_IP_2}"
+        - "redu-server-cspa.tnsv.tn.tngrp.ru:${SERVER_IP}"
+        environment:
+            VAULT_CACERT: /usr/local/app/ca.pem
+            VAULT_SKIP_VERIFY: "true"
+            TN_SCADA_REDIS_SSL_PROPERTIES_KEY_STORE_LOCATION: "/usr/local/app/keystore.jks"
+            TN_SCADA_REDIS_SSL_PROPERTIES_TRUST_STORE_LOCATION: "/usr/local/app/cacerts"
+            #TN_SCADA_REDIS_SSL_PROPERTIES_KEY_STORE_PASSWORD: ${REDIS_KEYSTORE_PASSWORD}
+            #TN_SCADA_REDIS_SSL_PROPERTIES_TRUST_STORE_PASSWORD: ${REDIS_TRUSTSTORE_PASSWORD}
+            TN_SCADA_REDIS_ADDRESS: ${REDIS_SENTINEL_NODES}
+            TN_SCADA_REDIS_SENTINEL_MASTER: ${REDIS_SENTINEL_MASTER}
+            #TN_SCADA_REDIS_ACL_SENTINEL_USERNAME: ${REDIS_SENTINEL_USERNAME}
+            #TN_SCADA_REDIS_ACL_SENTINEL_PASSWORD: ${REDIS_SENTINEL_PASSWORD}
+            #TN_SCADA_REDIS_ACL_USERNAME: ${REDIS_USERNAME}
+            #TN_SCADA_REDIS_ACL_PASSWORD: ${REDIS_PASSWORD}
+            TN_SCADA_REDIS_SSL_PROPERTIES_SSL: "true"
+            TN_SCADA_REDIS_CONNECTION_TYPE: ${REDIS_CONNECTION_TYPE}
+            TN_SCADA_METADATA_TOPIC: ${REDIS_METADATA_TOPIC}
+            SPRING_KAFKA_SSL_ENABLE_SSL: "true"
+            SPRING_KAFKA_SSL_KEY_STORE_LOCATION: /usr/local/app/keystore.jks
+            SPRING_KAFKA_SSL_TRUST_STORE_LOCATION: /usr/local/app/cacerts
+            #SPRING_KAFKA_SSL_KEY_STORE_PASSWORD: ${KAFKA_KEYSTORE_PASSWORD}
+            #SPRING_KAFKA_SSL_TRUST_STORE_PASSWORD: ${KAFKA_TRUSTSTORE_PASSWORD}
+            KAFKA_CONSUMER_SESSION_TIMEOUT_MS: ${KAFKA_CONSUMER_SESSION_TIMEOUT}
+            KAFKA_CONSUMER_REQUEST_TIMEOUT_MS: ${KAFKA_CONSUMER_REQUEST_TIMEOUT_MS}
+            KAFKA_CONSUMER_DEFAULT_API_TIMEOUT_MS: ${KAFKA_CONSUMER_DEFAULT_API_TIMEOUT_MS}
+            KAFKA_CONSUMER_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS: ${KAFKA_CONSUMER_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS}
+            KAFKA_CONSUMER_SOCKET_CONNECTION_SETUP_TIMEOUT_MS: ${KAFKA_CONSUMER_SOCKET_CONNECTION_SETUP_TIMEOUT_MS}
+            KAFKA_PRODUCER_SESSION_TIMEOUT_MS: ${KAFKA_PRODUCER_SESSION_TIMEOUT}
+            KAFKA_PRODUCER_REQUEST_TIMEOUT_MS: ${KAFKA_PRODUCER_REQUEST_TIMEOUT_MS}
+            KAFKA_PRODUCER_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS: ${KAFKA_PRODUCER_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS}
+            KAFKA_PRODUCER_SOCKET_CONNECTION_SETUP_TIMEOUT_MS: ${KAFKA_PRODUCER_SOCKET_CONNECTION_SETUP_TIMEOUT_MS}
+            KAFKA_PRODUCER_DELIVERY_TIMEOUT_MS: ${KAFKA_PRODUCER_DELIVERY_TIMEOUT_MS}
+            KAFKA_PRODUCER_MAX_BLOCK_MS: ${KAFKA_PRODUCER_MAX_BLOCK_MS}
+            KAFKA_CONSUMER_HEARTBEAT_INTERVAL_MS: ${KAFKA_CONSUMER_HEARTBEAT_INTERVAL_MS}
+            KAFKA_PRODUCER_HEARTBEAT_INTERVAL_MS: ${KAFKA_PRODUCER_HEARTBEAT_INTERVAL_MS}
+            KAFKA_PRODUCER_LINGER_MS: 15
+            SPRING_KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_SERVERS_SSL}
+            SPRING_KAFKA_SCHEMA_REGISTRY_URL: ${KAFKA_SCHEMA_REGISTRY_URL}
+            SPRING_KAFKA_STREAMS_DEFAULT_API_TIMEOUT_MS: 90000000
+            SPRING_KAFKA_STREAMS_DELIVERY_TIMEOUT_MS: ${SPRING_KAFKA_STREAMS_DEFAULT_API_TIMEOUT_MS}
+            SPRING_KAFKA_STREAMS_HEARTBEAT_INTERVAL_MS: ${SPRING_KAFKA_STREAMS_HEARTBEAT_INTERVAL_MS}
+            SPRING_KAFKA_STREAMS_MAX_BLOCK_MS: ${SPRING_KAFKA_STREAMS_MAX_BLOCK_MS}
+            SPRING_KAFKA_STREAMS_REQUEST_TIMEOUT_MS: ${SPRING_KAFKA_STREAMS_REQUEST_TIMEOUT_MS}
+            SPRING_KAFKA_STREAMS_SESSION_TIMEOUT_MS: ${SPRING_KAFKA_STREAMS_SESSION_TIMEOUT_MS}
+            SPRING_KAFKA_STREAMS_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS: ${SPRING_KAFKA_STREAMS_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS}
+            SPRING_KAFKA_STREAMS_SOCKET_CONNECTION_SETUP_TIMEOUT_MS: ${SPRING_KAFKA_STREAMS_SOCKET_CONNECTION_SETUP_TIMEOUT_MS}
+            server.max-http-request-header-size: 100MB
+
+            kafka.consumer.max.poll.interval.ms: ${KAFKA_CONSUMER_MAX_POLL_INTERVAL_MS}
+            kafka.consumer.session.timeout.ms: ${KAFKA_CONSUMER_SESSION_TIMEOUT}
+            kafka.producer.session.timeout.ms: ${KAFKA_PRODUCER_SESSION_TIMEOUT}
+            kafka.consumer.request.timeout.ms: ${KAFKA_CONSUMER_REQUEST_TIMEOUT_MS}
+            kafka.consumer.default.api.timeout.ms: ${KAFKA_CONSUMER_DEFAULT_API_TIMEOUT_MS}
+            kafka.consumer.socket.connection.setup.timeout.max.ms: ${KAFKA_CONSUMER_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS}
+            kafka.consumer.socket.connection.setup.timeout.ms: ${KAFKA_CONSUMER_SOCKET_CONNECTION_SETUP_TIMEOUT_MS}
+            kafka.consumer.heartbeat.interval.ms: ${KAFKA_CONSUMER_HEARTBEAT_INTERVAL_MS}
+            kafka.producer.heartbeat.interval.ms: ${KAFKA_PRODUCER_HEARTBEAT_INTERVAL_MS}
+            kafka.producer.max.block.ms: ${KAFKA_PRODUCER_MAX_BLOCK_MS}
+            kafka.producer.request.timeout.ms: ${KAFKA_PRODUCER_REQUEST_TIMEOUT_MS}
+            kafka.producer.socket.connection.setup.timeout.max.ms: ${KAFKA_PRODUCER_SOCKET_CONNECTION_SETUP_TIMEOUT_MAX_MS}
+            kafka.producer.socket.connection.setup.timeout.ms: ${KAFKA_PRODUCER_SOCKET_CONNECTION_SETUP_TIMEOUT_MS}
+            kafka.producer.http.connect.timeout.ms: ${KAFKA_PRODUCER_HTTP_CONNECT_TIMEOUT_MS}
+            kafka.producer.http.read.timeout.ms: ${KAFKA_PRODUCER_HTTP_READ_TIMEOUT_MS}
+            kafka.consumer.http.connect.timeout.ms: ${KAFKA_CONSUMER_HTTP_CONNECT_TIMEOUT_MS}
+            kafka.consumer.http.read.timeout.ms: ${KAFKA_CONSUMER_HTTP_READ_TIMEOUT_MS}
+
+
+
+
+
+hmi-backend.yml
+version: "3.9"
+
+networks:
+  scada_app_network:
+    driver: bridge
+
+services:
+  hmi-backend:
+    extends:
+      file: .base-compose.yml
+      service: base-docker
+    image: ${IMAGE_REPOSITORY}/hmi-backend:VERSION-SHORT_COMMIT_SHA-redos
+    hostname: hmi-backend-${SERVER_ID}
+    container_name: hmi-backend-${SERVER_ID}
+    user: "1000:1000"
+    restart: always
+    entrypoint: ["/usr/bin/vault", "agent", "--config", "/opt/vault/agent.hcl"]
+    environment:
+      server.port: '${CSPA_HMI_BACKEND_CONTAINER_PORT}'
+      EVO_MANAGER_APP_ID: chb-${SERVER_ID}
+      management.endpoint.health.show-details: always
+      spring.kafka.application-id: hmi-backend-cspa-${SERVER_ID}
+      spring.kafka.listener.group-id: hmi-backend-cspa-${SERVER_ID}
+      ALARM_TOPIC: ${ALARM_TOPIC_COMPACT}
+      CSPA_TOPICS: "${MAIN_TOPIC_1},${MAIN_TOPIC_2},${MAIN_TOPIC_3}"
+      EVO_MANAGER_HOT_TOPICS: "${MAIN_TOPIC_1},${MAIN_TOPIC_2},${MAIN_TOPIC_3}"
+      tn-scada.cspa.topic-route.root.topic: ${MAIN_TOPIC_1}
+      tn-scada.cspa.topic-route.root.descentRule: rcv
+      tn-scada.cspa.topic-route.project.USUH.root.topic: ${MAIN_TOPIC_1}
+      tn-scada.cspa.topic-route.project.USUH.root.descentRule: rcv
+      tn-scada.cspa.topic-route.project.UHPR.root.topic: ${MAIN_TOPIC_2}
+      tn-scada.cspa.topic-route.project.UHPR.root.descentRule: rcv
+      tn-scada.cspa.topic-route.project.PRJR.root.topic: ${MAIN_TOPIC_3}
+      tn-scada.cspa.topic-route.project.PRJR.root.descentRule: rcv
+      USER_ACTION_TAGNAME: "_MaskCauseList.Description"
+      GAAUDIT_URL_ROOT: ${GRANT_ACCESS_AUDIT_URL}
+      ALARMSERVICE_URL_ROOT: ${ALARM_SERVICE_URL_1}
+      DATAMANAGER_URL_ROOT: ${DATA_MANAGER_URL_ROOT}
+      DATA_MANAGER_URL_ROOT: ${DATA_MANAGER_URL_ROOT}
+      DATAMANAGER_ROOT_URL: ${DATA_MANAGER_URL_ROOT}
+      evo-manager.dataManager.url: ${DATA_MANAGER_URL_ROOT}
+      DB_CONNECTION_STRING: "jdbc:clickhouse://VDC01-DISRVCS01.tn.tngrp.ru:20443?ssl=true&compress=0&decompress=0/${CLICKHOUSE_DB}"
+      DB_TYPE: clickhouse
+      server.max-http-request-header-size: "1MB"
+      SERVER_ALLOWED_ORIGINS: '*'
+      JAVA_OPTS: '-Xmx4096m'
+      logging.charset.console: UTF-8
+      TN_SCADA_METADATA_CACHE_TYPE: FULL
+    volumes:
+      - ${TRUSTSTORE_PATH}:/usr/local/app/cacerts
+      - ${CA_PATH}:/usr/local/app/ca.pem
+      - ${KEYSTORE_PATH}:/usr/local/app/keystore.jks
+      - ${TRUSTSTORE_PATH}:/etc/pki/ca-trust/extracted/java/cacerts
+      - ${VAULT_CSPA_HMI_BACKEND_PATH}:/opt/vault
+    networks:
+      - scada_app_network
+    ports:
+      - ${CSPA_HMI_BACKEND_HOST_PORT}:${CSPA_HMI_BACKEND_CONTAINER_PORT}
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:${CSPA_HMI_BACKEND_CONTAINER_PORT}/actuator/health | grep UP"]
+      interval: 10s
+      timeout: 5s
+      retries: 100
+    deploy:
+      resources:
+        limits:
+          memory: "${CSPA_HMI_BACKEND_RAM}"
+
+
+
+
+
+
+
+
+
+.gitlab-ci-deploy-hmi-backend.yml
+deploy-hmi-backend->CSPA-TNSV:
+    extends: .base_deploy
+    variables:
+        VAULT: 1
+        APPLICATION: hmi-backend
+        SERVERS: $SERVER_1 $SERVER_2 $SERVER_3
+
+
+
+data-manager.yml
+networks:
+  scada_app_network:
+    driver: bridge
+
+services:
+  data-manager:
+    extends:
+      file: .base-compose.yml
+      service: base-docker
+    image: ${IMAGE_REPOSITORY}/data-manager:VERSION-SHORT_COMMIT_SHA-redos
+    hostname: data-manager-${SERVER_ID}
+    container_name: data-manager-${SERVER_ID}
+    user: "1000:1000"
+    restart: always
+    entrypoint: ["/usr/bin/vault", "agent", "--config", "/opt/vault/agent.hcl"]
+    environment:
+      SERVER_ALLOWED_ORIGINS: '*'
+      STATIC_FILES_FOLDER: /usr/local/app/static/
+      WEB_SERVER_PORT: '${DATA_MANAGER_CONTAINER_PORT}'
+      LOGGER_FILE_MAX_SIZE: 150Mb
+      LOGGER_TOTAL_SIZE_CAP: 200Mb
+      JAVA_OPTS: '-Xmx8192m'
+      SQL_INIT_MODE: always
+      LOGGER_LEVEL: INFO
+      LOGGER_DATAMANAGER_LEVEL: INFO
+      SEARCH_ITEMS_LIMIT: '200'
+      DB_CONNECTION_STRING: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_SCADA_DB}?ssl=true&sslmode=verify-ca&sslrootcert=/usr/local/app/ca.pem
+      ALERT_CLASS_TOPIC: ${REDIS_ALERT_CLASS_TOPIC}
+      ALERT_HANDLER_TOPIC: ${REDIS_ALERT_HANDLER_TOPIC}
+    ports:
+      - ${DATA_MANAGER_HOST_PORT}:${DATA_MANAGER_CONTAINER_PORT}
+    networks:
+      - scada_app_network
+    volumes:
+      - ${TRUSTSTORE_PATH}:/usr/local/app/cacerts
+      - ${CA_PATH}:/usr/local/app/ca.pem
+      - ${KEYSTORE_PATH}:/usr/local/app/keystore.jks
+      - ${VAULT_DATA_MANAGER_PATH}:/opt/vault
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:${DATA_MANAGER_CONTAINER_PORT}/actuator/health | grep UP"]
+      interval: 10s
+      timeout: 5s
+      retries: 100
+    deploy:
+      resources:
+        limits:
+          memory: "${DATA_MANAGER_RAM}"
+
+
+
+
+

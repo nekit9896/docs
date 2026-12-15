@@ -4,7 +4,7 @@
 
 ## Предусловия
 
-1. В GitLab (проект `sdku-test-tools`) доступны CI variables `EVOSCADA_DOCKER_LOGIN_RW`/`EVOSCADA_DOCKER_PASSWORD_RW` (уровень группы) и `NEXUS_PYPI_URL`.
+1. В GitLab (проект `sdku-test-tools`) доступна CI variable `DOCKER_AUTH_CONFIG` (docker-config JSON с учёткой Nexus, уровень группы); опционально `NEXUS_CERTIFICATE` (CA Nexus для сборки образа).
 2. Runner `scada-main-runner` подключён к проекту.
 3. Замёрджен PR с изменениями `.gitlab-ci.yml`, `Dockerfile`, `scripts/build_and_push.sh`.
 

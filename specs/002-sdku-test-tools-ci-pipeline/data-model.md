@@ -36,11 +36,10 @@
 
 | Переменная | Назначение | Тип | Источник |
 |---|---|---|---|
-| `EVOSCADA_DOCKER_LOGIN_RW` | логин Nexus (docker login + pip/poetry auth) | secret | существующая CI variable (группа) |
-| `EVOSCADA_DOCKER_PASSWORD_RW` | пароль Nexus | secret | существующая CI variable (группа) |
-| `EVOSCADA_DOCKER_REPOSITORY` | хост Docker Registry | config | дефолт в YAML (канон бэка) |
+| `DOCKER_AUTH_CONFIG` | docker-config JSON: учётка Nexus (docker pull/push + pip/poetry) | secret | существующая CI variable (группа) |
+| `EVOSCADA_DOCKER_REPOSITORY` | полный хост Docker Registry публикации | config | константа YAML (канон D52) |
 | `DOCKER_BUILD_IMAGE` | образ для docker-сборки | config | дефолт `.../docker:20.10.17-evoscada` |
-| `PYTHON_IMAGE` | базовый python-образ lint/test и `BASE_IMAGE` | config | дефолт `base-docker.artifacts...ru/python:3.12-alpine3.23-checked` |
+| `PYTHON_IMAGE` | базовый python-образ lint/test и `BASE_IMAGE` | config | дефолт `base-docker.artifacts...ru/python:3.12-slim-bookworm-checked` |
 
 **Инварианты**: секреты существуют только как masked CI variables; передаются в сборку только BuildKit `--secret`; не попадают в слои/`docker history`/логи (FR-006, SC-005).
 
