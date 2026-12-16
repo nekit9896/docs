@@ -59,10 +59,10 @@ autotests:
 | `DOCKER_BUILD_IMAGE` | config | `evoscada-docker.artifacts...ru/docker:20.10.17-evoscada` | образ job'а сборки |
 | `DOCKER_DIND_IMAGE` | config | `evoscada-docker.artifacts...ru/docker:20.10.17-dind-evoscada` | dind-сервис (имя уточнить) |
 | `PYTHON_IMAGE` | config | `base-docker.artifacts...ru/python:3.12-slim-bookworm-checked` | образ lint/test; `BASE_IMAGE` Dockerfile |
-| `DOCKER_AUTH_CONFIG` | secret (masked) | — | docker-config JSON: pull/push образов + креды pip/poetry (одна учётка на всё - D52) |
+| `DOCKER_AUTH_CONFIG` | secret (masked) | — | docker-config JSON: pull/push образов + креды pip/poetry (одна учётка на всё - D65) |
 | `NEXUS_CERTIFICATE` | config | — | CA Nexus (PEM) для шага в `Dockerfile`; опционально (вердикт по probe) |
 
-Учётка одна (решение D52): `DOCKER_AUTH_CONFIG` покрывает docker pull/push и
+Учётка одна (решение D65): `DOCKER_AUTH_CONFIG` покрывает docker pull/push и
 pip/poetry (креды извлекаются из auth-записи). Секреты существуют только как
 masked CI variables уровня группы/проекта; в файлах репозитория и слоях образа
 отсутствуют (FR-006).

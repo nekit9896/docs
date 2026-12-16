@@ -30,13 +30,13 @@
 
 ## R5. Секреты и авторизация
 
-- **Decision**: переиспользовать существующие GitLab CI variables `EVOSCADA_DOCKER_LOGIN_RW`/`EVOSCADA_DOCKER_PASSWORD_RW` — для `docker login` (push) и для pip/poetry-прокси (прокси требует пароль). Внутрь сборки — только BuildKit `--secret` (монтируется на время шага; в слои/`docker history`/`ENV` не попадает). Ничего не создаём. *(устарело D52: единственная переменная `DOCKER_AUTH_CONFIG`)*
+- **Decision**: переиспользовать существующие GitLab CI variables `EVOSCADA_DOCKER_LOGIN_RW`/`EVOSCADA_DOCKER_PASSWORD_RW` — для `docker login` (push) и для pip/poetry-прокси (прокси требует пароль). Внутрь сборки — только BuildKit `--secret` (монтируется на время шага; в слои/`docker history`/`ENV` не попадает). Ничего не создаём. *(устарело D65: единственная переменная `DOCKER_AUTH_CONFIG`)*
 - **Rationale**: переменные уже используются деплой-джобами бэка (`.gitlab-ci.yml` деплоя, строки `docker login ... $EVOSCADA_DOCKER_PASSWORD_RW`); RW-креды покрывают запись в реестр; пользователь подтвердил использование тех же кредов для прокси (раунд 2/3). Текущие `ARG NEXUS_PYPI_USERNAME/PASSWORD` в Dockerfile — утечка в слои при прокидывании через ARG → заменены secret-механизмом.
 - **Alternatives considered**: отдельные RO-креды для pip (`EVOSCADA_NEXUS_RAW_LOGIN_RO` — существуют для raw-репо; отклонено: пользователь выбрал единые RW); анонимный прокси (отклонено — прокси требует авторизацию); креды в URL/ARG (запрещено — утечка в слои и `docker inspect`).
 
 ## R6. Окружение lint/test (курица-яйцо)
 
-> **Устарело (D52, 2026-12-15)**: канон `PYTHON_IMAGE` — `python:3.12-slim-bookworm-checked`
+> **Устарело (D65, 2026-12-15)**: канон `PYTHON_IMAGE` — `python:3.12-slim-bookworm-checked`
 > (в `Dockerfile` ставятся `.deb`-пакеты Debian — alpine физически несовместим).
 
 - **Decision**: lint/test крутятся в `base-docker.artifacts...ru/python:3.12-alpine3.23-checked` (через переменную `PYTHON_IMAGE`), `poetry install` по `poetry.lock` с GitLab-кешем (ключ = хеш `poetry.lock`). В публикуемом образе — только smoke-проверка `import sdku_test_tools`.
@@ -71,7 +71,7 @@
 
 Источник: `docs/пример реализации других тестов в пайпах/` (python-qa из `elmt/ci` — рабочий паттерн тестовиков в той же системе).
 
-- **Decision (креды)**: гибрид — pip/poetry ходят в прокси с `NEXUS_USER`/`NEXUS_PASSWORD` (**пароль в base64**, корпоративное соглашение python-qa: base64-строка маскируется в GitLab без проблем; decode — `base64 -d`), docker login/push — с `EVOSCADA_DOCKER_LOGIN_RW/PASSWORD_RW` (бэкенд-деплой). Пароль перед сборкой раскодируется и кладётся в секрет `nexus_password` (raw), логин — в `nexus_user`; внутрь сборки — только `--mount=type=secret`. *(устарело D52: одна учётка в `DOCKER_AUTH_CONFIG`)*
+- **Decision (креды)**: гибрид — pip/poetry ходят в прокси с `NEXUS_USER`/`NEXUS_PASSWORD` (**пароль в base64**, корпоративное соглашение python-qa: base64-строка маскируется в GitLab без проблем; decode — `base64 -d`), docker login/push — с `EVOSCADA_DOCKER_LOGIN_RW/PASSWORD_RW` (бэкенд-деплой). Пароль перед сборкой раскодируется и кладётся в секрет `nexus_password` (raw), логин — в `nexus_user`; внутрь сборки — только `--mount=type=secret`. *(устарело D65: одна учётка в `DOCKER_AUTH_CONFIG`)*
 - **Rationale**: имена `NEXUS_*` взяты из рабочего паттерна python-qa (могут отсутствовать в evoscada CI — сверить/создать); RW-креды бэка нужны именно для записи в реестр. URL-кодирование кредов при подстановке в URL индекса (урок их `.create-pipconf.yml`: `urllib.parse.quote` — спецсимволы пароля не ломают URL).
 - **Alternatives considered**: единые креды на всё (утратили бы base64-соглашение и смешали права чтения/записи); оставить `NEXUS_PYPI_USERNAME/PASSWORD` build-arg'ами (утечка в слои — исключено).
 

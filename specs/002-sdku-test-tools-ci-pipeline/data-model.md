@@ -37,7 +37,7 @@
 | Переменная | Назначение | Тип | Источник |
 |---|---|---|---|
 | `DOCKER_AUTH_CONFIG` | docker-config JSON: учётка Nexus (docker pull/push + pip/poetry) | secret | существующая CI variable (группа) |
-| `EVOSCADA_DOCKER_REPOSITORY` | полный хост Docker Registry публикации | config | константа YAML (канон D52) |
+| `EVOSCADA_DOCKER_REPOSITORY` | полный хост Docker Registry публикации | config | константа YAML (канон D65) |
 | `DOCKER_BUILD_IMAGE` | образ для docker-сборки | config | дефолт `.../docker:20.10.17-evoscada` |
 | `PYTHON_IMAGE` | базовый python-образ lint/test и `BASE_IMAGE` | config | дефолт `base-docker.artifacts...ru/python:3.12-slim-bookworm-checked` |
 

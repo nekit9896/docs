@@ -87,6 +87,13 @@
 | `cases/hydro-history-and-model/` | Кейсы HY-HIST-* (48) в 10 доменных группах + index.md на группу: lifecycle (3.1), historical (3.2), modelling (3.3), import (3.4), export (3.5), watermark-progress (3.6), fault-tolerance (3.7), config-edge-cases (3.8), save-play (3.9), timeshift (3.10) | HY-HIST-* |
 | `cases/system-tests/` | Кейсы HY-SYS-* (52) в 3 группах + index.md на группу: alarm-stubs (3.1, 26 заглушек из HY-CALC), hist-derived (3.2, 19 из HY-HIST), new-scenarios (3.3, 7 новых) | HY-SYS-* |
 
+## Speckit-артефакты
+
+`001-hydro-autotest-suite`, `002-sdku-test-tools-ci-pipeline`,
+`003-pytest-autotest-framework` — архив (2026-12-15, D80), не поддерживаются.
+Speckit — только для крупных задач `sdku-test-tools` по явной команде владельца;
+канон — `docs/harness/`.
+
 ## Статус перекладки источников (порядок чтения)
 
 | # | Источник (`../confluence/`) | Статус |
