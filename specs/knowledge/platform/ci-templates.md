@@ -46,12 +46,12 @@ libfido2 и зависимостями; порядок установки важ
   `BASE_DOCKER_LOGIN`/`BASE_DOCKER_PASSWORD` (base64) и `NEXUS_*`;
   список хостов — переменной `KNOWN_HOSTS_SERVERS` вместо жёстких `SERVER_IP_*`;
 - обязательные переменные валидируются (отсутствие → `exit 1` с сообщением);
-- вместо `pip.conf`-файла — экспорт `PIP_INDEX_URL`, `PIP_TRUSTED_HOST`
-  (`PIP_TRUSTED_HOST` — временная мера до вердикта probe по CA, D65);
+- вместо `pip.conf`-файла — экспорт `PIP_INDEX_URL` (полная проверка TLS;
+  временный `PIP_TRUSTED_HOST` удалён после установки CA);
 - каждая шапка шаблона документирована: назначение, переменные, способ вызова;
-- `.update-nexus-cert` удалён (D65): вердикт по CA Nexus — за постоянным
-  manual-probe-job'ом в `.gitlab-ci.yml` `sdku-test-tools`; если CA в образе
-  `*-checked` нет — источник `NEXUS_CERTIFICATE` = `/data/certs/ca.pem` со стенда.
+- `.update-nexus-cert` удалён (D65): CA ставит шаблон `.add-nexus-ca` из
+  file-переменных `TRANSNEFT_CA_CHAIN` / `CERTIFICATE_TN_GLOBAL` /
+  `SUB_CERTIFICATE_TN` (уже заведены в GitLab).
 
 ⚠️ Расхождение исходных и адаптированных шаблонов зафиксировано
 (креды, механика pip) — при сверке использовать

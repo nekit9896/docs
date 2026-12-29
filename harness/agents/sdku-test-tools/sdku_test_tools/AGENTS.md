@@ -6,7 +6,9 @@
 HotlinkClient), `managers/` (WsConnectionManager, WsMessageDispatcher),
 `utils/` (ошибки и ретраи, env, логирование, записи значений, кодеки, URL,
 заголовки X-USER, TLS), `fixtures/` (config_registry, run_async, wait_until,
-env-фикстуры, allure-обвязки).
+env-фикстуры, allure-обвязки), `testops.py` (публикация `allure-results` в
+TestOps: environment.properties, tar.gz, multipart-загрузка, разбор ответа и
+fallback-ссылка).
 
 ## Правила
 

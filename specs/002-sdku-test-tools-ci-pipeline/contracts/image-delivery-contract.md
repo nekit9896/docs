@@ -44,7 +44,7 @@ autotests:
 | Переменная | Назначение | Обязательна |
 |---|---|---|
 | `DOCKER_AUTH_CONFIG` | docker-config JSON с учёткой Nexus: docker pull/push (кладётся в `~/.docker/config.json`) и креды pip/poetry (извлечение из auth-записи) | да (в CI); локально — существующий `~/.docker/config.json` |
-| `NEXUS_CERTIFICATE` | корпоративный CA Nexus (PEM, цепочкой) — только для шага CA в `Dockerfile` | нет (вердикт по probe) |
+| `TRANSNEFT_CA_CHAIN` / `CERTIFICATE_TN_GLOBAL` / `SUB_CERTIFICATE_TN` | file-переменные с CA-цепочкой Transneft (путь к файлу с PEM) — для шага CA в `Dockerfile` | да (уже заведены в GitLab) |
 | `DOCKER_BUILDKIT` | `1` (секреты сборки) | да (устанавливается job'ом) |
 
 **Выход**: `0` и строка `==> готово: <полная ссылка образа>` в stdout; ненулевой код при ошибке входа/сборки/публикации (частичный результат не публикуется).
@@ -60,7 +60,7 @@ autotests:
 | `DOCKER_DIND_IMAGE` | config | `evoscada-docker.artifacts...ru/docker:20.10.17-dind-evoscada` | dind-сервис (имя уточнить) |
 | `PYTHON_IMAGE` | config | `base-docker.artifacts...ru/python:3.12-slim-bookworm-checked` | образ lint/test; `BASE_IMAGE` Dockerfile |
 | `DOCKER_AUTH_CONFIG` | secret (masked) | — | docker-config JSON: pull/push образов + креды pip/poetry (одна учётка на всё - D65) |
-| `NEXUS_CERTIFICATE` | config | — | CA Nexus (PEM) для шага в `Dockerfile`; опционально (вердикт по probe) |
+| `TRANSNEFT_CA_CHAIN` / `CERTIFICATE_TN_GLOBAL` / `SUB_CERTIFICATE_TN` | file | — | CA-цепочка Transneft (путь к файлу с PEM) для шага в `Dockerfile`; уже заведены в GitLab |
 
 Учётка одна (решение D65): `DOCKER_AUTH_CONFIG` покрывает docker pull/push и
 pip/poetry (креды извлекаются из auth-записи). Секреты существуют только как
