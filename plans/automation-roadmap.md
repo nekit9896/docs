@@ -832,10 +832,9 @@ Mod-hist не функционирует без hydro-calculation. Даже "п�
 
 ## Следующий шаг
 
-- speckit: workflow specify → plan → tasks выполнен — артефакты в
-  `specs/001-hydro-autotest-suite/` (spec, plan, tasks, research, contracts).
-  При изменении планов/роадмапа — в том же изменении обновлять speckit-артефакты
-  (правило «Цикл поддержки», `.clinerules/00-docs-map.mdc`).
+- speckit: артефакты `specs/001–003` — архив (D80), не поддерживаются; авто-синк
+  speckit при изменении планов отменён. Speckit используется только для крупных
+  задач `sdku-test-tools` по явной команде владельца (канон — `docs/harness/`).
 
 ## Связи документации
 
@@ -844,7 +843,6 @@ Mod-hist не функционирует без hydro-calculation. Даже "п�
 3. Кусок фронта Browse EVOSCADA / hmi-frontend — Bitbucket + системные тесты на Гидроуклон (backend).
 4. Реестр требований к гидроуклону из всех документов (не заведён — D19).
 5. Матрица покрытия требований (позже — D27).
-
 
 
 

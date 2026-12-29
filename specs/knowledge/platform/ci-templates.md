@@ -41,13 +41,19 @@ libfido2 и зависимостями; порядок установки важ
 
 Те же имена шаблонов, но отличия:
 
-- имена переменных: `BASE_DOCKER_LOGIN` / `BASE_DOCKER_PASSWORD` (base64)
-  вместо `NEXUS_USER` / `NEXUS_PASSWORD`; список хостов — переменной
-  `KNOWN_HOSTS_SERVERS` вместо жёстких `SERVER_IP_*`;
+- авторизация единая (D65): `DOCKER_AUTH_CONFIG` (docker-config JSON) —
+  креды pip/poetry извлекаются из auth-записи, вместо пар
+  `BASE_DOCKER_LOGIN`/`BASE_DOCKER_PASSWORD` (base64) и `NEXUS_*`;
+  список хостов — переменной `KNOWN_HOSTS_SERVERS` вместо жёстких `SERVER_IP_*`;
 - обязательные переменные валидируются (отсутствие → `exit 1` с сообщением);
-- вместо `pip.conf`-файла — экспорт `PIP_INDEX_URL`, `PIP_TRUSTED_HOST`;
-- каждая шапка шаблона документирована: назначение, переменные, способ вызова.
+- вместо `pip.conf`-файла — экспорт `PIP_INDEX_URL` (полная проверка TLS;
+  временный `PIP_TRUSTED_HOST` удалён после установки CA);
+- каждая шапка шаблона документирована: назначение, переменные, способ вызова;
+- `.update-nexus-cert` удалён (D65): CA ставит шаблон `.add-nexus-ca` из
+  file-переменных `TRANSNEFT_CA_CHAIN` / `CERTIFICATE_TN_GLOBAL` /
+  `SUB_CERTIFICATE_TN` (уже заведены в GitLab).
 
 ⚠️ Расхождение исходных и адаптированных шаблонов зафиксировано
-(имена переменных, механика pip) — при сверке использовать
-`sdku-test-tools/ci-templates` как канон (G48, `meta/discrepancies-2026-12-08.md`).
+(креды, механика pip) — при сверке использовать
+`sdku-test-tools/ci-templates` как канон (G48, `meta/discrepancies-2026-12-08.md`;
+уточнение D65 — `decisions/2026-12-15-ci-constants-and-auth.md`).
