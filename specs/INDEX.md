@@ -6,6 +6,8 @@
 `../confluence/README.md`); **по hmi-backend — `../real_repo_dump/hmi-backend`**
 (дамп кода, D45/D46, индекс — `../real_repo_dump/hmi-backend-INDEX.md`).
 Всё в `specs/` — производные фрагменты со ссылками на источник.
+ТЗ (первоисточник требований) — `../system_analitics/INDEX.md`: `TZ-CALC-*` →
+класс кода → KB → кейс HY-CALC → расхождение; статусы — `../meta/discrepancy-registry.md`.
 
 ## Конвенции
 
@@ -83,6 +85,7 @@
 | `knowledge/platform/ci-backend-deploy.md` | Пайпы и деплой бэкенда EVOSCADA: ci/base, джобы деплоя, compose, .env-инвентарь (verified; G49) | KB-PLAT-CI-003 |
 | `trace/case-module-matrix.md` | Матрица «модуль репо ↔ кейсы» | — |
 | `../real_repo_dump/hmi-backend-INDEX.md` | Карта дампа кода hmi-backend (навигация по 151 файлу + контрактные зоны; источник истины по hmi-backend, D45/D46) | — |
+| `../system_analitics/INDEX.md` | Индекс ТЗ (системная аналитика): `TZ-CALC-*` → класс кода → KB → HY-CALC → расхождения (D120) | TZ-CALC-* |
 | `cases/hydro-calculation/` | Кейсы HY-CALC-* (85) в 8 доменных группах + index.md на группу: base-calcs (3.1), imbalance (3.2), stationarity (3.3), pressure-alarms (3.4), link-alarms (3.5), gravity-reliability (3.6), extra-calcs (3.7), cascade (3.8) | HY-CALC-* |
 | `cases/hydro-history-and-model/` | Кейсы HY-HIST-* (48) в 10 доменных группах + index.md на группу: lifecycle (3.1), historical (3.2), modelling (3.3), import (3.4), export (3.5), watermark-progress (3.6), fault-tolerance (3.7), config-edge-cases (3.8), save-play (3.9), timeshift (3.10) | HY-HIST-* |
 | `cases/system-tests/` | Кейсы HY-SYS-* (52) в 3 группах + index.md на группу: alarm-stubs (3.1, 26 заглушек из HY-CALC), hist-derived (3.2, 19 из HY-HIST), new-scenarios (3.3, 7 новых) | HY-SYS-* |
@@ -113,6 +116,7 @@ Speckit — только для крупных задач `sdku-test-tools` по
 |---|---|
 | `real_repo_dump/hmi-backend` (однофайловый дамп) | ✅ индекс `hmi-backend-INDEX.md`; KB-HMI-* реверифицированы (D45/D46); формат заморожен (D59) |
 | `real_repo_dump/hydro-calculation-repo/` (дерево файлов, D59) | ✅ распилен из однофайлового дампа 2026-12-08 (96 файлов), карта `hydro-calculation-INDEX.md` (генератор `gen_hydro_index.py`, split — `split_dump_to_tree.py`); KB-CALC-* реверифицированы по коду 20/20, source дополнен путями-якорями. Сырой однофайловый дамп `hydro-calculation-repo/hydro-calculation` — архив, **не источник, не ссылаться**. `dd.md`, `FUNCTIONALITY.md` — личные документы владельца, случайно в дампе, не источник фактов |
+| `system_analitics/` (ТЗ, добавлено владельцем 2026-12-29) | ✅ индекс `system_analitics/INDEX.md`: 74 страницы → 38 классов кода, KB, HY-CALC; TZ-ID стабильны (D120). Сверка ТЗ↔код — по `KipHeadAlg`; расхождения G60–G67 (`meta/discrepancy-registry.md`) |
 | `real_api_coop/hotlink-subscribe.md` | ✅ источник KB-HMI-WS-001 («Факты трафика подписок»); легализован в реестре 2026-12-08 (G47) |
 | `пример реализации других тестов в пайпах/` | ✅ переложен 2026-12-08: KB-PLAT-CI-001, KB-PLAT-CI-002 (адаптация шаблонов — G48) |
 | `файлы пайпов бэка из разных репозиториев проекта evoscada/` | ✅ переложен 2026-12-08: KB-PLAT-CI-003 (⚠️ исходники содержат реальные адреса/секреты — G49, значения не переносить) |
@@ -130,6 +134,11 @@ Speckit — только для крупных задач `sdku-test-tools` по
 4. Автоматически обновлять ТОЛЬКО индексы (`index.md`, этот `INDEX.md`)
    и front-matter-ссылки. Содержательные правки связанных сущностей —
    только по команде владельца.
+
+Для ТЗ `TZ-CALC-*` дополнительно: grep по `docs/meta/discrepancy-registry.md`
+(статусы `G##`), `docs/system_analitics/INDEX.md` и `docs/meta/discrepancies-*`;
+закрытое расхождение убирается из блока «Дополнительная информация: …» в
+`description` тестов (история остаётся в реестре).
 
 Взаимные ссылки: поля `requires` (на что опирается) и `related` (соседи).
 Скрипты-генераторы графа связей — по мере надобности (сейчас — grep).
