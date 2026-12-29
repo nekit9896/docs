@@ -25,6 +25,7 @@ python docs/scripts/validate_docs.py          # проверить ссылки,
 | `harness/` | канон DSH-харнесса: ядро, path-правила репозиториев, скиллы, стандарты | `harness/core.md` |
 | `scripts/` | `sync_harness.py` (раскладка канона), `validate_docs.py` | — |
 | `specs/` | дерево знаний (KB-*), кейсы (HY-*), трассировка | `specs/AGENTS.md` |
+| `system_analitics/` | ТЗ (системная аналитика) — первоисточник требований; карта `TZ-ID → класс → KB → HY-CALC → расхождения` | `system_analitics/INDEX.md` |
 | `confluence/` | источник истины, НЕ ИЗМЕНЯТЬ | `confluence/AGENTS.md` |
 | `decisions/` | журнал решений (D-серия) | `decisions/AGENTS.md` |
 | `.clinerules/`, `skills/` | LEGACY Cline: заморожено, DSH не использует | — |

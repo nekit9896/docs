@@ -31,6 +31,9 @@ SPECS_DIR = DOCS_ROOT / "specs"
 KNOWLEDGE_DIR = SPECS_DIR / "knowledge"
 CASES_DIR = SPECS_DIR / "cases"
 DECISIONS_DIR = DOCS_ROOT / "decisions"
+TZ_ROOT = DOCS_ROOT / "system_analitics"
+TZ_INDEX = TZ_ROOT / "INDEX.md"
+META_DIR = DOCS_ROOT / "meta"
 
 # Каталоги, которые не проверяем на ссылки: первоисточники и legacy.
 SKIP_LINK_DIRS = (
@@ -69,6 +72,8 @@ CASE_ID_RE = re.compile(r"^HY-(CALC|HIST|SYS)-\d{3}$")
 KB_ID_RE = re.compile(r"^KB-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
 CASE_ID_ANYWHERE_RE = re.compile(r"HY-(?:CALC|HIST|SYS)-\d{3}")
 D_DEFINITION_RE = re.compile(r"^\|\s*D(\d+)\s*\|")
+TZ_ID_RE = re.compile(r"^TZ-CALC-(?:ALG|API|INT)-\d{3}$")
+G_ID_RE = re.compile(r"\bG\d+\b")
 
 
 class Report:
@@ -275,6 +280,49 @@ def validate_decisions(report: Report) -> int:
     return len(seen)
 
 
+def validate_system_analitics(report: Report) -> None:
+    """Проверяет индекс ТЗ: покрытие страниц, уникальность TZ-ID и ссылки на G##."""
+    if not TZ_INDEX.is_file():
+        report.error("system_analitics/INDEX.md: нет индекса ТЗ")
+        return
+    text = TZ_INDEX.read_text(encoding="utf-8")
+    decoded_text = unquote(text)
+    tz_ids: set[str] = set()
+    for line in text.splitlines():
+        if not line.startswith("| TZ-"):
+            continue
+        first_cell = line.strip().strip("|").split("|", 1)[0].strip()
+        if first_cell == "TZ-ID":
+            continue
+        if not TZ_ID_RE.match(first_cell):
+            report.error(f"system_analitics/INDEX.md: недопустимый TZ-ID {first_cell!r}")
+            continue
+        if first_cell in tz_ids:
+            report.error(f"system_analitics/INDEX.md: дублирующийся TZ-ID {first_cell}")
+        tz_ids.add(first_cell)
+    pages = 0
+    for path in sorted(TZ_ROOT.rglob("*.md")):
+        rel = path.relative_to(TZ_ROOT)
+        if rel.as_posix() == "INDEX.md":
+            continue
+        pages += 1
+        if rel.as_posix() not in decoded_text:
+            report.error(f"system_analitics/{rel}: страница ТЗ не покрыта INDEX.md")
+    if pages != len(tz_ids):
+        report.error(
+            f"system_analitics/INDEX.md: страниц ТЗ {pages}, а строк с TZ-ID {len(tz_ids)}"
+        )
+    registry = META_DIR / "discrepancy-registry.md"
+    if not registry.is_file():
+        report.error("meta/discrepancy-registry.md: нет реестра расхождений")
+    else:
+        registry_text = registry.read_text(encoding="utf-8")
+        for g_id in sorted(set(G_ID_RE.findall(text))):
+            if g_id not in registry_text:
+                report.error(f"system_analitics/INDEX.md: {g_id} нет в реестре расхождений")
+    report.add_info(f"ТЗ: страниц {pages}, TZ-ID {len(tz_ids)}")
+
+
 def validate_code_cases(report: Report, cases_by_id: dict[str, dict]) -> None:
     """Если рядом есть hydro-backend-tests — сверяет ID кейсов в коде с каталогом."""
     hydro_dir = DOCS_ROOT.parent / "hydro-backend-tests"
@@ -302,6 +350,7 @@ def main() -> int:
     validate_references(report, entities, all_ids)
     links = validate_links(report)
     validate_decisions(report)
+    validate_system_analitics(report)
     validate_code_cases(report, cases_by_id)
 
     kb_count = sum(1 for _p, _fm, kind in entities if kind == "kb")
