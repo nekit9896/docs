@@ -116,7 +116,7 @@ Speckit — только для крупных задач `sdku-test-tools` по
 |---|---|
 | `real_repo_dump/hmi-backend` (однофайловый дамп) | ✅ индекс `hmi-backend-INDEX.md`; KB-HMI-* реверифицированы (D45/D46); формат заморожен (D59) |
 | `real_repo_dump/hydro-calculation-repo/` (дерево файлов, D59) | ✅ распилен из однофайлового дампа 2026-12-08 (96 файлов), карта `hydro-calculation-INDEX.md` (генератор `gen_hydro_index.py`, split — `split_dump_to_tree.py`); KB-CALC-* реверифицированы по коду 20/20, source дополнен путями-якорями. Сырой однофайловый дамп `hydro-calculation-repo/hydro-calculation` — архив, **не источник, не ссылаться**. `dd.md`, `FUNCTIONALITY.md` — личные документы владельца, случайно в дампе, не источник фактов |
-| `system_analitics/` (ТЗ, добавлено владельцем 2026-12-29) | ✅ индекс `system_analitics/INDEX.md`: 74 страницы → 38 классов кода, KB, HY-CALC; TZ-ID стабильны (D120). Сверка ТЗ↔код — по `KipHeadAlg`; расхождения G60–G67 (`meta/discrepancy-registry.md`) |
+| `system_analitics/` (ТЗ, добавлено владельцем 2026-12-29) | ✅ индекс `system_analitics/INDEX.md`: 74 страницы → 38 классов кода, KB, HY-CALC; TZ-ID стабильны (D120). Сверка ТЗ↔код — по `KipHeadAlg`; G60–G67 в `meta/discrepancy-registry.md` (открыт G64; остальные closed — не расхождения, D124) |
 | `real_api_coop/hotlink-subscribe.md` | ✅ источник KB-HMI-WS-001 («Факты трафика подписок»); легализован в реестре 2026-12-08 (G47) |
 | `пример реализации других тестов в пайпах/` | ✅ переложен 2026-12-08: KB-PLAT-CI-001, KB-PLAT-CI-002 (адаптация шаблонов — G48) |
 | `файлы пайпов бэка из разных репозиториев проекта evoscada/` | ✅ переложен 2026-12-08: KB-PLAT-CI-003 (⚠️ исходники содержат реальные адреса/секреты — G49, значения не переносить) |
